@@ -1,5 +1,5 @@
 {
-  "attribution": "Calculated by Environment Dashboard from FAO. 2026. FAOSTAT. Accessed on 15 November 2026. https://www.fao.org/faostat/en/#data Licence: CC-BY-4.0. Changes: converted from kilotonnes to billion tonnes of CO₂-equivalent.",
+  "attribution": "Calculated by Environment Dashboard from FAO. 2026. FAOSTAT. Accessed on 29 November 2026. https://www.fao.org/faostat/en/#data Licence: CC-BY-4.0. Changes: converted from kilotonnes to billion tonnes of CO₂-equivalent.",
   "description": "Greenhouse gas emissions from the world's food and farming systems each year since 1990, in carbon dioxide equivalent: on farms, from clearing land for agriculture, and from making, moving, selling, cooking and throwing away food, as estimated by FAO.",
   "dimensions": [],
   "display": {
@@ -26,34 +26,34 @@
   "notes": [],
   "notice": null,
   "origins": [
-    {"acquisition": "automatic", "artifact_id": "emissions-totals", "bytes": 20636182, "citation_full": "FAO. 2026. FAOSTAT. Accessed on 15 November 2026. https://www.fao.org/faostat/en/#data Licence: CC-BY-4.0.", "date_accessed": "2026-11-08", "date_published": "2026-11-06", "doi": null, "etag": "\"981c7f9e424337239202e6342ef791fe-3\"", "last_modified": "Fri, 06 Nov 2026 17:13:13 GMT", "licence": {"name": "CC BY 4.0 (FAO Statistical Database Terms of Use)", "spdx": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}, "producer": "Food and Agriculture Organization of the United Nations (FAO), Statistics Division", "r2_url": null, "sha256": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233", "source_id": "faostat", "title": "FAOSTAT agrifood emissions, livestock emissions, emissions intensities, land use, food loss and farm censuses", "url_download": "https://bulks-faostat.fao.org/production/Emissions_Totals_E_All_Data_(Normalized).zip", "url_main": "https://www.fao.org/faostat/en/", "version_producer": "2026-11-06", "wayback_url": null},
-    {"acquisition": "automatic", "artifact_id": "datasets-catalogue", "bytes": 106151, "citation_full": "FAO. 2026. FAOSTAT. Accessed on 15 November 2026. https://www.fao.org/faostat/en/#data Licence: CC-BY-4.0.", "date_accessed": "2026-11-15", "date_published": "2026-11-06", "doi": null, "etag": "W/\"58e08284d2a5821691f5597f490679bf\"", "last_modified": "Fri, 13 Nov 2026 14:49:38 GMT", "licence": {"name": "CC BY 4.0 (FAO Statistical Database Terms of Use)", "spdx": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}, "producer": "Food and Agriculture Organization of the United Nations (FAO), Statistics Division", "r2_url": null, "sha256": "6b9cc9c2cab46c0b69700a6e29bbfdc10c852677c6cc5d1a4710a67984e2d4db", "source_id": "faostat", "title": "FAOSTAT agrifood emissions, livestock emissions, emissions intensities, land use, food loss and farm censuses", "url_download": "https://bulks-faostat.fao.org/production/datasets_E.json", "url_main": "https://www.fao.org/faostat/en/", "version_producer": "2026-11-06", "wayback_url": null}
+    {"acquisition": "automatic", "artifact_id": "emissions-totals", "bytes": 20636182, "citation_full": "FAO. 2026. FAOSTAT. Accessed on 29 November 2026. https://www.fao.org/faostat/en/#data Licence: CC-BY-4.0.", "date_accessed": "2026-11-08", "date_published": "2026-11-06", "doi": null, "etag": "\"981c7f9e424337239202e6342ef791fe-3\"", "last_modified": "Fri, 06 Nov 2026 17:13:13 GMT", "licence": {"name": "CC BY 4.0 (FAO Statistical Database Terms of Use)", "spdx": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}, "producer": "Food and Agriculture Organization of the United Nations (FAO), Statistics Division", "r2_url": null, "sha256": "b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233", "source_id": "faostat", "title": "FAOSTAT agrifood emissions, livestock emissions, emissions intensities, land use, food loss and farm censuses", "url_download": "https://bulks-faostat.fao.org/production/Emissions_Totals_E_All_Data_(Normalized).zip", "url_main": "https://www.fao.org/faostat/en/", "version_producer": "2026-11-06", "wayback_url": null},
+    {"acquisition": "automatic", "artifact_id": "datasets-catalogue", "bytes": 106152, "citation_full": "FAO. 2026. FAOSTAT. Accessed on 29 November 2026. https://www.fao.org/faostat/en/#data Licence: CC-BY-4.0.", "date_accessed": "2026-11-29", "date_published": "2026-11-06", "doi": null, "etag": "W/\"f4e679d1182dfd1108dccea8f0c02330\"", "last_modified": "Mon, 23 Nov 2026 17:43:12 GMT", "licence": {"name": "CC BY 4.0 (FAO Statistical Database Terms of Use)", "spdx": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}, "producer": "Food and Agriculture Organization of the United Nations (FAO), Statistics Division", "r2_url": null, "sha256": "57a5318b8ff01f42d9b51f6668ab5138decc49303a52128b9c61885ba33f4719", "source_id": "faostat", "title": "FAOSTAT agrifood emissions, livestock emissions, emissions intensities, land use, food loss and farm censuses", "url_download": "https://bulks-faostat.fao.org/production/datasets_E.json", "url_main": "https://www.fao.org/faostat/en/", "version_producer": "2026-11-06", "wayback_url": null}
   ],
   "processing": [
     {
       "description": "Read Emissions_Totals_E_All_Data_(Normalized).csv from FAOSTAT's Emissions totals (GT) bulk zip. The vintage is the domain's DateUpdate, 6 November 2026, from FAOSTAT's bulk-download catalogue (datasets_E.json), whose entry names this zip and gives FileRows 2,498,428, the number of data rows in this file. The zip was last modified on the server on Fri, 06 Nov 2026 17:13:13 GMT.",
-      "inputs": ["b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233", "6b9cc9c2cab46c0b69700a6e29bbfdc10c852677c6cc5d1a4710a67984e2d4db"],
+      "inputs": ["b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233", "57a5318b8ff01f42d9b51f6668ab5138decc49303a52128b9c61885ba33f4719"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/food/faostat_emissions.py",
       "transform_sha256": "987ab6dd28287880d17234e40ae1693bd2baff083165189bc9ab34a47c292b73"
     },
     {
       "description": "Kept the World (area code 5000), \"FAO TIER 1\" rows of item \"Agrifood systems\" (code 6518), element \"Emissions (CO2eq) (AR5)\" (code 723113): one value per year, 1990–2024, in kilotonnes of CO₂-equivalent (IPCC AR5 100-year global warming potentials). Rows from FAO's \"UNFCCC\" source are not used.",
-      "inputs": ["b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233", "6b9cc9c2cab46c0b69700a6e29bbfdc10c852677c6cc5d1a4710a67984e2d4db"],
+      "inputs": ["b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233", "57a5318b8ff01f42d9b51f6668ab5138decc49303a52128b9c61885ba33f4719"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/food/faostat_emissions.py",
       "transform_sha256": "987ab6dd28287880d17234e40ae1693bd2baff083165189bc9ab34a47c292b73"
     },
     {
       "description": "Converted kilotonnes to billion tonnes by dividing by 1,000,000 (exact decimal arithmetic on the printed values).",
-      "inputs": ["b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233", "6b9cc9c2cab46c0b69700a6e29bbfdc10c852677c6cc5d1a4710a67984e2d4db"],
+      "inputs": ["b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233", "57a5318b8ff01f42d9b51f6668ab5138decc49303a52128b9c61885ba33f4719"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/food/faostat_emissions.py",
       "transform_sha256": "987ab6dd28287880d17234e40ae1693bd2baff083165189bc9ab34a47c292b73"
     },
     {
       "description": "Every value used carries FAO's flag E, which the file's codebook defines as \"Estimated value\".",
-      "inputs": ["b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233", "6b9cc9c2cab46c0b69700a6e29bbfdc10c852677c6cc5d1a4710a67984e2d4db"],
+      "inputs": ["b048ba37ed06d5f78543a458645a30882473af91c387ec5378e76d92c8f79233", "57a5318b8ff01f42d9b51f6668ab5138decc49303a52128b9c61885ba33f4719"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/food/faostat_emissions.py",
       "transform_sha256": "987ab6dd28287880d17234e40ae1693bd2baff083165189bc9ab34a47c292b73"

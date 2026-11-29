@@ -1,5 +1,5 @@
 {
-  "attribution": "Calculated by Environment Dashboard from the AVISO Global Mean Sea Level Indicator (CNES, CLS), doi:10.24400/527896/AVISO-2025.010; credits EU Copernicus Marine Service/CNES/LEGOS/CLS, https://aviso.altimetry.fr/msl, accessed 2026-11-21. Modified from the original. Licence: AVISO License Agreement Issue 20, https://www.aviso.altimetry.fr/fileadmin/documents/data/License_Aviso_ini.pdf Changes: monthly means of AVISO's cycle values, re-based to their 1993 mean and converted from metres to millimetres.",
+  "attribution": "Calculated by Environment Dashboard from the AVISO Global Mean Sea Level Indicator (CNES, CLS), doi:10.24400/527896/AVISO-2025.010; credits EU Copernicus Marine Service/CNES/LEGOS/CLS, https://aviso.altimetry.fr/msl, accessed 2026-11-29. Modified from the original. Licence: AVISO License Agreement Issue 20, https://www.aviso.altimetry.fr/fileadmin/documents/data/License_Aviso_ini.pdf Changes: monthly means of AVISO's cycle values, re-based to their 1993 mean and converted from metres to millimetres.",
   "description": "How much the global average sea level has risen since 1993, month by month, measured by the reference satellite altimetry missions TOPEX/Poseidon, Jason-1, Jason-2, Jason-3 and Sentinel-6 Michael Freilich. Calculated by Environment Dashboard from AVISO's values about every 10 days: averaged to calendar months and set so that the 1993 average is zero. Seasonal (annual and semi-annual) cycles are removed by AVISO.",
   "dimensions": [],
   "display": {
@@ -26,33 +26,33 @@
   "notes": [],
   "notice": null,
   "origins": [
-    {"acquisition": "automatic", "artifact_id": "msl-global-filter2m-nc", "bytes": 66351, "citation_full": "CNES, & CLS. (2026). AVISO Global Mean Sea Level Indicator [Dataset]. CNES. https://doi.org/10.24400/527896/AVISO-2025.010. Credits: EU Copernicus Marine Service/CNES/LEGOS/CLS, https://aviso.altimetry.fr/msl", "date_accessed": "2026-11-21", "date_published": "2026-11-21", "doi": "10.24400/527896/AVISO-2025.010", "etag": "\"1032f-660bf0fb87325\"", "last_modified": "Sat, 21 Nov 2026 01:12:59 GMT", "licence": {"name": "AVISO License Agreement, Issue 20 (custom CC BY-like licence; not CC BY 4.0)", "spdx": null, "url": "https://www.aviso.altimetry.fr/fileadmin/documents/data/License_Aviso_ini.pdf"}, "producer": "CNES / AVISO+ (produced with CLS and LEGOS)", "r2_url": null, "sha256": "ed2727fe91d973d3d09b436f73c2a352350c922be1734b7c577c20d5d833109a", "source_id": "aviso-gmsl", "title": "AVISO reference global mean sea level from satellite altimetry", "url_download": "https://data.aviso.altimetry.fr/aviso-gateway/data/indicators/msl/MSL_Serie_MERGED_Global_AVISO_GIA_Adjust_Filter2m.nc", "url_main": "https://www.aviso.altimetry.fr/en/data/products/ocean-indicators-products/mean-sea-level.html", "version_producer": "2026-11-21 (doi:10.24400/527896/AVISO-2025.010)", "wayback_url": null}
+    {"acquisition": "automatic", "artifact_id": "msl-global-filter2m-nc", "bytes": 66351, "citation_full": "CNES, & CLS. (2026). AVISO Global Mean Sea Level Indicator [Dataset]. CNES. https://doi.org/10.24400/527896/AVISO-2025.010. Credits: EU Copernicus Marine Service/CNES/LEGOS/CLS, https://aviso.altimetry.fr/msl", "date_accessed": "2026-11-29", "date_published": "2026-11-28", "doi": "10.24400/527896/AVISO-2025.010", "etag": "\"1032f-6614c4b800f50\"", "last_modified": "Sat, 28 Nov 2026 01:42:52 GMT", "licence": {"name": "AVISO License Agreement, Issue 20 (custom CC BY-like licence; not CC BY 4.0)", "spdx": null, "url": "https://www.aviso.altimetry.fr/fileadmin/documents/data/License_Aviso_ini.pdf"}, "producer": "CNES / AVISO+ (produced with CLS and LEGOS)", "r2_url": null, "sha256": "751b2b4657bb66b33f7914fcb7b6e4a2b3597baf03ecd05479632732b334004c", "source_id": "aviso-gmsl", "title": "AVISO reference global mean sea level from satellite altimetry", "url_download": "https://data.aviso.altimetry.fr/aviso-gateway/data/indicators/msl/MSL_Serie_MERGED_Global_AVISO_GIA_Adjust_Filter2m.nc", "url_main": "https://www.aviso.altimetry.fr/en/data/products/ocean-indicators-products/mean-sea-level.html", "version_producer": "2026-11-28 (doi:10.24400/527896/AVISO-2025.010)", "wayback_url": null}
   ],
   "processing": [
     {
-      "description": "Read the msl variable (global mean sea level anomaly, metres) and the cycle times of MSL_Serie_MERGED_Global_AVISO_GIA_Adjust_Filter2m.nc, created by AVISO on 21 November 2026: 1242 values about 10 days apart from 5 January 1993 to 14 October 2026. Checked the product DOI, zone GLOBAL, the glacial isostatic adjustment correction, the 2-month filter and that annual and semi-annual signals are removed, as the file's attributes state.",
-      "inputs": ["ed2727fe91d973d3d09b436f73c2a352350c922be1734b7c577c20d5d833109a"],
+      "description": "Read the msl variable (global mean sea level anomaly, metres) and the cycle times of MSL_Serie_MERGED_Global_AVISO_GIA_Adjust_Filter2m.nc, created by AVISO on 28 November 2026: 1242 values about 10 days apart from 5 January 1993 to 14 October 2026. Checked the product DOI, zone GLOBAL, the glacial isostatic adjustment correction, the 2-month filter and that annual and semi-annual signals are removed, as the file's attributes state.",
+      "inputs": ["751b2b4657bb66b33f7914fcb7b6e4a2b3597baf03ecd05479632732b334004c"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/ocean/aviso_gmsl.py",
       "transform_sha256": "e2b1d842e3df28d784b2938a85968ab40fddca0cf3c8317beb95f584d8d794c7"
     },
     {
       "description": "Averaged the cycle values dated in each calendar month (arithmetic mean). Of the 405 months published, 9 hold 2, 362 hold 3, 34 hold 4 cycles. The month of the last cycle (2026-10) is not published because the record stops part-way through it.",
-      "inputs": ["ed2727fe91d973d3d09b436f73c2a352350c922be1734b7c577c20d5d833109a"],
+      "inputs": ["751b2b4657bb66b33f7914fcb7b6e4a2b3597baf03ecd05479632732b334004c"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/ocean/aviso_gmsl.py",
       "transform_sha256": "e2b1d842e3df28d784b2938a85968ab40fddca0cf3c8317beb95f584d8d794c7"
     },
     {
       "description": "Re-based to the mean of the twelve 1993 monthly values (7.234 mm on AVISO's scale, which has no stated reference period) and converted from metres to millimetres.",
-      "inputs": ["ed2727fe91d973d3d09b436f73c2a352350c922be1734b7c577c20d5d833109a"],
+      "inputs": ["751b2b4657bb66b33f7914fcb7b6e4a2b3597baf03ecd05479632732b334004c"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/ocean/aviso_gmsl.py",
       "transform_sha256": "e2b1d842e3df28d784b2938a85968ab40fddca0cf3c8317beb95f584d8d794c7"
     },
     {
       "description": "AVISO's 1-sigma uncertainty envelope is defined for its own cycle values and is not published for these monthly means.",
-      "inputs": ["ed2727fe91d973d3d09b436f73c2a352350c922be1734b7c577c20d5d833109a"],
+      "inputs": ["751b2b4657bb66b33f7914fcb7b6e4a2b3597baf03ecd05479632732b334004c"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/ocean/aviso_gmsl.py",
       "transform_sha256": "e2b1d842e3df28d784b2938a85968ab40fddca0cf3c8317beb95f584d8d794c7"
@@ -83,5 +83,5 @@
     "label": "millimetres",
     "short": "mm"
   },
-  "vintage": "2026-11-21 (doi:10.24400/527896/AVISO-2025.010)"
+  "vintage": "2026-11-28 (doi:10.24400/527896/AVISO-2025.010)"
 }
