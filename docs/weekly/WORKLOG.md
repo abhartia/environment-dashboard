@@ -3,6 +3,89 @@
 One entry per Sunday run of the data steward routine (newest first): what was refreshed, what failed and why, what
 was fixed, what depth was added, dead ends, and what the next run should do first.
 
+## 2026-11-29
+
+Fourth run on the Windows machine. `%USERPROFILE%\.secrets` now holds the renewed Earthdata token, whose `exp` is
+2027-01-24 (56 days left). It still has no R2, GFW, Internet Archive or EIA keys. A fresh worktree was made from
+origin/main (265a89f), with the snapshot cache and private exports copied from the main checkout. All 678 snapshots
+were already cached and verified. CI and deploy were green.
+
+**Refresh (3cd4ad0).** `envdash refresh` took about 20 minutes, and validate reported 0 problems. New vintages:
+- C3S Climate Pulse to 27 November.
+- EFFIS 2026: 703,827 → 704,245 ha.
+- FAO FRA re-download: world forest area 2025 is 4,140,443.71 → 4,140,426.59 thousand ha, a producer revision.
+- AVISO file of 28 November (values unchanged).
+- Climate Watch NDC tracker (156, unchanged), Systems Change Lab, NSIDC, OSI SAF and OISST.
+- FAOSTAT's catalogue was restamped on 23 November. The release is still 6 November and every value is unchanged
+  (checked indicator by indicator).
+- nasa-ssh-gmsl fetched again with the new token (no transform reads it yet).
+
+Every value move was checked against HEAD. There are no errata. Recovered and closed: grant-2025 (#17),
+ipcc-ar6-wg1-spm1 (#25), nasa-ssh-gmsl (#18) and rajalehto-helo-2025 (#26). Three snapshot facts were re-pinned
+(AVISO's record date, its vintage, and the NDC tracker's retrieval date).
+
+**Failed.**
+- `ember-yearly`: Ember's file is unchanged since 17 November (not-modified), so the by-country indicators stay held
+  (#24).
+- `gfw-tree-cover-loss`: no key (#16).
+- `unep-agr-2025`: manual (#3).
+- `stechemesser-2024`: **terms check failed (new issue).** Zenodo's record page for 12773811 no longer prints the
+  sentence "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the
+  condition that the creator is appropriately credited." Its Rights box now shows only the licence name, "Creative
+  Commons Attribution 4.0 International". The record's API still gives `license: cc-by-4.0`, last updated
+  2024-08-23, so the licence has not changed: Zenodo changed the page. I tried to change the registry quote to the
+  licence name. The run's permission check refused, since the registry says a person re-reads the terms first. So
+  the source stays frozen. Its published values come from the pinned v4 deposit and do not change either way.
+  Zenodo also began answering this machine with HTTP 403 ("unusual traffic") after the refresh.
+
+**Depth shipped: G2, heat-related deaths to 2023.** New source `lancet-countdown-2026` (CC BY-NC-SA 4.0,
+noncommercial; quote unchanged on use-our-data, read today), with only the 1.1.5 workbook registered so far. New
+indicator `heat.lancet-2026.deaths-global`, 2006–2023, latest 708,665 in 2023. A publisher check against the key
+finding's "record-high 710,000" passes. `/people?v=deaths` now draws it. The 2025 report's
+`heat.lancet-2025.deaths-global` (1990–2021) was retired: its transform, its artifact and its authors in the 2025
+credit were removed, and the 2025 notice now names ERA5 for 1.1.1, 1.1.3 and 1.2.3. It could not be kept, because
+the method changed (2021 is 558,304 in 2025 and 389,402 in 2026), vintages are never spliced, and a published
+series must be drawn by a node. The other ten 2025 Lancet indicators kept identical values; only their credit text
+changed. I chose G2 because it was "next run first" for two weeks and the site's series ended in 2021. The rest of
+the 2026 report is now G7, and the attributed share is G8.
+
+Quirks in the 2026 workbook, each handled explicitly in `lancet_countdown_2026.py`:
+- The citation has no day ("published online October 2026"), so `date_published` is 2026-10.
+- The Global sheet ends in blank rows, which are dropped. A partly empty row still stops the build.
+- The guidance table describes Counterfactual AF and AN columns that no sheet holds.
+
+The current.json pointer `lancet-countdown-2025/heat-mortality-1-1-5` is left in place: validate accepts it, and it
+keeps the retired snapshot restorable.
+
+**Visual check (built-in browser, static export on :3201).**
+- `/people?v=deaths` at desktop draws 18 years of the area chart and both cards. The number links to
+  `/data/heat/lancet-2026/deaths-global#2023`.
+- At 375×812 there is no page scroll either way.
+- The data page shows the file, sha256 and citation.
+- Console errors are only the local server's 404s on Next RSC prefetch files, as in earlier runs.
+
+**Gates.** ruff, ruff format, `pytest -q` (1,122 passed), `envdash validate`
+(0 problems), gen:api clean, typecheck, lint, `npm test` (235), and build with check-build (5,475 files, 215
+indicators). Snapshot tests: 465 passed. The expected failures are the three UNEP-annex tests and the golden rebuild
+(WinError 1314). The three re-pinned facts now pass, and all 29 Lancet tests pass on the real workbooks.
+
+**Not archived.** There are still no R2 or Internet Archive keys, so this week's 25 new snapshots, including the 2026
+Lancet workbook 6e5c7c08…, have no `r2_key`. Their bytes were copied into the main checkout's `pipeline/.snapshots`
+before the worktree was removed. No private export changed.
+
+**Owner actions.**
+1. Re-read stechemesser-2024's terms (zenodo.org/records/12773811, Rights box) and set its `licence_quote` to
+   "Creative Commons Attribution 4.0 International" with `checked_on`. The licence itself is unchanged (issue
+   `source:stechemesser-2024`).
+2. Put `r2-envdash-access-key-id`, `r2-envdash-secret-access-key`, `gfw-api-key`, `archive-org-s3-access`,
+   `archive-org-s3-secret` and `eia-api-key` in `%USERPROFILE%\.secrets` as DPAPI files. Four weeks of snapshots are
+   waiting to be archived.
+3. As before: the Living Planet Report 2026 CSVs, `AGR2025_Online_Annexes.pdf`, the IDMC key, and optionally telling
+   Ember about its small-territory shares.
+
+**Next run first.** Re-fetch Ember. Then G7: move 1.1.1 heatwave days to the 2026 report, the same way as 1.1.5.
+Check whether the stechemesser quote was updated, and run `envdash archive` if the R2 keys exist.
+
 ## 2026-11-22
 
 Third run on the Windows machine. Still no run secrets in `%USERPROFILE%\.secrets` (only two unrelated keys), so GFW,
