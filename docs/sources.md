@@ -257,6 +257,21 @@ the same day; see "what the changes mean where you live").
 - **Upstream credits.** 1.2.2 names SPEI without a version (SPEIbase is ODbL), so the notice credits SPEI. The Copernicus
   notice now names only the indicators computed from ERA5 or ERA5-Land (1.1.1, 1.1.3, 1.1.5 and 1.2.3).
 
+## Decision on heat-related deaths from the Lancet Countdown 2026 report (2026-11-29)
+
+- **The 2026 report is its own registry entry (`lancet-countdown-2026`, CC BY-NC-SA 4.0, noncommercial).** The terms
+  page (lancetcountdown.org/use-our-data/) still carries the quote word for word, and the 1.1.5 workbook's guidance
+  sheet repeats the licence. Only the 1.1.5 workbook is registered so far. Each other indicator moves to the 2026
+  report under a new id once its own workbook is read, and until then it stays on the 2025 report.
+- **1.1.5 is a method change, so the 2025 series was retired, not joined.** The 2026 workbook covers 2006–2023, while
+  the 2025 one covered 1990–2021, and the two disagree for the years both cover (2021: 389,402 in 2026, 558,304 in
+  2025). `heat.lancet-2025.deaths-global` was removed, and `heat.lancet-2026.deaths-global` replaces it on
+  `/people?v=deaths`. The 2025 snapshot stays in the manifests as the record of what was published until then.
+- **What it may say.** Factual AN counts deaths from heat of any cause. The workbook also gives the share it
+  attributes to climate change (Pct Climate Change, 71.5 % in 2023), which is not published yet. It would need its
+  own view, worded as the producer's attribution. Its guidance table also describes counterfactual columns that no
+  sheet holds. The publisher check is the key finding's "record-high 710,000 estimated deaths" in 2023.
+
 ## Decision on a second estimate of deaths from fossil-fuel air pollution: Lelieveld et al. 2023 (2026-10-12)
 
 Evidence: docs/research/sources-consequences-2026-10-11.json (research[5] candidate 1 and verification[5] verdict 1).

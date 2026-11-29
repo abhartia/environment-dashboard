@@ -200,7 +200,7 @@
       "title": "How many times adaptation needs exceed international public adaptation finance"
     },
     {
-      "bytes": 43568,
+      "bytes": 43493,
       "description": "Deaths each year worldwide attributable to outdoor fine particles (PM2.5) from each emitting sector and fuel, 2007–2022, as modelled by the Lancet Countdown with IIASA's GAINS model (indicator 3.2.1). Deaths from burning coal, oil and gas are a harm of the burning itself, not of the warming.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -208,7 +208,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:e32cf41e7d995235047c17d930a2b38ce3a84a63acff9787e64d106e7ea07b26",
+      "hash": "sha256:1742d6f16d6ac3f16a98ae5cb2f85687e2969bd05c14e693da7826c0a074ebd9",
       "licenses": [
         {"name": "CC-BY-NC-SA-4.0", "path": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "title": "CC BY-NC-SA 4.0"}
       ],
@@ -235,12 +235,12 @@
         "missingValues": [""]
       },
       "sources": [
-        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
+        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heatwaves, work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
       ],
       "title": "Deaths from outdoor air pollution by sector and fuel, world"
     },
     {
-      "bytes": 5754,
+      "bytes": 5679,
       "description": "Deaths each year worldwide from breathing outdoor fine particles (PM2.5) from burning coal, oil and gas, 2007–2022: a harm of the burning itself, not of the warming. Calculated by adding the Lancet Countdown's deaths from coal and from liquids and gas over all seven emitting sectors (indicator 3.2.1), modelled with IIASA's GAINS model.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -248,7 +248,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:5b8d3d6ce2a5e9b97c83d5cab88b8b0c678f0e55ac100e69a2c3a81596d5167b",
+      "hash": "sha256:1d1b3f92c4bb3a55fd233ddda4f8bc8db7213506d050dd19d0fd0407dca58839",
       "licenses": [
         {"name": "CC-BY-NC-SA-4.0", "path": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "title": "CC BY-NC-SA 4.0"}
       ],
@@ -274,7 +274,7 @@
         "missingValues": [""]
       },
       "sources": [
-        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
+        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heatwaves, work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
       ],
       "title": "Deaths from fossil-fuel air pollution, world"
     },
@@ -1514,7 +1514,7 @@
       "title": "Times people were forced from home by weather-related disasters, by hazard (estimated)"
     },
     {
-      "bytes": 17799,
+      "bytes": 17724,
       "description": "Percent of the world's land with at least one, three or six months of extreme meteorological drought in each year, 1951–2024, estimated by the Lancet Countdown (indicator 1.2.2) from a drought index (SPEI-6, against 1986–2005). The index weighs precipitation against the evaporative demand of the air, so warmer air itself pushes it towards drought. It is not drought caused by climate change, and it does not measure water or crop shortages or the people affected.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -1522,7 +1522,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:9a2e00abc08be394eec86687024fb03a620b094f22a23943eab27e9447c7a908",
+      "hash": "sha256:e281b00bca07a2251e5cf566ad2406b214f82692d77922c32f52203195386b9b",
       "licenses": [
         {"name": "CC-BY-NC-SA-4.0", "path": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "title": "CC BY-NC-SA 4.0"}
       ],
@@ -1548,7 +1548,7 @@
         "missingValues": [""]
       },
       "sources": [
-        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
+        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heatwaves, work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
       ],
       "title": "Share of land in extreme drought, world"
     },
@@ -5552,45 +5552,7 @@
       "title": "Price of meat substitutes compared with meat in Germany and Spain (Siegrist et al. 2024)"
     },
     {
-      "bytes": 3728,
-      "description": "Deaths attributable to heat each year worldwide, 1990–2021, as estimated by the Lancet Countdown (indicator 1.1.5). The numbers are modelled from temperature–mortality relationships, not counted.",
-      "dialect": {
-        "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
-        "commentChar": "#"
-      },
-      "encoding": "utf-8",
-      "format": "csv",
-      "hash": "sha256:39df9ab841c8f5afbc213c9aa5ceb8ae640273029eb9eabd5bce5b9cb176ad96",
-      "licenses": [
-        {"name": "CC-BY-NC-SA-4.0", "path": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "title": "CC BY-NC-SA 4.0"}
-      ],
-      "mediatype": "text/csv",
-      "name": "heat.lancet-2025.deaths-global",
-      "path": "v1/indicators/heat.lancet-2025.deaths-global.csv",
-      "schema": {
-        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
-        "fields": [
-          {"name": "indicator_id", "type": "string"},
-          {"name": "entity", "type": "string"},
-          {"description": "ISO 8601 year, year-month or date; empty when the row is dated by age_bp", "name": "period", "type": "string"},
-          {"description": "deaths (deaths)", "name": "value", "type": "number"},
-          {"name": "lower", "type": "number"},
-          {"name": "upper", "type": "number"},
-          {"name": "interval", "type": "string"},
-          {"name": "status", "type": "string"},
-          {"name": "note", "type": "string"},
-          {"name": "missing_reason", "type": "string"},
-          {"description": "Age in years before 1950 as published (negative after 1950); empty when the row is dated by period", "name": "age_bp", "type": "number"}
-        ],
-        "missingValues": [""]
-      },
-      "sources": [
-        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
-      ],
-      "title": "Heat-related deaths, world"
-    },
-    {
-      "bytes": 300802,
+      "bytes": 300727,
       "description": "Heatwave days that people were exposed to on average each year, 2020–2024, in the world and in each of 220 countries and territories: as observed, as expected in a modelled climate without human-caused warming, and the difference attributable to climate change, from the Lancet Countdown (indicator 1.1.1). Estimates for small countries are more uncertain, as the producer notes; where a country had fewer heatwave days than its modelled counterfactual, the attributable value is negative.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -5598,7 +5560,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:2b8b5f9de75705486b74bbb6ee2674af569a254eaf6271e811d970488ae5a668",
+      "hash": "sha256:eab705d0339c0b46841efca6931de09d0668f6c73fd2af83c392b72fb4528c37",
       "licenses": [
         {"name": "CC-BY-NC-SA-4.0", "path": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "title": "CC BY-NC-SA 4.0"}
       ],
@@ -5624,12 +5586,12 @@
         "missingValues": [""]
       },
       "sources": [
-        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
+        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heatwaves, work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
       ],
       "title": "Heatwave days per person, observed and attributable to climate change, world and by country"
     },
     {
-      "bytes": 3179,
+      "bytes": 3104,
       "description": "Heatwave days that people were exposed to on average each year, 2020–2024, as observed, as expected in a modelled climate without human-caused warming, and the difference attributable to climate change, from the Lancet Countdown (indicator 1.1.1).",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -5637,7 +5599,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:4ac84107a9ae894cc933934dc09a5df53c683bc53f8090a3885d5d746cdad927",
+      "hash": "sha256:a3fede443d4e38d807fc717221415ca9f60502b549b0420f71cadd1ae72bec4b",
       "licenses": [
         {"name": "CC-BY-NC-SA-4.0", "path": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "title": "CC BY-NC-SA 4.0"}
       ],
@@ -5663,12 +5625,12 @@
         "missingValues": [""]
       },
       "sources": [
-        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
+        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heatwaves, work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
       ],
       "title": "Heatwave days per person, observed and attributable to climate change, world"
     },
     {
-      "bytes": 9852,
+      "bytes": 9777,
       "description": "Heatwave days that adults over 65 and infants under one year old were exposed to on average each year worldwide, 1980–2024, from the Lancet Countdown (indicator 1.1.1). These are heatwaves of any cause as observed in ERA5; the days are not attributed to climate change.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -5676,7 +5638,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:484af09629ed219d6a83e39a94fd75afc1ba1ac90d446594c56aeb2a29b6958e",
+      "hash": "sha256:31786aa1902a70e0ec2dc2e128920654f35a9547cc2c0c2afe233eac1407b66d",
       "licenses": [
         {"name": "CC-BY-NC-SA-4.0", "path": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "title": "CC BY-NC-SA 4.0"}
       ],
@@ -5702,12 +5664,12 @@
         "missingValues": [""]
       },
       "sources": [
-        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
+        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heatwaves, work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
       ],
       "title": "Heatwave days per person for adults over 65 and infants, world"
     },
     {
-      "bytes": 17008,
+      "bytes": 16933,
       "description": "Working hours that heat stress could have cost each year worldwide, 1990–2024, in services, manufacturing, agriculture and construction, as estimated by the Lancet Countdown (indicator 1.1.3).",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -5715,7 +5677,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:d948ed82ff5d12153ab698a2dd916d16b667e36d60504dac457764b79f83aace",
+      "hash": "sha256:3046ce8a3de7b93b55bca75021dea1890c1b13039dc4012b50263c8e5c2a933d",
       "licenses": [
         {"name": "CC-BY-NC-SA-4.0", "path": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "title": "CC BY-NC-SA 4.0"}
       ],
@@ -5741,12 +5703,12 @@
         "missingValues": [""]
       },
       "sources": [
-        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
+        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heatwaves, work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
       ],
       "title": "Potential work hours lost to heat, world"
     },
     {
-      "bytes": 644217,
+      "bytes": 644142,
       "description": "Working hours that heat stress could have cost each worker on average each year, 1990–2024, in the world and in each of 219 countries and territories, across services, manufacturing, agriculture and construction, as estimated by the Lancet Countdown (indicator 1.1.3). Heat of any cause: the hours are not attributed to climate change. Where the producer's sheet has no one employed in the four sectors, or no value, the year is published as missing.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -5754,7 +5716,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:04259ff70942b9a7d0f6ea9dd80c5c5a608384ca8791141a2334c235e052f244",
+      "hash": "sha256:2cf2cbebf5cc46bd2df66cce4d9738cc44b7584c87b89b61364145d2507bc821",
       "licenses": [
         {"name": "CC-BY-NC-SA-4.0", "path": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "title": "CC BY-NC-SA 4.0"}
       ],
@@ -5779,9 +5741,47 @@
         "missingValues": [""]
       },
       "sources": [
-        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
+        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heatwaves, work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
       ],
       "title": "Potential work hours lost to heat per worker, world and by country"
+    },
+    {
+      "bytes": 2335,
+      "description": "Deaths attributable to heat each year worldwide, 2006–2023, as estimated by the Lancet Countdown's 2026 report (indicator 1.1.5). The numbers are modelled from temperature–mortality relationships, not counted, and count heat of any cause.",
+      "dialect": {
+        "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
+        "commentChar": "#"
+      },
+      "encoding": "utf-8",
+      "format": "csv",
+      "hash": "sha256:c455ca79bfac954be8f6c886d9f37bc2b598714ae930f45bf013a1563ae1a433",
+      "licenses": [
+        {"name": "CC-BY-NC-SA-4.0", "path": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "title": "CC BY-NC-SA 4.0"}
+      ],
+      "mediatype": "text/csv",
+      "name": "heat.lancet-2026.deaths-global",
+      "path": "v1/indicators/heat.lancet-2026.deaths-global.csv",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "fields": [
+          {"name": "indicator_id", "type": "string"},
+          {"name": "entity", "type": "string"},
+          {"description": "ISO 8601 year, year-month or date; empty when the row is dated by age_bp", "name": "period", "type": "string"},
+          {"description": "deaths (deaths)", "name": "value", "type": "number"},
+          {"name": "lower", "type": "number"},
+          {"name": "upper", "type": "number"},
+          {"name": "interval", "type": "string"},
+          {"name": "status", "type": "string"},
+          {"name": "note", "type": "string"},
+          {"name": "missing_reason", "type": "string"},
+          {"description": "Age in years before 1950 as published (negative after 1950); empty when the row is dated by period", "name": "age_bp", "type": "number"}
+        ],
+        "missingValues": [""]
+      },
+      "sources": [
+        {"path": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2026: heat-related deaths"}
+      ],
+      "title": "Heat-related deaths, world"
     },
     {
       "bytes": 82740,
@@ -6873,7 +6873,7 @@
       "title": "Progress of the shifts needed for 1.5 °C (Systems Change Lab)"
     },
     {
-      "bytes": 6090,
+      "bytes": 6015,
       "description": "Average number of days a year on which daily precipitation at a place on land exceeded its local 1961–1990 99th percentile, for each year of 1961–1990 and 1995–2024, from the Lancet Countdown (indicator 1.2.3) using the ERA5-Land reanalysis. It counts days of heavy rainfall, not floods, and is not attributed to climate change. The workbook has no values for 1991–1994.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -6881,7 +6881,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:b5e61d57a8d41095256bf7c0cbebf7ce4995705cbd881ba963885f39758c2b67",
+      "hash": "sha256:312be84fbdef44c2f9c6b428ca1c0f73851e5ad343403d1bc5d8eb0db7339aaf",
       "licenses": [
         {"name": "CC-BY-NC-SA-4.0", "path": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "title": "CC BY-NC-SA 4.0"}
       ],
@@ -6906,7 +6906,7 @@
         "missingValues": [""]
       },
       "sources": [
-        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
+        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heatwaves, work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
       ],
       "title": "Days of extreme rainfall per year over land, world"
     },
@@ -7215,7 +7215,7 @@
       "title": "Sea level rise from glaciers since 1975 (WGMS)"
     },
     {
-      "bytes": 3411,
+      "bytes": 3336,
       "description": "Deaths each year worldwide from breathing fine particles (PM2.5) in the smoke of fires, 2003–2024, as modelled by the Lancet Countdown (indicator 1.2.1). It counts all fire smoke: the share caused by climate change is not attributed.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -7223,7 +7223,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:780a1e4923d9dc4b4ae010df959568dadac92124952ad637ad7765d186a5787c",
+      "hash": "sha256:9a5ea1a6d96682db02a6403ad4578422b72203ab85bcd2e0aa116a8c190a965c",
       "licenses": [
         {"name": "CC-BY-NC-SA-4.0", "path": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "title": "CC BY-NC-SA 4.0"}
       ],
@@ -7248,7 +7248,7 @@
         "missingValues": [""]
       },
       "sources": [
-        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
+        {"path": "https://lancetcountdown.org/explore-our-data/", "title": "Lancet Countdown on Health and Climate Change (led by University College London): Lancet Countdown 2025: heatwaves, work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution"}
       ],
       "title": "Deaths from wildfire smoke, world"
     },

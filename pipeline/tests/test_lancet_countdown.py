@@ -26,7 +26,6 @@ pytestmark = pytest.mark.filterwarnings("ignore:DrawingML support is incomplete:
 
 SOURCE = "lancet-countdown-2025"
 IDS = {
-    "heat.lancet-2025.deaths-global",
     "heat.lancet-2025.labour-hours-global",
     "heat.lancet-2025.heatwave-days-global",
     "heat.lancet-2025.heatwave-days-countries",
@@ -170,35 +169,11 @@ def test_declared_constants_of_the_new_workbooks():
         assert "modelled" in d[i]
     # The notice names ERA5 only for the indicators computed from it, and credits SPEI for 1.2.2.
     notice = load_registry(Paths.default()).sources[SOURCE].obligations.notice or ""
-    assert "Indicators 1.1.1, 1.1.3, 1.1.5 and 1.2.3 are computed from ERA5 or ERA5-Land" in notice
+    assert "Indicators 1.1.1, 1.1.3 and 1.2.3 are computed from ERA5 or ERA5-Land" in notice
     assert "Indicator 1.2.2 is computed from the Standardised Precipitation-Evapotranspiration Index" in notice
 
 
 # --- full real workbooks (snapshot cache) -------------------------------------------------------------------------
-
-
-@pytest.mark.snapshot
-def test_deaths_and_the_key_finding():
-    raw = _current_bytes(SOURCE, lc.MORTALITY.artifact_id)
-    obs, g = lc.parse_mortality(raw)
-    assert g.report_year == 2025 and g.published.isoformat() == "2025-10-29"
-    by = {o.period: o.value for o in obs}
-    assert len(obs) == 32 and obs[0].period == "1990" and obs[-1].period == "2021"
-    assert by["2021"] == 558304 and by["1990"] == 260952
-    assert g.key_finding == (
-        "In 2012-2021, global heat-related mortality reached an estimated average 546,000 deaths annually, up 63.2% "
-        "from 335,000 in 1990-1999"
-    )
-    early = sum(Decimal(int(by[str(y)])) for y in range(1990, 2000)) / 10
-    late = sum(Decimal(int(by[str(y)])) for y in range(2012, 2022)) / 10
-    assert early == Decimal("334690.3")
-    assert _round(early, "1E3") == Decimal("335000")  # matches "335,000 in 1990-1999"
-    # The same workbook's annual values do not reproduce the other two figures of its key finding: the 2012-2021
-    # mean is 545,478.4 (545,000 to the nearest thousand, not 546,000) and the rise is 62.98%, not 63.2%. The WHO,
-    # Lancet Countdown region and HDI sheets sum to the same means. Recorded here, not adjusted.
-    assert late == Decimal("545478.4")
-    assert _round(late, "1E3") == Decimal("545000")
-    assert _round((late / early - 1) * 100, "0.01") == Decimal("62.98")
 
 
 @pytest.mark.snapshot
@@ -328,11 +303,11 @@ def test_a_per_worker_value_that_is_not_the_total_over_the_employed_is_refused()
 
 @pytest.mark.snapshot
 def test_a_different_report_year_is_refused():
-    raw = _current_bytes(SOURCE, lc.MORTALITY.artifact_id)
+    raw = _current_bytes(SOURCE, lc.SMOKE.artifact_id)
     report = "The 2025 report of the Lancet Countdown on health and climate change"
     edited = _replaced(raw, "DATA GUIDANCE", report, report, report.replace("2025", "2026"))
     with pytest.raises(lc.LancetFormatError, match="2026 report"):
-        lc.parse_mortality(edited)
+        lc.parse_smoke(edited)
 
 
 @pytest.mark.snapshot

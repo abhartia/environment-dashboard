@@ -1,5 +1,4 @@
-# Lancet Countdown on Health and Climate Change, 2025 global report: indicator workbooks 1.1.5 (heat-related
-# mortality), 1.1.3 (potential work hours lost to heat), 1.1.1 (heatwave exposure, two workbooks), 1.2.1 (deaths from
+# Lancet Countdown on Health and Climate Change, 2025 global report: indicator workbooks 1.1.3 (potential work hours lost to heat), 1.1.1 (heatwave exposure, two workbooks), 1.2.1 (deaths from
 # wildfire smoke), 1.2.2 (drought), 1.2.3 (extreme precipitation) and 3.2.1 (deaths from outdoor air pollution by
 # sector and fuel).
 # Evidence: docs/research/sources-impacts.json ("Lancet Countdown on Health and Climate Change: 2025 global indicator
@@ -60,14 +59,15 @@
 #   - The 1.1.1 vulnerable-populations workbook (registered 2026-10-04) gets its transform now. Its Global sheet also
 #     has over-75 columns that the guidance column table does not describe; they read 0 in 1980-1999, when the over-65
 #     columns do not, so they are not used.
+# Changed 2026-11-29: the 1.1.5 workbook (heat-related mortality, 1990-2021) is no longer registered here. Heat deaths
+# now come from the 2026 report (lancet-countdown-2026), whose method and years differ, so the two are never spliced.
+# Its snapshot (sha256 f6a18bde...31e0) stays in pipeline/manifests/snapshots as the record of what was published.
 id: lancet-countdown-2025
-title: "Lancet Countdown 2025: heat, wildfire smoke, drought, extreme rain and deaths from air pollution"
+title: "Lancet Countdown 2025: heatwaves, work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution"
 publisher: Lancet Countdown on Health and Climate Change (led by University College London)
 landing_url: https://lancetcountdown.org/explore-our-data/
 description: >-
-  Indicator data behind the 2025 report of the Lancet Countdown on health and climate change. Indicator 1.1.5:
-  deaths attributable to heat (number and share of all deaths), 1990 to 2021, for the world, WHO regions, Lancet
-  Countdown regions and Human Development Index groups, with no country values. Indicator 1.1.3: potential work hours
+  Indicator data behind the 2025 report of the Lancet Countdown on health and climate change. Indicator 1.1.3: potential work hours
   lost to heat, in total and for services, manufacturing, agriculture and construction, 1990 to 2024, for the world,
   regions, HDI groups and 219 countries. Indicator 1.1.1, two workbooks: heatwave days per person observed in 2020 to
   2024 compared with a modelled climate without human-caused warming, for the world and 220 countries; and heatwave
@@ -109,21 +109,20 @@ obligations:
   attribution: >-
     Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by A. J. Pershing and J. Giguere
     (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C.
-    Freyberg, B. Lemke and M. Otto; indicator 1.1.5 by J. Ballester, X. Basagaña and J. Ruiz-Cabrejos; indicator 1.2.1
-    by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by
-    K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025,
-    doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.
+    Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M.
+    Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S.
+    Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.
   attribution_modified: >-
     Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2025 report data: indicator
     1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable
-    populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.1.5 by J. Ballester, X. Basagaña
-    and J. Ruiz-Cabrejos; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello
-    and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang.
-    Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.
+    populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R.
+    Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich;
+    indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025,
+    doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.
   notice: >-
     Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and
-    anything built from these figures must be shared under the same licence. Indicators 1.1.1, 1.1.3, 1.1.5 and 1.2.3
-    are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information {year};
+    anything built from these figures must be shared under the same licence. Indicators 1.1.1, 1.1.3 and 1.2.3 are
+    computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information {year};
     neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus
     information or data it contains. Indicator 1.2.2 is computed from the Standardised Precipitation-Evapotranspiration
     Index (SPEI, Consejo Superior de Investigaciones Científicas).
@@ -132,12 +131,6 @@ obligations:
   no_endorsement: true
 acquisition: automatic
 artifacts:
-  - id: heat-mortality-1-1-5
-    url: https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.1.5_Data-Download_2025-Lancet-Countdown-Report-1.xlsx
-    format: xlsx
-    description: >-
-      Indicator 1.1.5, heat-related mortality: sheets DATA GUIDANCE, Global, WHO, LC and HDI with Year, AF (percent of
-      deaths attributable to heat) and AN (deaths attributable to heat), 1990-2021. No country sheet.
   - id: work-hours-lost-1-1-3
     url: https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.1.3_PWHL_Data-Download_2025-Lancet-Countdown-Report_v2-1.xlsx
     format: xlsx

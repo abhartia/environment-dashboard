@@ -1,0 +1,80 @@
+{
+  "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+  "description": "Deaths attributable to heat each year worldwide, 2006–2023, as estimated by the Lancet Countdown's 2026 report (indicator 1.1.5). The numbers are modelled from temperature–mortality relationships, not counted, and count heat of any cause.",
+  "dimensions": [],
+  "display": {
+    "decimals": 0
+  },
+  "geo_coverage": "global-only",
+  "headline_entity": "WLD",
+  "id": "heat.lancet-2026.deaths-global",
+  "kind": "series",
+  "latest": {
+    "age_bp": null,
+    "dims": {},
+    "entity": "WLD",
+    "period": "2023",
+    "status": "final",
+    "value": 708665.0
+  },
+  "licence": {
+    "name": "CC BY-NC-SA 4.0",
+    "spdx": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "licence_class": "noncommercial",
+  "notes": [],
+  "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicator 1.1.5 is computed from ERA5 and contains modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+  "origins": [
+    {"acquisition": "automatic", "artifact_id": "heat-mortality-1-1-5", "bytes": 99631, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-11-29", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": null, "sha256": "6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-mortality.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
+  ],
+  "processing": [
+    {
+      "description": "Read the Factual AN column (number of deaths attributable to heat) of the sheet 'Global' of the indicator 1.1.5 workbook of the Lancet Countdown 2026 report, one value a year 2006–2023. Values are published as in the workbook.",
+      "inputs": ["6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+      "transform_sha256": "f88819786db39d8f1ee2d9aca61c57ff55f673c6a81a2dbe561c3d4a6daca78b"
+    },
+    {
+      "description": "The workbook's guidance sheet gives the unit of Factual AN as deaths. The share of all deaths (Factual AF), the share attributed to climate change (Pct Climate Change) and the regional sheets are not published here.",
+      "inputs": ["6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+      "transform_sha256": "f88819786db39d8f1ee2d9aca61c57ff55f673c6a81a2dbe561c3d4a6daca78b"
+    },
+    {
+      "description": "Not joined to the 2025 report's series, which ran 1990–2021 on an earlier method: the years both cover differ (2021: 558,304 in the 2025 workbook, 389,402 in this one).",
+      "inputs": ["6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+      "transform_sha256": "f88819786db39d8f1ee2d9aca61c57ff55f673c6a81a2dbe561c3d4a6daca78b"
+    }
+  ],
+  "published_value": null,
+  "schema_version": 1,
+  "scope": {
+    "baseline": null,
+    "basis": "Modelled from the association between temperature and mortality, with the exposure-response function held constant over time (the workbook says this may overestimate deaths in later years, since it does not capture acclimation or adaptation) and annual average mortality rates. Inputs include ERA5 temperatures, UN population data, the World Mortality Dataset and the Global Burden of Disease Study 2021.",
+    "bunkers": null,
+    "geography": "World",
+    "gwp": null,
+    "lulucf": null
+  },
+  "superseded_by": null,
+  "table": {
+    "dims": {},
+    "entity": ["WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD"],
+    "period": ["2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023"],
+    "status": ["final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final"],
+    "value": [331464.0, 366637.0, 231245.0, 386219.0, 689193.0, 289492.0, 472335.0, 402105.0, 382194.0, 433081.0, 605853.0, 487271.0, 448817.0, 645840.0, 428726.0, 389402.0, 612045.0, 708665.0]
+  },
+  "time_basis": "calendar",
+  "title": "Heat-related deaths, world",
+  "unit": {
+    "code": "deaths",
+    "label": "deaths",
+    "short": "deaths"
+  },
+  "vintage": "2026 report"
+}

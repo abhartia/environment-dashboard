@@ -1,8 +1,13 @@
-"""Lancet Countdown 2025 report, world values: heat-related deaths (1.1.5), potential work hours lost to heat
-(1.1.3), heatwave days per person observed and attributable to climate change (1.1.1), heatwave days of infants and
-adults over 65 (1.1.1), deaths from wildfire smoke (1.2.1), the share of land in extreme drought (1.2.2), extreme
-precipitation events over land (1.2.3) and deaths from outdoor air pollution by sector and fuel (3.2.1). And by
-country: heatwave days observed and attributable to climate change (1.1.1) and work hours lost per worker (1.1.3).
+"""Lancet Countdown 2025 report, world values: potential work hours lost to heat (1.1.3), heatwave days per person
+observed and attributable to climate change (1.1.1), heatwave days of infants and adults over 65 (1.1.1), deaths from
+wildfire smoke (1.2.1), the share of land in extreme drought (1.2.2), extreme precipitation events over land (1.2.3)
+and deaths from outdoor air pollution by sector and fuel (3.2.1). And by country: heatwave days observed and
+attributable to climate change (1.1.1) and work hours lost per worker (1.1.3).
+
+Heat-related deaths (1.1.5) were read from this report until 2026-11-29. They now come from the 2026 report
+(lancet_countdown_2026.py, heat.lancet-2026.deaths-global). Its method changed: it covers 2006–2023 where the 2025
+report covered 1990–2021, and the two give different values for the years both cover. Because the vintages are never
+spliced, the 2025 indicator was retired rather than kept beside the 2026 one.
 
 Inputs: the indicator workbooks of source lancet-countdown-2025. Each has a DATA GUIDANCE sheet (report, indicator,
 the report's key finding, column units, licence and suggested citation) and one sheet per geography; the Global sheet
@@ -17,7 +22,7 @@ citation printed in the workbook must equal the registry's citation text, and th
 read from it ("published online Oct 29").
 
 Units. Each value column's unit is read from the guidance sheet's column table and must be what this module
-assumes: AN, Mortality (1.2.1) and the Deaths columns (3.2.1) deaths; the work-hours-lost columns "Hours in 1000s";
+assumes: Mortality (1.2.1) and the Deaths columns (3.2.1) deaths; the work-hours-lost columns "Hours in 1000s";
 Observed, Counterfactual, Attributable_to_CC and the average heatwave days of infants and over-65s "days"; the drought
 shares "%"; the 1.2.3 event count "Count". A changed unit, column header or sheet layout stops the build until a
 person re-reads the workbook.
@@ -61,7 +66,6 @@ from envdash.transform import Input, InputFile, PublisherCheck, Result, Spec, Tr
 SOURCE = "lancet-countdown-2025"
 REPORT_YEAR = 2025
 VINTAGE = f"{REPORT_YEAR} report"
-MORTALITY = Input(SOURCE, "heat-mortality-1-1-5")
 WORK_HOURS = Input(SOURCE, "work-hours-lost-1-1-3")
 HEATWAVE = Input(SOURCE, "heatwave-days-attributable-1-1-1")
 VULNERABLE = Input(SOURCE, "heatwave-exposure-vulnerable-1-1-1")
@@ -184,42 +188,6 @@ def read_table(wb: openpyxl.Workbook, sheet: str, columns: tuple[str, ...], name
 def dec(x: int | float) -> Decimal:
     """The number as stored in the workbook (shortest repr of the double), as an exact decimal."""
     return Decimal(repr(x)) if isinstance(x, float) else Decimal(x)
-
-
-# --- 1.1.5 heat-related deaths ------------------------------------------------------------------------------------
-
-MORTALITY_SHEET = "2025 Report Data_Global"
-MORTALITY_COLUMNS = ("Year", "AF", "AN")
-
-
-def parse_mortality(raw: bytes) -> tuple[list[Observation], Guidance]:
-    wb = _open(raw)
-    g = read_guidance(wb)
-    _check_guidance(g, "Indicator 1.1.5: Heat Related Mortality", {"AN": "Deaths", "AF": "%"}, "1.1.5")
-    rows = read_table(wb, MORTALITY_SHEET, MORTALITY_COLUMNS, "1.1.5")
-    obs = []
-    for year, _af, an in rows:
-        if not isinstance(an, int):
-            raise LancetFormatError(f"1.1.5: AN for {year} is {an!r}, not a whole number of deaths")
-        obs.append(Observation(entity="WLD", period=f"{year:04d}", value=float(an)))
-    return obs, g
-
-
-def _mortality(files: dict[str, InputFile]) -> Result:
-    obs, g = parse_mortality(files[MORTALITY.key].path.read_bytes())
-    return Result(
-        observations=obs,
-        vintage=VINTAGE,
-        year=str(g.report_year),
-        date_published=g.published.isoformat(),
-        steps=[
-            f"Read the AN column (number of deaths attributable to heat) of the sheet {MORTALITY_SHEET!r} of the "
-            f"indicator 1.1.5 workbook of the Lancet Countdown {g.report_year} report, one value a year "
-            f"{obs[0].period}–{obs[-1].period}. Values are published as in the workbook.",
-            "The workbook's guidance sheet gives the unit of AN as deaths. The share of all deaths (AF) and the "
-            "regional sheets are not published here.",
-        ],
-    )
 
 
 # --- 1.1.3 potential work hours lost ------------------------------------------------------------------------------
@@ -950,31 +918,6 @@ def _fossil_deaths(files: dict[str, InputFile]) -> Result:
 def transforms(paths: Paths) -> list[Transform]:
     here = Path(__file__)
     return [
-        Transform(
-            spec=Spec(
-                id="heat.lancet-2025.deaths-global",
-                title="Heat-related deaths, world",
-                description="Deaths attributable to heat each year worldwide, 1990–2021, as estimated by the Lancet "
-                "Countdown (indicator 1.1.5). The numbers are modelled from temperature–mortality relationships, "
-                "not counted.",
-                kind="series",
-                unit=Unit(code="deaths", label="deaths", short="deaths"),
-                display=Display(decimals=0),
-                scope=Scope(
-                    geography="World",
-                    basis="Modelled in three stages (Zhao et al. 2021): the association between temperature and "
-                    "mortality estimated in each location, pooled by multilevel meta-regression, and predicted for "
-                    "all countries. Inputs include ERA5 temperatures, UN population data, the World Mortality "
-                    "Dataset and the Global Burden of Disease Study 2021.",
-                ),
-                geo_coverage="global-only",
-                headline_entity="WLD",
-            ),
-            inputs=(MORTALITY,),
-            run=_mortality,
-            module_file=here,
-            validation=Validation(min_rows=32, value_range=(1.0, 5_000_000.0)),
-        ),
         Transform(
             spec=Spec(
                 id="heat.lancet-2025.labour-hours-global",

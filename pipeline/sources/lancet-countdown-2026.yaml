@@ -1,0 +1,107 @@
+# Lancet Countdown on Health and Climate Change, 2026 global report: indicator workbook 1.1.5 (heat-related
+# mortality). The other 2026 indicator workbooks are not registered yet; until each is, its 2025 values stay in
+# lancet-countdown-2025 (vintages are never spliced: a 2026 indicator gets its own id).
+# Checked 2026-11-29:
+#   - lancetcountdown.org/use-our-data/ -> 200 (101,442 bytes), carrying the licence text quoted below word for word
+#     (unchanged since 2026-10-04). The data portal (data.lancetcountdown.org/data-explorer) links to it and to the
+#     site's general Terms & Conditions, as before; the data files carry their own, more specific CC BY-NC-SA 4.0
+#     grant, which is what this entry relies on (as for lancet-countdown-2025).
+#   - The workbook's DATA GUIDANCE sheet names "The 2026 report of the Lancet Countdown on health and climate change",
+#     repeats the licence ("2.2 Data Licence", CC BY-NC-SA 4.0, attribution, non-commercial, share-alike) and says
+#     (2.3) "The data produced by third parties and made available by Lancet Countdown is subject to the license
+#     terms from the original third-party authors." Its inputs: UN population (2025), the World Mortality Dataset
+#     (Karlinsky and Kobak 2021), ERA5 (Copernicus Climate Change Service), GBD 2021 demographics, GPWv4 and WDI, as
+#     for the 2025 workbook. Hence the Copernicus notice below.
+#   - File: data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-
+#     mortality.xlsx -> 200, 99,631 bytes, xlsx MIME type, sha256 6e5c7c08...1c95 (the path segment is the start of
+#     the file's sha256). A new file gets a new path, so the URL pins the bytes.
+#   - Method change from the 2025 workbook: values run 2006-2023 (2025: 1990-2021), a fourth author (A. Pershing) is
+#     named, and the Global sheet adds "Pct Climate Change", the percent of heat-related deaths attributable to
+#     climate change (100 * (Factual AN - Counterfactual AN) / Factual AN). The guidance column table also describes
+#     Counterfactual AF and AN columns that no sheet holds. The overlapping years differ from the 2025 vintage
+#     (2021: 389,402 against 558,304), so the two are never spliced.
+#   - citation: Crossref for 10.1016/S0140-6736(26)01779-4 gives The Lancet 408(10567), 1979-2032, issued 2026-11,
+#     146 authors; only the three named in the workbook's suggested citation are listed below. The suggested
+#     citation says "published online October 2026" without a day.
+#   - /use-of-our-logo/ and the CC licence text: no logo, no endorsement (as for lancet-countdown-2025).
+id: lancet-countdown-2026
+title: "Lancet Countdown 2026: heat-related deaths"
+publisher: Lancet Countdown on Health and Climate Change (led by University College London)
+landing_url: https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality
+description: >-
+  Indicator data behind the 2026 report of the Lancet Countdown on health and climate change. Indicator 1.1.5: deaths
+  associated with heat (number and share of all deaths), 2006 to 2023, and the percent of those deaths attributed to
+  climate change, for the world, WHO regions, Lancet Countdown regions and Human Development Index groups, with no
+  country values. Deaths are modelled, not counted.
+citation:
+  type: article-journal
+  title: >-
+    The 2026 report of the Lancet Countdown on health and climate change: a decade of escalating health harms and a
+    decisive moment for all
+  author:
+    - {family: Romanello, given: Marina}
+    - {family: Walawender, given: Maria}
+    - {family: Israelsson, given: Jennifer}
+  issued: "2026"
+  publisher: Elsevier
+  container-title: The Lancet
+  volume: "408"
+  page: 1979-2032
+  DOI: 10.1016/S0140-6736(26)01779-4
+  URL: https://doi.org/10.1016/S0140-6736(26)01779-4
+  text: >-
+    Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate
+    change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online
+    October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4
+licence_class: noncommercial
+licence:
+  name: CC BY-NC-SA 4.0
+  spdx: CC-BY-NC-SA-4.0
+  url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+evidence:
+  terms_url: https://lancetcountdown.org/use-our-data/
+  licence_quote: >-
+    Lancet Countdown data, and associated data visualisations, are provided at no-cost under a Creative Commons
+    Attribution-Non Commercial-Share Alike Licence (CC BY-NC-SA 4.0).
+  checked_on: 2026-11-29
+  terms_check: page
+obligations:
+  attribution: >-
+    Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña,
+    J. Ruiz-Cabrejos and A. Pershing. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4.
+    CC BY-NC-SA 4.0.
+  attribution_modified: >-
+    Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2026 report data:
+    indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing. Romanello et al., The Lancet,
+    2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.
+  notice: >-
+    Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and
+    anything built from these figures must be shared under the same licence. Indicator 1.1.5 is computed from ERA5
+    and contains modified Copernicus Climate Change Service information {year}; neither the European Commission nor
+    ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
+  mirror_raw: true
+  no_logo: true
+  no_endorsement: true
+acquisition: automatic
+artifacts:
+  - id: heat-mortality-1-1-5
+    url: https://data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-mortality.xlsx
+    format: xlsx
+    description: >-
+      Indicator 1.1.5, heat-related mortality: sheets DATA GUIDANCE, Global, HDI Group, LC Region and WHO Region with
+      Year, Factual AF (percent of deaths attributable to heat), Factual AN (deaths attributable to heat) and Pct
+      Climate Change (percent of those deaths attributable to climate change), 2006-2023. No country sheet.
+status:
+  state: active
+  note: >-
+    The 2026 workbooks are on the Lancet Countdown's data portal, one file per indicator. Not a US federal product.
+  us_federal: false
+update_cadence: Annual global report in late October, with the indicator workbooks posted on the data portal
+next_release:
+  expected: 2027-10-27
+  note: The 2027 global report is expected in late October 2027; its workbooks will have new paths.
+  url: https://data.lancetcountdown.org/data-explorer
+research_ref: >-
+  docs/research/sources-impacts.json#Lancet Countdown on Health and Climate Change: 2025 global indicator data (heat
+  mortality 1.1.5, labour capacity 1.1.3, heatwave exposure 1.1.1, wildfire smoke 1.2.1, sea-level population 2.3.3
+  and others)

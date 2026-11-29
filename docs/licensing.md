@@ -99,6 +99,7 @@ Generated from `pipeline/sources/*.yaml` by `uv run envdash docs licensing` (run
 | `idmc-gidd` | Internal Displacement Monitoring Centre (IDMC), Norwegian Refugee Council | CC BY-NC-SA 3.0 IGO (IDMC API documentation; the export's own README states CC BY-NC) | noncommercial | yes | manual | 2026-10-12 (page) |
 | `jones-2025-national-contributions` | Jones et al. (University of East Anglia, CICERO and others) | CC BY-NC-SA 4.0 (inherited from PRIMAP-hist v2.7; the Zenodo deposit itself is labelled CC BY 4.0) | noncommercial | yes | automatic | 2026-10-04 (page) |
 | `lancet-countdown-2025` | Lancet Countdown on Health and Climate Change (led by University College London) | CC BY-NC-SA 4.0 | noncommercial | yes | automatic | 2026-10-12 (page) |
+| `lancet-countdown-2026` | Lancet Countdown on Health and Climate Change (led by University College London) | CC BY-NC-SA 4.0 | noncommercial | yes | automatic | 2026-11-29 (page) |
 | `net-zero-tracker-2025` | Net Zero Tracker (Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero) | CC BY-NC 4.0 (Net Zero Tracker data terms; the Zenodo record says CC BY 4.0) | noncommercial | no | automatic | 2026-10-08 (page) |
 | `unep-agr-2025` | United Nations Environment Programme (UNEP) | UNEP publication notice (non-profit reproduction with acknowledgement; no commercial use) | noncommercial | no | manual | 2026-10-08 (manual) |
 | `unep-egr-2025` | United Nations Environment Programme (UNEP) | UNEP publication notice (non-profit reproduction with acknowledgement; no commercial use) | noncommercial | no | manual | 2026-10-04 (manual) |
@@ -114,4 +115,4 @@ Generated from `pipeline/sources/*.yaml` by `uv run envdash docs licensing` (run
 | `poore-nemecek-2018` | Joseph Poore (University of Oxford) and Thomas Nemecek (Agroscope); published in Science; series processed by Our World in Data | All rights reserved (Science, exclusive licensee AAAS); no data licence | display-only | no | automatic | 2026-10-04 (page) |
 | `un-m49` | United Nations Statistics Division | © United Nations; UN website Terms of Use (personal, non-commercial use; no redistribution or derivative works) | display-only | no | automatic | 2026-10-04 (page) |
 
-109 sources: 89 open, 2 share-alike, 10 noncommercial, 3 no-derivatives, 5 display-only.
+110 sources: 89 open, 2 share-alike, 11 noncommercial, 3 no-derivatives, 5 display-only.
