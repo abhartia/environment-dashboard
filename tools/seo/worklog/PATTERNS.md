@@ -48,4 +48,8 @@ routine. They are here because they cost those routines weeks. Confirm each one 
 
 ## Learned here
 
-(none yet)
+- **A link that is only in a client-loaded menu does not exist for crawlers.** On 2026-11-30 `/data` and `/sources`
+  were "unknown to Google" while every page's menu linked them: the sheet is fetched on first open. Count inbound
+  links in the built HTML (`web/out`), not in the components. check-build now requires the hub links.
+- **The simmerlist RSC pattern holds here** (seen 2026-11-30): OAI-SearchBot fetches each chapter's `__next.*.txt`
+  payloads about as often as its HTML.

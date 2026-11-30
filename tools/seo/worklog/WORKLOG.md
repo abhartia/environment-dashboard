@@ -42,9 +42,83 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 
 | Shipped | Change | Expected effect | Review after |
 |---|---|---|---|
+| 2026-11-30 | **Header links to `/data` and `/sources` on every page** (`9147af2`), server-rendered; check-build requires both. | Google discovers both hubs, then the 25 data pages it called "URL is unknown" (they hang only from the hubs and their source pages). Index state per type: hub 0/2 and dataset 180/215 today. | 2026-12-14 |
 | 2026-11-29 | **Source pages titled "…: source and licence"**, and the build fails on any duplicate `<title>` among sitemap pages. | The 111 source pages stop competing with their data pages for the same title: `/sources/andre-2024` and `/data/attitudes/andre-2024/climate-support` are both indexed under distinct titles. | The first index_coverage snapshot, then 2026-12-20 |
 
 ---
+
+## 2026-11-30 — First run with every source answering: the data hubs were invisible to crawlers, and now are not
+
+**Growth.** One snapshot, so the per-day series are the sources' own 28-day histories. Google (Search Console's
+clock, lagging about two days): 98 impressions in the last 7 days against 106 the 7 before (-8%), 0 clicks against
+1; 967 impressions and 6 clicks in 28 days. Bing: 0 impressions in 28 days. Every visitor (Web Analytics): 525 visits
+in the last 7 days against 534 (-2%), 2,499 in 28 days. Readers who allow analytics (GA4, live since 2026-11-29):
+46 sessions, 15 engaged, 3 engaged from organic search; ChatGPT referred 18 sessions (10 engaged). Dashboard views
+opened beyond a chapter's first screen: 5 of 79 page views (0.11 per session). Web Analytics referrers from AI
+assistants: Gemini 11, ChatGPT 2, Perplexity 1.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics. No compare
+snapshot existed. The first fetch was stopped after 40 minutes, looking hung: URL Inspection takes about 6.2 seconds
+per call on Google's side, and 343 sequential calls outlast the routine's tool timeouts. Fixed (`f27c7ab`), and the
+fetch now takes 5.5 minutes.
+- **Index coverage** (URL Inspection, every sitemap URL): chapter 9/9, home 1/1, source 107/110, dataset 180/215,
+  reference 3/6, hub 0/2. Not indexed: 32 "URL is unknown to Google", 7 "Discovered - currently not indexed",
+  4 "Crawled - currently not indexed". The sitemap was last downloaded 2026-11-27, before our newest `<lastmod>`
+  (2026-11-29).
+- **Search Console:** ranked and ignored, with no click at position 1–5: `/data/food/faostat/livestock-ch4-by-animal`
+  (119 impressions, position 1.4; its queries are all withheld as rare), `/data/ev/iea/sales-share` (118; the queries
+  are searches for the IEA's API URL, developers rather than our readers), `/sources/faostat` (84). UK footprint
+  queries ("average carbon footprint uk") reach `/sources/defra-uk-carbon-footprint` at position 89.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 27,472, ChatGPT-User 570, Googlebot 423, bingbot 310,
+  PerplexityBot 271, Applebot 114, GPTBot 43. Claude-User (11), Amazonbot, DuckDuckBot and meta-externalagent have
+  no published IP list and are not counted as crawling.
+
+**Audit.** 18 pass, 1 warning, 0 fail. No change from 2026-11-29: the same 8 descriptions over 165 characters.
+`deployed build` passes after the push.
+
+**Bets reviewed.** None due. The source-title bet (2026-11-29) now has its first index snapshot: 107 of 110 source
+pages are indexed. Its review stays on 2026-12-20.
+
+**Read.**
+- **Discovery, not quality, is the gap.** 32 of the 41 unindexed URLs are "unknown", not "declined". `/data` had 0
+  internal links in the build and `/sources` 1 (from `/methods`). The only link to them was in the menu sheet, which
+  is fetched on first open, so it never appears in the HTML a crawler reads. The 25 unknown data pages each hang only
+  from `/data` and their source page. Google found the other 180 through the sitemap and chapter links, slowly.
+  The page most loaded by every visitor, `/data/co2/noaa-gml/annual-global` (247 loads in 28 days), is "Discovered -
+  currently not indexed" and has the same two links.
+- **OAI-SearchBot spends most of its fetches on RSC payloads.** Each chapter's `__next._tree.txt` and
+  `__next.…__PAGE__.txt` are fetched about as often as its HTML (about 550–600 a week each). This is the simmerlist
+  pattern (PATTERNS.md), now seen here.
+- **`/favicon.ico` answered 404 795 times** in 7 days to OAI-SearchBot alone. The site has no favicon at all.
+
+**Changes.**
+- `f27c7ab` tools/seo: URL Inspection runs on 8 workers, each with its own session. The fetch went from 35+ minutes
+  to 5.5.
+- `9147af2` The header renders Data, Sources and About on every page. They are hidden visually between 1280 and 1439
+  pixels, where the chapter nav fills the bar (measured 11 px of overflow at 1280); the markup is identical at every
+  width. check-build fails any indexable page without both hub links, and `docs/dashboard.md` says why. Checked
+  headless in Edge at 10 widths from 375 to 1920 (no overflow) and on production after the deploy. The preview pane
+  was declined for this unattended run.
+
+**Considered and not done.**
+- **Disallowing the RSC payloads in robots** (`/*__next.`), as simmerlist did. It is a second change to every page on
+  the day the header changed. Googlebot also fetches some of these files, and blocking a file a page's render needs
+  can hurt its rendering. Next run: check that the static HTML renders without them, then decide.
+- **A favicon.** The cheapest fix for 795 weekly 404s, but it is a brand asset: the `Mark` component's SVG as
+  `app/icon.svg` is the obvious candidate. Next run, or the owner's call.
+- **Retitling the ranked-and-ignored data pages.** Their queries are withheld (livestock) or are developers looking
+  for an API (IEA EVs). Nothing says the title is the problem yet.
+- **Per-place pages.** The UK footprint queries rank at 89 and the impressions are too few to choose 25 places. Wait.
+
+**Asks for the owner.**
+- Optional: in Search Console, resubmitting the sitemap or requesting indexing for `/data` and `/sources` would speed
+  up discovery. Per PATTERNS.md it buys a crawl, not an index entry; the header links should do it within days on
+  their own. Not done: no standing permission.
+- Bing shows 0 impressions in 28 days while bingbot made 310 verified fetches in 7. Worth a look in Bing Webmaster
+  Tools' index explorer for anything blocked.
+
+**Next.** Recount hub and dataset coverage, and see whether Google read the sitemap after 2026-11-29. Then decide the
+robots rule for RSC payloads (verify rendering first) and the favicon.
 
 ## 2026-11-29 — The routine exists (tools, playbook, GA4 with consent); no source was readable yet, so this was a setup run
 
