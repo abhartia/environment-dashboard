@@ -1,0 +1,23 @@
+[project]
+name = "envdash-seo"
+version = "0.1.0"
+description = "Search and reader signals, live-site audit and growth report for the environmentdashboard.org SEO routine"
+requires-python = ">=3.12"
+dependencies = [
+    "google-auth>=2.35",
+    "requests>=2.32",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.7"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # long strings and queries stay readable

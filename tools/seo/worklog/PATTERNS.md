@@ -1,0 +1,51 @@
+# Patterns
+
+Things that have been true more than once. The routine promotes a finding here when it has seen it twice; a single
+observation stays in the worklog. Each pattern says where it was learned, so a later run can check it still holds.
+
+## Inherited from the sibling sites
+
+These were learned the expensive way on simmerlist.com, wadecv.com and gigabiome.com, which run the same kind of
+routine. They are here because they cost those routines weeks. Confirm each one on this site before leaning on it.
+
+- **A missing source is not a zero.** Routines have read an unconfigured or failed source as "no traffic". Every
+  script here reports `unconfigured` and `error` distinctly, and growth.py prints gaps, not zeros.
+- **Rolling totals rise on a young site because the window is filling.** simmerlist read
+  130 → 243 → 372 → 566 rolling impressions as growth, when most of it was the window. Read per-day series.
+- **Index coverage before impressions.** simmerlist's audit was all green, with record impressions, while 0 of 25
+  sampled venue pages were indexed. Impressions cannot see pages Google declined.
+- **The Sitemaps API's `indexed` count is not an index count.** wadecv found it reporting 0 for a sitemap whose URLs
+  URL Inspection called indexed. Use URL Inspection per URL, and `lastDownloaded` to see whether Google has read
+  the current sitemap.
+- **Request indexing buys a crawl, not an index entry.** On simmerlist, 100 of 149 requested pages were crawled and
+  0 were indexed.
+- **A user agent is a claim, not an identity.** wadecv found most of its "Googlebot" and "GPTBot" rows were its own
+  verification crawls and a credential scanner wearing those names. Count crawlers by IP against their published
+  ranges.
+- **Resubmitting unchanged URLs to IndexNow teaches Bing to ignore you.** simmerlist posted about 5,000
+  already-sent URLs a day for twelve days. bingbot went from reading 812 of 857 new pages in a day to 0 of 68.
+  Submit a URL once per real change.
+- **Your own verification pollutes a small site's analytics.** On wadecv, one day of the operator verifying
+  production was 17 of the month's 39 pageviews and every funnel event the property had recorded. Opt the browser
+  out (`?envdash_analytics=off`) and record any production check.
+- **Build-time variables fail silently.** A `NEXT_PUBLIC_*` value set without a rebuild produces no tag and no
+  error. simmerlist lost weeks of analytics this way. The audit checks both tags on the live site.
+- **Unregistered GA4 custom dimensions are unreadable.** wadecv's event parameters were invisible for months
+  because none was registered in the property. Register a parameter before relying on it.
+- **Thin generated pages get a domain demoted.** simmerlist was demoted and then evicted from Google's index as
+  scaled content in August 2026, and had to cut its sitemap from tens of thousands of URLs to about a thousand.
+  wadecv noindexed 103 thin guides after a sitewide drop. Publish fewer, substantial pages.
+- **One link from the home page beats the sitemap for AI discovery.** A wadecv page linked only from the sitemap
+  stayed unfetched by ChatGPT, and one footer link from `/` got it fetched within hours. OAI-SearchBot fetched new
+  pages in about 32 minutes, while Googlebot took days.
+- **llms.txt was never fetched by an answer engine** on simmerlist. Keep it accurate, but it is not a lever.
+- **Next.js RSC prefetches can eat a crawler's budget.** On simmerlist, 84% of OAI-SearchBot's requests were
+  `?_rsc=` fetches, until robots disallowed `/*_rsc=`. This site's static export prefetches the same way
+  (`/about/__next._tree.txt?_rsc=…`), so check the crawler paths for them before assuming either way.
+- **5xx errors during deploys made Google cut its crawl rate** on simmerlist, and no other crawler reacted.
+- **Verifying the build is not verifying the deployed system.** wadecv's redirect passed every local check and never
+  fired in production. After a deploy, check the real origin.
+
+## Learned here
+
+(none yet)

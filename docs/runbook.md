@@ -126,7 +126,8 @@ Also (owner), by email:
   `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` (the build pulls the private exports).
 - Pipe secrets from the Keychain, never paste them:
   `security find-generic-password -s cloudflare-api-token-envdash-deploy -w | gh secret set CLOUDFLARE_API_TOKEN --env production`
-- Variables: `CLOUDFLARE_ACCOUNT_ID`, `NEXT_PUBLIC_CF_BEACON_TOKEN`.
+- Variables: `CLOUDFLARE_ACCOUNT_ID`, `NEXT_PUBLIC_CF_BEACON_TOKEN`, `NEXT_PUBLIC_GA_MEASUREMENT_ID` (the GA4 web
+  stream's `G-…` id; `check-deploy-env` refuses a production build without it).
 - Never use `pull_request_target`.
 
 ### 6. Launch (milestone 7)
@@ -137,6 +138,8 @@ Also (owner), by email:
    Google verifies a Domain property with a TXT record at the apex (`google-site-verification=…`); Bing has no TXT
    method and verifies with a CNAME (`<code>.environmentdashboard.org` → `verify.bing.com`, DNS only), or by import
    from Search Console. Never remove either record: the property stops being verified.
+4. The daily SEO routine (`tools/seo/`) reads both, plus GA4 and Cloudflare analytics. Its one-time setup (a reader
+   account, two secrets) is in `tools/seo/README.md`.
 
 ## Day to day
 

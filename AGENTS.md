@@ -11,6 +11,7 @@ exact file, fetch date, sha256, the transformation applied, and the licence. Tha
 | `pipeline/` | Python (uv). Fetches sources, snapshots raw bytes, transforms, validates, and exports to `data/`. The only door data comes through. |
 | `data/` | Pipeline output, committed. Never edit by hand. |
 | `web/` | Next.js 16 static export on Cloudflare Pages. Renders `data/`; never computes a published number itself. |
+| `tools/seo/` | The daily SEO and AI-discovery routine: signals, live-site audit, growth report, `PLAYBOOK.md` and its worklog. |
 | `docs/` | `runbook.md` (setup and operations), `sources.md` (source registry rules and decisions), `licensing.md`, `style.md` (voice), `dashboard.md` (how chapters and drill-downs work), `research/` (dated evidence). |
 
 ## Rules
