@@ -89,7 +89,7 @@ into the environment for a run only; none is a GitHub secret.
 | `gfw-api-key` | Global Forest Watch Data API | `GFW_API_KEY` |
 | `idmc-client-id` | IDMC GIDD API client_id, once IDMC issues it (sent as the client_id query parameter) | `IDMC_CLIENT_ID` |
 | `zenodo-envdash` | Zenodo token with `deposit:write`, `deposit:actions` | `ZENODO_TOKEN` |
-| `bing-webmaster-api-key` | Bing Webmaster Tools API key for the owner's whole Bing account (made for gigabiome; also used to add and verify environmentdashboard.org) | Local only |
+| `bing-webmaster-api-key` | Bing Webmaster Tools API key for the owner's whole Bing account (made for gigabiome; environmentdashboard.org is in the same account) | Local only |
 
 No source needs a Copernicus Marine login: ocean pH comes from HOT ALOHA.
 
@@ -136,8 +136,10 @@ Also (owner), by email:
 2. In Zenodo › GitHub, switch on `abhartia/environment-dashboard`, then cut release `v2026.10`.
 3. Add Search Console and Bing Webmaster properties for `https://environmentdashboard.org` and submit the sitemap.
    Google verifies a Domain property with a TXT record at the apex (`google-site-verification=…`); Bing has no TXT
-   method and verifies with a CNAME (`<code>.environmentdashboard.org` → `verify.bing.com`, DNS only), or by import
-   from Search Console. Never remove either record: the property stops being verified.
+   method. Its account (the one `bing-webmaster-api-key` belongs to) is verified by `web/public/BingSiteAuth.xml`,
+   with a CNAME `<code>.environmentdashboard.org` → `verify.bing.com` (DNS only) as a second method. On 2026-11-29
+   the API reported the site missing from that account, and the CNAME alone had not verified after ten minutes.
+   Never remove the TXT record, the XML file or the CNAME: the property stops being verified.
 4. The daily SEO routine (`tools/seo/`) reads both, plus GA4 and Cloudflare analytics. Its one-time setup (a reader
    account, two secrets) is in `tools/seo/README.md`.
 
