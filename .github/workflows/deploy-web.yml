@@ -27,6 +27,7 @@ jobs:
     env:
       NEXT_PUBLIC_SITE_URL: https://environmentdashboard.org
       NEXT_PUBLIC_CF_BEACON_TOKEN: ${{ vars.NEXT_PUBLIC_CF_BEACON_TOKEN }}
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
     steps:
       - uses: actions/checkout@v6
         with:

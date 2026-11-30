@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 
+import { Analytics } from "@/components/site/analytics";
 import { JsonLd } from "@/components/site/json-ld";
 import { siteGraph } from "@/lib/seo/structured-data";
 import { BRAND } from "@/lib/site";
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
 };
 
-// Cloudflare Web Analytics: cookieless, no consent banner needed. Empty token = off (check-deploy-env requires it).
+// Cloudflare Web Analytics: cookieless, counts every visit. Google Analytics (components/site/analytics.tsx) adds
+// engagement and referrals for visitors who allow it. Empty token = off (check-deploy-env requires both).
 const CF_BEACON = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -40,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             data-cf-beacon={JSON.stringify({ token: CF_BEACON })}
           />
         ) : null}
+        <Analytics />
       </body>
     </html>
   );
