@@ -1,7 +1,8 @@
 // Post-build checks on the static export in out/ (structure and helpers from gigabiome). Fails the build on:
 //  - missing robots.txt, sitemap.xml, llms.txt, 404.html or the IndexNow key file
 //  - a sitemap URL without an HTML file, or whose canonical isn't itself on https://environmentdashboard.org
-//  - an indexable page without exactly one <h1>, or without a link to /about; /about without the disclaimers
+//  - an indexable page without exactly one <h1>, or without a link to /about, /data and /sources; /about without the
+//    disclaimers
 //  - "live"/"real-time" claims, fabricated social proof, or imperative advice ("you should") in visible text
 //  - implementation vocabulary in story copy (format names are fine on /data, /sources, /methods, /status)
 //  - a [data-indicator] that doesn't resolve in the catalogue, or whose indicator has no /data page
@@ -260,6 +261,11 @@ for (const f of files.filter((f) => f.endsWith(".html"))) {
     if (h1s !== 1) fail(`${page}: ${h1s} <h1> elements, expected exactly 1`);
     // No footer: every page links to /about, which carries the disclaimers (checked below).
     if (!/<a\b[^>]*\shref="\/about"/.test(markup)) fail(`${page}: no link to /about (where the disclaimers are)`);
+    // The hubs are how crawlers reach every data and source page. The menu sheet is client-only, so a link there
+    // is invisible to them: on 2026-11-30 Google knew neither hub, nor 25 data pages linked only from them.
+    for (const hub of ["/data", "/sources"]) {
+      if (!new RegExp(`<a\\b[^>]*\\shref="${hub}"`).test(markup)) fail(`${page}: no server-rendered link to ${hub}`);
+    }
   }
 
   // Internal links must land on a page or a file in the export (no links to stories that do not exist yet).

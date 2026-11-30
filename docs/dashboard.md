@@ -53,7 +53,9 @@ down "one idea/disaggregation at a time", that never need scrolling, with no "bo
   viewport (`h-svh`, overflow hidden): views fill the space left under the header with `h-full`, never a calc. The
   reference pages (`(site)`: data, sources, methods, about) scroll as documents. There is no footer anywhere: the
   header menu holds the reference links and the disclaimers, every page links to `/about`, and `/about` carries the
-  disclaimers (check-build enforces both).
+  disclaimers (check-build enforces both). The menu is fetched on first open, so crawlers never see it: the header
+  itself links to `/data`, `/sources` and `/about` on every page, which is how search engines reach the data pages
+  (check-build enforces it).
 
 ## What each chapter opens on
 
