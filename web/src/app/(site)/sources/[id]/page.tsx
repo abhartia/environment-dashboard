@@ -19,7 +19,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/sources/[id]">): Promise<Metadata> {
   const s = source((await params).id);
   return {
-    title: s.title,
+    // A source's page is about the source (licence, files, status), not its numbers: its title says so, and never
+    // equals the title of a data page drawn from it.
+    title: `${s.title}: source and licence`,
     description: `${s.publisher}: ${s.title}. Licence, citation, files, update schedule and status.`.slice(0, 158),
     alternates: canonical(sourcePath(s.id)),
   };

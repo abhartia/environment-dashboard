@@ -167,6 +167,9 @@ if (existsSync(futureDir) && !futureNodes.has("root")) fail("dash-data/future/ro
 
 const sitemap = existsSync(join(OUT, "sitemap.xml")) ? readFileSync(join(OUT, "sitemap.xml"), "utf8") : "";
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+// Two pages with one <title> compete for the same results and read as duplicates (the SEO audit found
+// /sources/andre-2024 and its one indicator's page sharing a title on 2026-11-29).
+const titled = new Map();
 for (const url of urls) {
   const { pathname, origin } = new URL(url);
   if (origin !== CANONICAL_ORIGIN) fail(`sitemap URL on ${origin}, expected ${CANONICAL_ORIGIN}`);
@@ -179,6 +182,10 @@ for (const url of urls) {
   const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   const expected = pathname === "/" ? origin : url;
   if (canon !== expected) fail(`${pathname}: canonical is ${canon}, expected ${expected}`);
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
+  if (!title) fail(`${pathname}: no <title>`);
+  else if (titled.has(title)) fail(`${pathname}: same <title> as ${titled.get(title)}`);
+  else titled.set(title, pathname);
 }
 
 // --- HTML helpers ---------------------------------------------------------------------------
