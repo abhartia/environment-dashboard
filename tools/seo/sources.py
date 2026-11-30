@@ -24,7 +24,9 @@ import base64
 import ipaddress
 import os
 import re
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
@@ -48,6 +50,7 @@ GSC_SCOPE = "https://www.googleapis.com/auth/webmasters.readonly"
 GA_SCOPE = "https://www.googleapis.com/auth/analytics.readonly"
 CLOUD_SCOPE = "https://www.googleapis.com/auth/cloud-platform"
 TIMEOUT = 60
+INSPECT_WORKERS = 8  # URL Inspection: about 6 s a call server-side, 600 calls a minute allowed
 
 CHAPTERS = ("emissions", "energy", "air", "heat", "oceans", "people", "food", "action", "zero")
 
@@ -282,29 +285,38 @@ def fetch_index_coverage() -> SourceResult:
             | {"submitted": sum(int(c.get("submitted", 0)) for c in s.get("contents", []))}
             for s in r.json().get("sitemap", [])
         ]
-        urls = []
-        for entry in live_sitemap():
-            res = session.post(
+        local = threading.local()
+
+        def inspect(entry: dict) -> dict:
+            # A session per worker thread: requests sessions and credential refresh are not safe to share.
+            if not hasattr(local, "session"):
+                local.session = _google_session()
+            res = local.session.post(
                 "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
                 json={"inspectionUrl": entry["loc"], "siteUrl": GSC_PROPERTY},
                 timeout=TIMEOUT,
             )
             res.raise_for_status()
             idx = res.json()["inspectionResult"].get("indexStatusResult", {})
-            urls.append(
-                {
-                    "url": entry["loc"],
-                    "type": page_type(entry["loc"]),
-                    "lastmod": entry["lastmod"],
-                    "coverage": idx.get("coverageState"),
-                    "verdict": idx.get("verdict"),
-                    "last_crawl": idx.get("lastCrawlTime"),
-                    "google_canonical": idx.get("googleCanonical"),
-                    "robots": idx.get("robotsTxtState"),
-                    "indexing": idx.get("indexingState"),
-                    "fetch": idx.get("pageFetchState"),
-                }
-            )
+            return {
+                "url": entry["loc"],
+                "type": page_type(entry["loc"]),
+                "lastmod": entry["lastmod"],
+                "coverage": idx.get("coverageState"),
+                "verdict": idx.get("verdict"),
+                "last_crawl": idx.get("lastCrawlTime"),
+                "google_canonical": idx.get("googleCanonical"),
+                "robots": idx.get("robotsTxtState"),
+                "indexing": idx.get("indexingState"),
+                "fetch": idx.get("pageFetchState"),
+            }
+
+        # Google answers each inspection in about 6 s (measured 2026-11-30: r.elapsed 6.2 s per call, while the
+        # Sites endpoint on the same session answers in 0.06 s). One at a time, 343 URLs took 35 minutes, longer
+        # than the routine's tool timeouts, so the run looked hung. The quota is 600 a minute: 8 workers stay well
+        # inside it. map() keeps sitemap order.
+        with ThreadPoolExecutor(max_workers=INSPECT_WORKERS) as pool:
+            urls = list(pool.map(inspect, live_sitemap()))
         return {"sitemaps": sitemaps, "urls": urls}
 
     return _run("index_coverage", run)
