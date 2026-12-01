@@ -120,6 +120,14 @@ pages are indexed. Its review stays on 2026-12-20.
 **Next.** Recount hub and dataset coverage, and see whether Google read the sitemap after 2026-11-29. Then decide the
 robots rule for RSC payloads (verify rendering first) and the favicon.
 
+**Search Console, 2026-12-01 (owner session, Claude in Chrome; PLAYBOOK step 6b).**
+- The Sitemaps page shows the sitemap last read on 2026-12-01: 343 pages, status Success. That is after our newest
+  `<lastmod>`, so no resubmit.
+- Indexing requested for `/data` and `/sources` (both "URL is unknown to Google", "No referring sitemaps detected",
+  no referring page) and for `/data/co2/noaa-gml/annual-global` ("Discovered - currently not indexed", referred by
+  the sitemap and `/sources/noaa-gml-trends`). Google answered "added to a priority crawl queue" for all three.
+- Not before 2026-12-15: request any of these three again. They are judged with the header-links bet on 2026-12-14.
+
 ## 2026-11-29 — The routine exists (tools, playbook, GA4 with consent); no source was readable yet, so this was a setup run
 
 **Growth.** No snapshot yet. No source was configured on this machine, so there is no clock to read.
