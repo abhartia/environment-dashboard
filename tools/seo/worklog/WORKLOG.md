@@ -42,10 +42,78 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 
 | Shipped | Change | Expected effect | Review after |
 |---|---|---|---|
+| 2026-12-01 | **Favicon** (`20ebdec`): `app/favicon.ico` and `app/icon.svg` from the header's stripes Mark. | `/favicon.ico` 404s in the crawl log (838 a week) go to 0; Google and DuckDuckGo results show the icon instead of a placeholder. No CTR claim: clicks are too few to read. | 2026-12-15 |
 | 2026-11-30 | **Header links to `/data` and `/sources` on every page** (`9147af2`), server-rendered; check-build requires both. | Google discovers both hubs, then the 25 data pages it called "URL is unknown" (they hang only from the hubs and their source pages). Index state per type: hub 0/2 and dataset 180/215 today. | 2026-12-14 |
 | 2026-11-29 | **Source pages titled "…: source and licence"**, and the build fails on any duplicate `<title>` among sitemap pages. | The 111 source pages stop competing with their data pages for the same title: `/sources/andre-2024` and `/data/attitudes/andre-2024/climate-support` are both indexed under distinct titles. | The first index_coverage snapshot, then 2026-12-20 |
 
 ---
+
+## 2026-12-01 — Both hubs are indexed a day after the header links and the indexing requests; the site gets a favicon
+
+**Growth.** Two snapshots now, so the per-day series are still mostly the sources' own histories. Google (Search
+Console's clock, about two days behind): 100 impressions in the last 7 days against 94 the 7 before (+6%), 0 clicks in
+both; 889 impressions and 5 clicks in 28 days. Bing: 0 impressions in 28 days. Every visitor (Web Analytics): 527
+visits in the last 7 days against 569 (-7%). Readers who allow analytics (GA4, three days of data): 104 sessions, 31
+engaged, 3 engaged from organic search; ChatGPT referred 43 sessions (17 engaged). Dashboard views opened beyond a
+chapter's first screen: 7 of 172 page views (0.07 per session). The crawler "+400% to +1000%" week-on-week numbers in
+growth.py are the crawl log filling (it starts 2026-11-30), not growth.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics.
+- **Index coverage:** hub 2/2 (was 0/2), dataset 181/215 (was 180; "unknown" 25 → 23), source 107/110, reference
+  3/6, chapter 9/9, home 1/1. Not indexed outside datasets: `/accessibility`, `/privacy`, `/status` and
+  `/sources/iucn-red-list-gbif` are unknown; `/sources/lancet-countdown-2026` discovered and `/sources/wb-cckp` crawled,
+  both not indexed. The sitemap was read 2026-12-01 11:32 UTC, after our newest `<lastmod>`.
+- **Search Console:** the same ranked-and-ignored pages at positions 1–4 with no clicks: `/data/ev/iea/sales-share`
+  (100 impressions), `/data/food/faostat/livestock-ch4-by-animal` (100), `/data/land-use/faostat/share-of-land-area`
+  (82), `/sources/faostat` (69). Their visible queries are still the IEA and World Bank API hosts and FAOSTAT file
+  names: developers, not our readers. UK footprint and emissions queries sit at positions 16–90.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 28,347, ChatGPT-User 538, Googlebot 431, bingbot 287,
+  PerplexityBot 244, GPTBot 54, Applebot 40. `/favicon.ico` answered 404 to OAI-SearchBot 819 times and to DuckDuckBot
+  (unverifiable) 19 times. OAI-SearchBot's RSC payloads are still about as frequent as each chapter's HTML (570–770 a
+  week each).
+
+**Audit.** 17 pass, 2 warnings, 0 fail before the change; 18 pass, 1 warning after the deploy (`deployed build` now
+passes). Unchanged: the same 8 descriptions over 165 characters. Deploy and CI for `20ebdec` succeeded, and
+production serves `/favicon.ico` (200, image/vnd.microsoft.icon) and `/icon.svg` (200).
+
+**Bets reviewed.** None due. The header-links bet (2026-11-30, review 2026-12-14) already shows hubs 2/2. That cannot
+be credited to the links alone, because indexing was requested for both hubs the same morning.
+
+**Read.**
+- Search Console's own Pages report (Chrome, read only): 300 indexed, 547 not indexed across every URL Google knows,
+  not just the sitemap. 411 are "Crawled - currently not indexed", and the examples are mostly the open-data
+  downloads (`/data/v1/indicators/*.csv` and `.json`), which are not meant to rank. Also 96 "Alternate page with proper
+  canonical tag" (the `?v=` drill-downs, as designed), 38 discovered, 1 404 and 1 redirect. Manual actions: none.
+  Security issues: none.
+- The favicon is the one gap the data names that has a root fix and no open bet competing with it: 838 404s a week,
+  and the search results that do show us (Google, DuckDuckGo) draw a placeholder beside the listing.
+
+**Changes.**
+- `20ebdec` `app/favicon.ico` (16, 32 and 48 pixel PNG entries) and `app/icon.svg`: the header's ten-stripe Mark,
+  a decorative motif and not data. Next emits both icon links on every page. typecheck, lint, test and build passed
+  (check-build ok, 343 sitemap URLs). The preview pane was declined for this unattended run, so it was checked in
+  `web/out` (both files present, both `<link rel="icon">` in the HTML) and then on production with curl after the
+  deploy.
+
+**Considered and not done.**
+- **Request indexing for the 23 unknown data pages.** They are what the header-links bet measures on 2026-12-14, so
+  requesting them now would leave that bet unreadable, and per PATTERNS.md a request buys a crawl, not an index entry.
+  The three requested this morning are not to be requested again before 2026-12-15.
+- **Disallowing the RSC payloads in robots.** One change a day, and it still needs a render check (does Googlebot's
+  render of a chapter need `__next.*.txt`?). Next candidate.
+- **noindex on `/data/v1/*` downloads.** They are crawled and not indexed, which is the right outcome already, and
+  noindex does not stop the crawl. Nothing to gain.
+- **Sitemap resubmit.** Google read it today, after our newest `<lastmod>`.
+
+**Search Console actions (Claude in Chrome, Browser 2).** Read only: Manual actions (none), Security issues (none) and
+the Pages report reasons (above). No indexing requests and no sitemap resubmit today.
+
+**Asks for the owner.**
+- Bing still shows 0 impressions in 28 days while bingbot made 287 verified fetches in 7. A look at Bing Webmaster
+  Tools' URL inspection for `/` and `/data/co2/noaa-gml/annual-global` would say whether Bing indexed anything.
+
+**Next.** Confirm `/favicon.ico` 404s drop to 0 in the crawl log. Then the RSC robots question: render a chapter with
+the payloads blocked and decide.
 
 ## 2026-11-30 — First run with every source answering: the data hubs were invisible to crawlers, and now are not
 
