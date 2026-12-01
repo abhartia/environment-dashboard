@@ -214,6 +214,26 @@ uv run --project tools/seo tools/seo/seo_audit.py   # "deployed build" must PASS
 
 If the deploy or the audit fails, fix forward or `git revert` and push. Do not leave it red for the next run.
 
+### 6b. Search Console, in Claude in Chrome
+
+The owner gave standing permission on 2026-12-01 for this routine to act in Search Console's web interface, through
+Claude in Chrome (the owner's own Chrome, already signed in), as the data calls for it. The API reads stay where
+they are. The web interface is for what the API cannot do:
+
+- **Request indexing**, after the deploy, for URLs that are new, materially changed, or newly reachable (a page that
+  just gained its first crawlable link). Up to 10 a day (Google's own cap is about that), most valuable first. Never
+  request the same URL twice within 14 days unless it changed again. It buys a crawl, not an index entry
+  (PATTERNS.md), so it is a nudge for a change that is already right, never a substitute for one.
+- **Resubmit the sitemap** only when its `lastDownloaded` (index_coverage) predates our newest `<lastmod>`, at most
+  once a day.
+- **Validate fix** on a Pages or Enhancements issue once the fix is deployed.
+- **Read** what the API does not expose: the Pages report's reasons, Crawl stats, Core Web Vitals, Enhancements,
+  Manual actions and Security issues. Record what you read as aggregates and paths.
+
+Every action goes in the worklog entry (what, which URLs, when), so a later run can attribute what moved. Requesting
+indexing for a page with an open bet does not count as a competing change. If Chrome is not connected, or Google
+asks for a sign-in or a verification step, stop: never sign in or approve anything; record it as an owner ask.
+
 ### 7. Read the growth report
 
 ```bash
@@ -241,11 +261,13 @@ Leave nothing behind: nothing unpushed, the worktree removed, no server running.
 - New page types that pass "New page types" above, and the `check-build.mjs` floor that guards them
 - `tools/seo/` itself: improve a script, add a source, add an audit check when a failure teaches you one
 - GA4 custom events, as long as they send no free text and no number a visitor typed
+- In Search Console's web interface, through Claude in Chrome: Request indexing, resubmitting the sitemap, Validate
+  fix and reading reports, within the limits of step 6b (owner's standing permission, 2026-12-01)
 
 **Ask first** (outward-facing, irreversible, or someone else's system). Write the proposal in the report:
 
-- Anything in Search Console's or Bing's web interface, including Request indexing and resubmitting the sitemap.
-  The owner has not given this routine standing permission for it; the reads stay on the API.
+- Anything else in Search Console: the Removals tool, settings, users and permissions, ownership and verification,
+  change of address, disavow. And anything in Bing Webmaster Tools' web interface.
 - Anything in Cloudflare (including AI Crawl Control and bot settings), GA4's property settings, DNS or the
   registrar
 - The consent behaviour, the privacy page's promises, or any new third-party script
