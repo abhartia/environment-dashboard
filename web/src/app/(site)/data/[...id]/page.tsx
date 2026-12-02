@@ -13,6 +13,7 @@ import { formatValue, formatWhen } from "@/lib/format";
 import { citeAs, licenceSentence } from "@/lib/provenance";
 import { dataPath, downloadPath, idFromSegments, sourcePath, timeAnchor } from "@/lib/routes";
 import { BRAND, reportProblemUrl } from "@/lib/site";
+import { metaDescription } from "@/lib/seo/description";
 import { ogImages } from "@/lib/seo/og";
 import { absoluteUrl, canonical } from "@/lib/site-url";
 import { timeToYear } from "@/lib/viz/period";
@@ -28,7 +29,8 @@ export async function generateMetadata({ params }: PageProps<"/data/[...id]">): 
   const entry = catalogEntry(id);
   return {
     title: entry.title,
-    description: `${entry.title}: the data, where it comes from (${entry.provenance.origins[0].producer}), every step applied, and its licence.`.slice(0, 158),
+    // What the data measures, in the dataset's own plain words (the page's lede), not boilerplate about provenance.
+    description: metaDescription(entry.provenance.description),
     alternates: canonical(dataPath(id)),
     openGraph: { images: ogImages(dataPath(id)) },
   };
