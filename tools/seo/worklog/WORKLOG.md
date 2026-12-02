@@ -42,11 +42,95 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 
 | Shipped | Change | Expected effect | Review after |
 |---|---|---|---|
+| 2026-12-02 | **Data page descriptions from the dataset's own plain-words description** (`f75a3aa`), cut at a word boundary within 160 characters, replacing "<title>: the data, where it comes from (<producer>)…" sliced mid-word. Indexing requested for 4 of them. | Clicks start on the data pages that rank at positions 1–5 and get none: on 2026-12-02, 10 data pages with 20–82 impressions each over 28 days, 0 clicks. Read Google's and Bing's CTR for those pages, and whether Google shows our description or rewrites it. Small numbers: a handful of clicks is the signal, not a rate. | 2026-12-23 |
 | 2026-12-01 | **Favicon** (`20ebdec`): `app/favicon.ico` and `app/icon.svg` from the header's stripes Mark. | `/favicon.ico` 404s in the crawl log (838 a week) go to 0; Google and DuckDuckGo results show the icon instead of a placeholder. No CTR claim: clicks are too few to read. | 2026-12-15 |
 | 2026-11-30 | **Header links to `/data` and `/sources` on every page** (`9147af2`), server-rendered; check-build requires both. | Google discovers both hubs, then the 25 data pages it called "URL is unknown" (they hang only from the hubs and their source pages). Index state per type: hub 0/2 and dataset 180/215 today. | 2026-12-14 |
 | 2026-11-29 | **Source pages titled "…: source and licence"**, and the build fails on any duplicate `<title>` among sitemap pages. | The 111 source pages stop competing with their data pages for the same title: `/sources/andre-2024` and `/data/attitudes/andre-2024/climate-support` are both indexed under distinct titles. | The first index_coverage snapshot, then 2026-12-20 |
 
 ---
+
+## 2026-12-02 — Data pages' search snippets now say what the data measures; Bing shows us for the first time
+
+**Growth.** Three snapshots. Google (Search Console's clock, about two days behind): 109 impressions in the last 7
+days against 97 the 7 before (+12%), 0 clicks in both; 803 impressions and 5 clicks in 28 days. Bing: 161
+impressions and 5 clicks in the last 7 days against 0, all on one day, the first Bing impressions this routine has
+seen. Every visitor (Web Analytics): 586 visits in the last 7 days against 576 (+2%). Readers who allow analytics
+(GA4, four days of data): 198 sessions, 51 engaged, 4 engaged from organic search; ChatGPT referred 60 sessions
+(26 engaged). Dashboard views opened beyond a chapter's first screen: 7 of 282 page views (0.04 per session), flat
+in count while page views grew, so the ratio fell. Crawler week-on-week percentages are still the crawl log filling
+(it starts 2026-11-30), not growth.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics. No snapshot
+from 7 days ago exists yet, so no printed delta; compared with 2026-12-01 by hand.
+- **Index coverage:** chapter 9/9, home 1/1, hub 2/2, source 107/110 (unchanged), reference 3/6, dataset 181/215
+  (unchanged; "unknown" 23 → 24, "discovered" 7, "crawled, not indexed" 3). The sitemap was last read 2026-12-01
+  11:32 UTC, after our newest `<lastmod>` (2026-11-29).
+- **Search Console, the reader demand:** a cluster of UK queries ("average carbon footprint uk" 18 impressions at
+  position 89, "carbon footprint uk average" 11 at 89, "uk ghg emissions" 7 at 21, "how much co2 does the uk
+  produce each year" 5 at 16, about 80 impressions in all) lands on `/sources/defra-uk-carbon-footprint` (98
+  impressions, position 49), not on `/data/footprint/defra/per-capita` (4 impressions, position 40), which is the page
+  that answers it. Google last crawled the source page on 2026-10-25, before its retitle, and the per-capita page on
+  2026-11-14.
+- **Ranked and ignored:** 14 pages with at least 20 impressions and no click; 10 are data pages at positions 1.2–4.8
+  (`/data/ev/iea/sales-share` 82, `/data/land-use/faostat/share-of-land-area` 81,
+  `/data/food/faostat/livestock-ch4-by-animal` 80). Their visible queries are still mostly API hosts and file names.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 25,687, ChatGPT-User 498, Googlebot 387, bingbot 268,
+  PerplexityBot 241, GPTBot 53, Applebot 19. Bing's own crawl stats: 402 pages in its index on 2026-12-01.
+- **Favicon:** production serves `/favicon.ico` 200. The crawl breakdown is a 7-day aggregate, still mostly from
+  before the 2026-12-01 deploy (OAI-SearchBot `/favicon.ico`: 664 404, 1 200), so it cannot show the drop yet.
+
+**Audit.** 17 pass, 2 warnings, 0 fail at the start (the deployed-build warning cleared after a local build). After
+the deploy the description-length warning read 9 pages at 166–174 characters, though no data description is over
+161. The audit counted the escaped attribute (`&#x27;` as six characters). Fixed (`e1f124d`); the only long
+description is now `/zero` (250). The earlier Kulp–Strauss and FAOSTAT warnings were the same artefact. Final: 18
+pass, 1 warning, 0 fail; Deploy and CI for `772aeee` succeeded.
+
+**Bets reviewed.** None due (next: 2026-12-14).
+
+**Read.**
+- Every data page's description was "<title>: the data, where it comes from (<producer>), every step applied, and
+  its licence." sliced at 158 characters: the per-capita page's ended "data produced by t". It repeated the title and
+  never said what the data measures. That is one plausible reason ten data pages at positions 1–5 get no clicks,
+  and Bing, which now shows us, leans on the meta description more than Google does.
+- The UK cluster is the clearest sign of real readers asking a question the data answers. The source page that
+  ranks for it is under the open source-title bet (review 2026-12-20), so it is not touched.
+
+**Changes.**
+- `f75a3aa` Data page descriptions are the dataset's own plain-words description (`provenance.description`, the
+  page's lede, from `data/`), cut at a word boundary within 160 characters with an ellipsis, never ending on a
+  number or a word like "per". 192 of 215 are cut. typecheck, lint, 242 tests and build passed (check-build ok, 343
+  sitemap URLs). Checked in `web/out` and on production with curl. A head-only change, so no preview was started.
+  No `<lastmod>` moved, so IndexNow sent nothing.
+- `e1f124d` tools/seo: the audit unescapes meta values before measuring them (with a test).
+
+**Search Console actions (Claude in Chrome).** Only "Browser 1" was connected today, and it did have access to the
+property, so device names are not a stable guide: check access, not the name. Sitemaps page: last read 2026-12-01,
+Success, 343 pages, so no resubmit. Indexing requested, after the deploy, for `/data/footprint/defra/per-capita`,
+`/data/ev/iea/sales-share`, `/data/land-use/faostat/share-of-land-area` and
+`/data/food/faostat/livestock-ch4-by-animal` (all indexed; "added to a priority crawl queue"). Not again before
+2026-12-16 unless they change. The Overview page also flagged `/data/food/faostat/livestock-ch4-by-animal` with 94%
+fewer impressions than usual.
+
+**Considered and not done.**
+- **Leading the description with the latest value** ("10.2 tonnes … in 2023"). For indicators with many places,
+  `latest` is one entity's value and the description would show a number without naming the place. Not done.
+- **Title + lede** to keep every description unique. Titles run up to 175 characters, which leaves no room for the
+  lede. So six pairs share one description (the five CCKP country/region projections and Sweden's total and by-area
+  footprint), because their ledes differ only after 160 characters. Their titles are distinct. If Search Console
+  ever flags them, the fix is in the ledes (pipeline metadata, the weekly routine's work).
+- **Retitling or relinking `/sources/defra-uk-carbon-footprint`** for the UK cluster: open source-title bet until
+  2026-12-20.
+- **Shortening `/zero`'s description** (250 characters): a second change on a day that already changed 215 pages.
+- **Robots rule for RSC payloads:** still not decided. Ship it on a day with no other sitewide change.
+
+**Asks for the owner.**
+- Bing now shows impressions (161, 5 clicks, all on one day). A look in Bing Webmaster Tools at which queries and
+  pages they were would say whether it is the start of real Bing traffic or a one-day test. The API's query rows
+  are in today's snapshot if you want them without the UI.
+
+**Next.** On 2026-12-14 review the header-links bet. Before then, a quiet run could take the `/zero` description or
+the RSC robots question, not both. Watch whether the UK queries shift to `/data/footprint/defra/per-capita` after its
+recrawl.
 
 ## 2026-12-01 — Both hubs are indexed a day after the header links and the indexing requests; the site gets a favicon
 
