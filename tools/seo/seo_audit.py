@@ -17,6 +17,7 @@ gives zero data and no error), and what each sitemap URL actually serves.
 from __future__ import annotations
 
 import argparse
+import html as htmllib
 import json
 import re
 import sys
@@ -65,7 +66,8 @@ def get(url: str, **kw) -> requests.Response:
 
 def meta(html: str, name: str) -> str | None:
     m = re.search(rf'<meta\s+(?:name|property)="{re.escape(name)}"\s+content="([^"]*)"', html)
-    return m.group(1) if m else None
+    # The attribute as a reader sees it: entities like &#x27; are one character, not six.
+    return htmllib.unescape(m.group(1)) if m else None
 
 
 def json_ld(html: str) -> list:

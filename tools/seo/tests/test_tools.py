@@ -163,3 +163,10 @@ def test_cloudflare_try_again_later_is_retried_and_other_errors_are_not(monkeypa
     answers[:] = [busy, busy, busy]
     with pytest.raises(RuntimeError, match="try again later"):
         sources._graphql("t", "q", {})
+
+
+def test_audit_meta_counts_characters_not_entities():
+    import seo_audit
+
+    page = '<meta name="description" content="The UK&#x27;s footprint &amp; more"/>'
+    assert seo_audit.meta(page, "description") == "The UK's footprint & more"
