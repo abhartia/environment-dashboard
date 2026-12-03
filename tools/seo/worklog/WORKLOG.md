@@ -87,7 +87,7 @@ pass, 1 warning (`/zero`'s 250-character description), 0 fail. Deploy and CI for
 - OAI-SearchBot's 24,840 verified fetches split: 16,044 (65%) `__next.*.txt` RSC payloads, 8,796 everything else.
   Each chapter's `__next._tree.txt` and `__next.!…__PAGE__.txt` were fetched about 500 times a week, as often as the
   chapter HTML. No other crawler fetched a single payload (Googlebot 0 of 360, bingbot 0 of 251, ChatGPT-User 0
-  of 458). The pattern is now seen on three runs here and on simmerlist; promoted to PATTERNS.md.
+  of 458). The pattern is now seen on three runs here and on simmerlist; its PATTERNS.md entry is updated.
 - The open question from 2026-11-30 was whether a crawler's render needs the payloads. It does not: every built HTML
   page carries its payload inline (`self.__next_f.push`) and references no `__next.` file. The files serve client
   prefetch and navigation only, and browsers do not read robots.txt, so readers are unaffected.
