@@ -1,5 +1,6 @@
 // Post-build checks on the static export in out/ (structure and helpers from gigabiome). Fails the build on:
 //  - missing robots.txt, sitemap.xml, llms.txt, 404.html or the IndexNow key file
+//  - a robots.txt group without the RSC payload rule, or an HTML page that references an `__next.` payload file
 //  - a sitemap URL without an HTML file, or whose canonical isn't itself on https://environmentdashboard.org
 //  - an indexable page without exactly one <h1>, or without a link to /about, /data and /sources; /about without the
 //    disclaimers
@@ -233,9 +234,20 @@ const TECHNICAL_PAGES = /^(data|sources|methods|status)(\/|\.html$)/;
 for (const id of indicators.keys()) if (id.startsWith("v1.")) fail(`indicator id ${id} would collide with /data/v1/`);
 const NOINDEX = '<meta name="robots" content="noindex';
 
+// robots.txt keeps crawlers off the RSC payloads (`__next.*.txt`). That is only safe while no page needs one to be read
+// or rendered, so every group must carry the rule and no HTML page may reference a payload file.
+const RSC_RULE = "Disallow: /*__next.";
+const robotsGroups = existsSync(join(OUT, "robots.txt"))
+  ? readFileSync(join(OUT, "robots.txt"), "utf8").split(/\n\s*\n/).filter((g) => /^User-Agent:/im.test(g))
+  : [];
+for (const g of robotsGroups) {
+  if (!g.includes(RSC_RULE)) fail(`robots.txt group "${g.split("\n")[0]}" lacks "${RSC_RULE}"`);
+}
+
 for (const f of files.filter((f) => f.endsWith(".html"))) {
   const html = readFileSync(f, "utf8");
   const page = rel(f);
+  if (/(?:href|src)="[^"]*__next\.[^"]*"/.test(html)) fail(`${page} references an RSC payload file, which robots.txt blocks`);
   const markup = markupOf(html);
   const text = visibleText(markup);
   // Producers' own words (licence terms, quoted statements) are shown verbatim in <blockquote>; voice rules apply to ours.
