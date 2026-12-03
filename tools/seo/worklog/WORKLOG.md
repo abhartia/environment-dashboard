@@ -42,12 +42,83 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 
 | Shipped | Change | Expected effect | Review after |
 |---|---|---|---|
+| 2026-12-03 | **robots.txt disallows `/*__next.`** (RSC payloads) in every group (`4ab5289`); check-build requires the rule and fails any HTML page that references a payload file. | OAI-SearchBot's `__next.` fetches (16,044 of its 24,840 verified in 7 days, 65%) fall to near 0 once it re-reads robots.txt (it fetched robots.txt 29 times that week). Its HTML fetches of dataset and source pages (3,078 and 3,150) hold or rise. Googlebot and bingbot unchanged (they fetched no payloads). ChatGPT referrals (GA4) do not fall. If ChatGPT referrals or ChatGPT-User fetches drop sharply, revert. | 2026-12-17 |
 | 2026-12-02 | **Data page descriptions from the dataset's own plain-words description** (`f75a3aa`), cut at a word boundary within 160 characters, replacing "<title>: the data, where it comes from (<producer>)…" sliced mid-word. Indexing requested for 4 of them. | Clicks start on the data pages that rank at positions 1–5 and get none: on 2026-12-02, 10 data pages with 20–82 impressions each over 28 days, 0 clicks. Read Google's and Bing's CTR for those pages, and whether Google shows our description or rewrites it. Small numbers: a handful of clicks is the signal, not a rate. | 2026-12-23 |
 | 2026-12-01 | **Favicon** (`20ebdec`): `app/favicon.ico` and `app/icon.svg` from the header's stripes Mark. | `/favicon.ico` 404s in the crawl log (838 a week) go to 0; Google and DuckDuckGo results show the icon instead of a placeholder. No CTR claim: clicks are too few to read. | 2026-12-15 |
 | 2026-11-30 | **Header links to `/data` and `/sources` on every page** (`9147af2`), server-rendered; check-build requires both. | Google discovers both hubs, then the 25 data pages it called "URL is unknown" (they hang only from the hubs and their source pages). Index state per type: hub 0/2 and dataset 180/215 today. | 2026-12-14 |
 | 2026-11-29 | **Source pages titled "…: source and licence"**, and the build fails on any duplicate `<title>` among sitemap pages. | The 111 source pages stop competing with their data pages for the same title: `/sources/andre-2024` and `/data/attitudes/andre-2024/climate-support` are both indexed under distinct titles. | The first index_coverage snapshot, then 2026-12-20 |
 
 ---
+
+## 2026-12-03 — Two thirds of OAI-SearchBot's crawl was RSC payloads no reader or answer uses; robots.txt now keeps it off them
+
+**Growth.** Four snapshots. Google (Search Console's clock, about two days behind): 108 impressions in the last 7 days
+against 93 the 7 before (+16%), 0 clicks in both; 669 impressions and 5 clicks in 28 days. Bing: 325 impressions and
+5 clicks in the last 7 days against 0, on two days (2026-11-30 and 2026-12-01). Every visitor (Web Analytics): 623
+visits in the last 7 days against 582 (+7%). Readers who allow analytics (GA4, live since 2026-11-29, so its "+∞" is
+the property's age, not growth): 279 sessions, 79 engaged, 7 engaged from organic search; ChatGPT referred 101
+sessions (49 engaged). Dashboard views opened beyond a chapter's first screen: 7 of 394 page views (0.03 per
+session), the same 7 as on 2026-12-01 while page views doubled. Crawler week-on-week rises are still the crawl log
+filling, not growth.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics. No snapshot
+from 7 days ago exists yet (first was 2026-11-30), so no printed delta; compared with 2026-12-02 by hand.
+- **Index coverage:** chapter 9/9, home 1/1, hub 2/2, source 107/110, reference 3/6, dataset 181/215 (unchanged;
+  "unknown" 24 → 25, "discovered" 7 → 6). Not indexed outside datasets: `/status`, `/accessibility`,
+  `/sources/iucn-red-list-gbif` unknown; `/privacy`, `/sources/lancet-countdown-2026` discovered;
+  `/sources/wb-cckp` crawled, not indexed. Sitemap last read 2026-12-01 11:32 UTC, after our newest `<lastmod>`.
+- **Search Console:** the UK footprint cluster is unchanged (`/sources/defra-uk-carbon-footprint` 100 impressions,
+  position 49; "average carbon footprint uk" 19 at 90). Ranked and ignored at positions 1.5–3.7: the livestock
+  methane pages, `/data/ev/iea/sales-share`, `/sources/faostat`, `/data/temp/wb-cckp/era5-annual-absolute`,
+  `/data/ghg-per-capita/edgar-2026/by-country`, `/data/ghg/faostat/per-capita`. All under the description bet.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 24,840, ChatGPT-User 458, Googlebot 360, bingbot 251,
+  PerplexityBot 248, GPTBot 42, Applebot 19. ClaudeBot (143), Amazonbot (121), DuckDuckBot (70) unverifiable.
+  Bing's own crawl stats: 402 in its index on 2026-12-02.
+- **Favicon:** OAI-SearchBot still logged 549 `/favicon.ico` 404s in the 7-day aggregate, which is mostly from before
+  the 2026-12-01 deploy; production answers 200 (checked with curl, `cf-cache-status: REVALIDATED`). Judge on
+  2026-12-15 as planned.
+
+**Audit.** 17 pass, 2 warnings, 0 fail at the start (deployed build had no local `web/out`). After the deploy: 18
+pass, 1 warning (`/zero`'s 250-character description), 0 fail. Deploy and CI for `e309439` succeeded.
+
+**Bets reviewed.** None due (next: 2026-12-14, header links).
+
+**Read.**
+- OAI-SearchBot's 24,840 verified fetches split: 16,044 (65%) `__next.*.txt` RSC payloads, 8,796 everything else.
+  Each chapter's `__next._tree.txt` and `__next.!…__PAGE__.txt` were fetched about 500 times a week, as often as the
+  chapter HTML. No other crawler fetched a single payload (Googlebot 0 of 360, bingbot 0 of 251, ChatGPT-User 0
+  of 458). The pattern is now seen on three runs here and on simmerlist; promoted to PATTERNS.md.
+- The open question from 2026-11-30 was whether a crawler's render needs the payloads. It does not: every built HTML
+  page carries its payload inline (`self.__next_f.push`) and references no `__next.` file. The files serve client
+  prefetch and navigation only, and browsers do not read robots.txt, so readers are unaffected.
+- OAI-SearchBot recrawls the 10 chapter and home pages about 500 times a week each, while each data page gets about
+  14. Whether freed budget moves to data and source pages is what the bet measures.
+
+**Changes.**
+- `4ab5289` robots.txt: `Disallow: /*__next.` in the `*` group and in each named AI crawler group (a named group
+  replaces `*` for that crawler). check-build fails if any group lacks it or any HTML page references a payload file.
+  typecheck, lint, 242 tests and build passed (check-build ok, 343 sitemap URLs). Not a visible change, so no
+  preview: checked `web/out/robots.txt` (12 groups, all with the rule) and production `/robots.txt` after the
+  deploy. No `<lastmod>` moved, so IndexNow sent nothing.
+- `e309439` the signals snapshot and crawl log.
+
+**Search Console actions.** None, and Chrome was not opened. The sitemap was read after our newest `<lastmod>`, no page
+URL is new or changed (robots.txt is not a page), and the four pages requested on 2026-12-02 are not to be requested
+again before 2026-12-16.
+
+**Considered and not done.**
+- **`/zero`'s 250-character description.** Still the only long one; one sitewide change a day. Next quiet run.
+- **Requesting indexing for the 25 unknown data pages:** still the header-links bet's measurement (2026-12-14).
+- **Excluding RSC payloads per crawler** (only OAI-SearchBot). Every group gets the same rule: no crawler needs them,
+  and one rule is simpler to keep and to check.
+
+**Asks for the owner.**
+- Bing: 325 impressions and 5 clicks over two days, then none. A look at Bing Webmaster Tools' Search Performance by
+  page for 2026-11-30 and 2026-12-01 would say what showed. Unchanged from yesterday's ask.
+
+**Next.** On 2026-12-14 review the header-links bet. Check in the crawl log that OAI-SearchBot's `__next.` fetches have
+dropped after its next robots.txt read (a few days), and that nothing else in its paths turned 4xx. A quiet run before
+then can take `/zero`'s description.
 
 ## 2026-12-02 — Data pages' search snippets now say what the data measures; Bing shows us for the first time
 
