@@ -6,7 +6,7 @@ import { chapterMeta } from "@/lib/dash/meta";
 export const metadata: Metadata = {
   title: chapterMeta("zero").title,
   description:
-    "The world's emissions in the five activities of Bill Gates's How to Avoid a Climate Disaster, and his five questions: how much of the total, the plan for cement, how much power, how much space, and how much it costs. Every number links to its source.",
+    "Emissions by activity from Bill Gates's How to Avoid a Climate Disaster, and his questions on cement, power, space and cost. Every number links to its source.",
   alternates: { canonical: "/zero" },
 };
 
