@@ -42,6 +42,7 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 
 | Shipped | Change | Expected effect | Review after |
 |---|---|---|---|
+| 2026-12-04 | **`/zero`'s description cut to 158 characters** (`c366eb4`) from 250, the only one over 165; indexing requested. | Google and Bing show the whole description, ending "Every number links to its source". Read which snippet Google shows for `/zero` and its impressions; no CTR claim on its numbers. | 2026-12-18 |
 | 2026-12-03 | **robots.txt disallows `/*__next.`** (RSC payloads) in every group (`4ab5289`); check-build requires the rule and fails any HTML page that references a payload file. | OAI-SearchBot's `__next.` fetches (16,044 of its 24,840 verified in 7 days, 65%) fall to near 0 once it re-reads robots.txt (it fetched robots.txt 29 times that week). Its HTML fetches of dataset and source pages (3,078 and 3,150) hold or rise. Googlebot and bingbot unchanged (they fetched no payloads). ChatGPT referrals (GA4) do not fall. If ChatGPT referrals or ChatGPT-User fetches drop sharply, revert. | 2026-12-17 |
 | 2026-12-02 | **Data page descriptions from the dataset's own plain-words description** (`f75a3aa`), cut at a word boundary within 160 characters, replacing "<title>: the data, where it comes from (<producer>)…" sliced mid-word. Indexing requested for 4 of them. | Clicks start on the data pages that rank at positions 1–5 and get none: on 2026-12-02, 10 data pages with 20–82 impressions each over 28 days, 0 clicks. Read Google's and Bing's CTR for those pages, and whether Google shows our description or rewrites it. Small numbers: a handful of clicks is the signal, not a rate. | 2026-12-23 |
 | 2026-12-01 | **Favicon** (`20ebdec`): `app/favicon.ico` and `app/icon.svg` from the header's stripes Mark. | `/favicon.ico` 404s in the crawl log (838 a week) go to 0; Google and DuckDuckGo results show the icon instead of a placeholder. No CTR claim: clicks are too few to read. | 2026-12-15 |
@@ -49,6 +50,70 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 | 2026-11-29 | **Source pages titled "…: source and licence"**, and the build fails on any duplicate `<title>` among sitemap pages. | The 111 source pages stop competing with their data pages for the same title: `/sources/andre-2024` and `/data/attitudes/andre-2024/climate-support` are both indexed under distinct titles. | The first index_coverage snapshot, then 2026-12-20 |
 
 ---
+
+## 2026-12-04 — A quiet day: `/zero`'s description now fits in a search result, and nothing else qualified
+
+**Growth.** Five snapshots. Google (Search Console's clock, about two days behind): 119 impressions in the last 7 days
+against 99 the 7 before (+20%), 1 click against 0; 671 impressions and 5 clicks in 28 days. Bing: 513 impressions and
+10 clicks in the last 7 days against 0, on three days (2026-11-30 to 2026-12-02), then none. Every visitor (Web
+Analytics): 643 visits in the last 7 days against 586 (+10%). Readers who allow analytics (GA4, live since
+2026-11-29, so it has no previous week): 329 sessions, 102 engaged, 10 engaged from organic search; ChatGPT referred
+129 sessions (63 engaged). Dashboard views opened beyond a chapter's first screen: still the same 7, now of 464 page
+views (0.02 per session). Crawler week-on-week rises are still mostly the crawl log filling.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics. The 7-day
+compare still has no snapshot from 2026-11-27; compared with 2026-12-03 by hand.
+- **Index coverage:** unchanged. chapter 9/9, home 1/1, hub 2/2, source 107/110, reference 3/6, dataset 181/215
+  (unknown 25, discovered 6, crawled-not-indexed 3). Sitemap last read 2026-12-01 11:32 UTC, after our newest
+  `<lastmod>`.
+- **Search Console:** the UK footprint cluster grows slowly ("average carbon footprint uk" 21 impressions at 91,
+  "uk ghg emissions" 8 at 21, "uk carbon emissions" 6 at 29), still landing on `/sources/defra-uk-carbon-footprint`
+  (106 impressions, position 50.5). Ranked and ignored at positions 1.6–4.1: the same livestock methane, EV sales
+  share, FAOSTAT, CCKP and per-capita pages, all under the description bet.
+- **Bing:** 414 pages in its index on 2026-12-03 (402 on 2026-12-02), 2 crawl errors.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 22,818, ChatGPT-User 461, Googlebot 372, PerplexityBot 255,
+  bingbot 253, GPTBot 76, Applebot 9. ClaudeBot (144), Amazonbot (122), DuckDuckBot (79) unverifiable.
+  OAI-SearchBot per day: 2,982 / 3,429 / 2,470 / 2,914 from 2026-11-30 to 2026-12-03, against 3,600–5,000 the week
+  before. The robots rule shipped on 2026-12-03, so the 7-day path aggregate cannot show its effect yet.
+- **Web Analytics referrers, 28 days:** Gemini 10, Perplexity 2, ChatGPT 2; www.bing.com 41, www.google.com 38.
+
+**Audit.** 17 pass, 2 warnings, 0 fail at the start (`/zero`'s 250-character description; no local `web/out`).
+After the deploy: 18 pass, 0 warnings, 0 fail. Deploy and CI for `6434f2f` succeeded.
+
+**Bets reviewed.** None due (next: 2026-12-14, header links).
+
+**Read.**
+- Nothing new asks for a page or a page type. Every page Google shows us for is under an open bet, so the day's
+  work was the one known defect with no bet on it.
+- The Search Console Overview (web UI) reads "547 not indexed pages, 300 indexed". The Pages report counts every
+  URL Google has seen, including `?v=` drill-downs that canonicalise to their chapter, so it is not comparable with
+  URL Inspection's 303 of 343 sitemap URLs. Worth a read of its reasons on a later run before anyone acts on it.
+
+**Changes.**
+- `c366eb4` `/zero`'s description: 250 → 158 characters ("Emissions by activity from Bill Gates's How to Avoid
+  a Climate Disaster, and his questions on cement, power, space and cost. Every number links to its source."). It
+  had been the only description over 165, cut before its last sentence in results. No number, no `<lastmod>` move
+  (the page's content is unchanged), so IndexNow sent nothing. typecheck, lint, 242 tests and build passed
+  (check-build ok, 343 sitemap URLs). A head-only change, so no preview: checked `web/out/zero.html`.
+- `6434f2f` the signals snapshot and crawl log.
+
+**Search Console actions (Claude in Chrome, Browser 2, which had access).** URL Inspection for `/zero`: indexed;
+Request indexing → "added to a priority crawl queue". Not again before 2026-12-18 unless it changes. No sitemap
+resubmit (read after our newest `<lastmod>`). Tab closed.
+
+**Considered and not done.**
+- **Anything on the UK footprint cluster:** the source-title bet runs to 2026-12-20.
+- **Requesting indexing for the 25 unknown data pages:** still the header-links bet's measurement (2026-12-14).
+- **Acting on the Pages report's 547 "not indexed":** read its reasons first; most are likely `?v=` duplicates with
+  a canonical, which is the intended state.
+
+**Asks for the owner.**
+- Bing: 513 impressions and 10 clicks over three days (2026-11-30 to 2026-12-02), then none. Bing Webmaster Tools'
+  Search Performance by page for those days would say what showed. Unchanged ask.
+
+**Next.** On 2026-12-14 review the header-links bet. Before that: check OAI-SearchBot's `__next.` fetches in the
+7-day paths once the window is past 2026-12-03 (from about 2026-12-08), and read the Search Console Pages report's
+reasons for the 547 not-indexed URLs.
 
 ## 2026-12-03 — Two thirds of OAI-SearchBot's crawl was RSC payloads no reader or answer uses; robots.txt now keeps it off them
 
