@@ -56,3 +56,8 @@ routine. They are here because they cost those routines weeks. Confirm each one 
   verified fetches in the 7 days to 2026-12-03 (65%), while Googlebot, bingbot and ChatGPT-User fetched none. The
   built HTML carries each page's payload inline, so no crawler needs the files. robots.txt disallows `/*__next.`
   since 2026-12-03 (`4ab5289`), and check-build guards the rule.
+- **Search Console's Pages report is not a count of our pages** (seen 2026-12-04, 2026-12-05). Its "not indexed"
+  (547 on 2026-11-29) counts every URL Google has seen: `?v=` drill-downs with a canonical (96), and `/data/v1/*`
+  CSV and JSON downloads and `files.environmentdashboard.org/raw/*.zst` snapshots (nearly all of the 414
+  crawled-not-indexed). It also updates about weekly. For our pages, read URL Inspection per sitemap URL
+  (`index_coverage`), never this total.

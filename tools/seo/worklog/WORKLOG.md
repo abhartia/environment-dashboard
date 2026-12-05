@@ -51,6 +51,77 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 
 ---
 
+## 2026-12-05 — The Pages report's 547 "not indexed" are mostly downloads and raw snapshots, not pages; a quiet day with no change
+
+**Growth.** Six snapshots. Google (Search Console's clock, about two days behind): 118 impressions in the last 7 days
+against 105 the 7 before (+12%), 1 click against 0; 673 impressions and 4 clicks in 28 days. Bing: 513 impressions and
+10 clicks in the last 7 days against 0, all from 2026-11-30 to 2026-12-02, none since. Every visitor (Web Analytics):
+651 visits in the last 7 days against 581 (+12%). Readers who allow analytics (GA4, live since 2026-11-29, so no
+previous week): 370 sessions, 114 engaged, 10 engaged from organic search; ChatGPT referred 151 sessions (71 engaged).
+Dashboard views opened beyond a chapter's first screen: still the same 7, now of 513 page views (0.02 per session).
+Of GA4's 513 page views, 333 are data pages and 22 chapters.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics.
+- **Index coverage:** chapter 9/9, home 1/1, hub 2/2, source 107/110, reference 3/6, dataset 181/215 (unknown
+  25 → 23, discovered 6 → 8, crawled-not-indexed 3). Google read the sitemap on 2026-12-05 09:25 UTC, after our
+  newest `<lastmod>`.
+- **Search Console:** unchanged shape. The UK footprint cluster ("average carbon footprint uk" 22 at 90.8, "carbon
+  footprint uk average" 12 at 88.5, "uk ghg emissions" 8 at 21.1) lands on `/sources/defra-uk-carbon-footprint`
+  (107 impressions, position 50.9). Ranked and ignored at positions 1.6–4.1: the same livestock methane, EV sales
+  share, FAOSTAT, CCKP and per-capita pages, all under the description bet.
+- **Bing:** 414 pages in its index on 2026-12-03, 2 crawl errors.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 19,553, ChatGPT-User 448, Googlebot 314, PerplexityBot 276,
+  bingbot 232, GPTBot 84, Applebot 13. meta-externalagent (277), ClaudeBot (143), Amazonbot (121), DuckDuckBot (67)
+  unverifiable. OAI-SearchBot per day: 1,526 on 2026-12-04 and 1,241 on 2026-12-05, against 2,470–3,429 a day from
+  2026-11-30 to 2026-12-03: the first days after the robots.txt rule. Not judged before 2026-12-17. ChatGPT-User held
+  (70 and 67 a day).
+
+**Audit.** 17 pass, 1 warning (no local `web/out`), 0 fail at the start; 18 pass after a local build (the live sitemap matches it). No change since the last run.
+
+**Bets reviewed.** None due (next: 2026-12-14, header links).
+
+**Read.**
+- **Search Console Pages report (web UI, last updated 2026-11-29):** 300 indexed, 547 not indexed. Reasons:
+  crawled-not-indexed 414, alternate with proper canonical 96 (the `?v=` drill-downs, as intended), discovered 35,
+  404 1, redirect 1. Of the first 250 crawled-not-indexed examples, all but 7 are `/data/v1/indicators/*.csv|json`
+  downloads, `/data/v1/geo/index.json` or `files.environmentdashboard.org/raw/*.zst` snapshots: open-data files, not
+  pages, so their not being indexed is the expected state. The 7 pages (`/data/co2/noaa-gml/annual-global`, `/data`,
+  `/sources`, `/data/co2/bereiter-2015/800k`, `/sources/wb-cckp`, `/data/ghg/climate-trace/by-subsector`,
+  `/data/lcoe/desnz-2025/new-plants-uk`) are mostly indexed now by URL Inspection; the report is a week old. Nothing
+  to fix: the 547 is not a quality signal about our pages.
+- **The one 404** is `/cdn-cgi/l/email-protection`. Cloudflare's Email Address Obfuscation rewrites the contact
+  address on `/about` and `/accessibility` into a link to that path, which answers 404. Readers still see the address
+  (the decode script is same-origin, allowed by the CSP). Harmless to readers; a crawler artifact.
+- **Understanding is the weak number.** Readers land on data pages (333 of 513 GA4 page views; ChatGPT sends them
+  there), and a data page has no link to the dashboard view that shows its indicator. The 7 views opened beyond a
+  chapter's first screen have not moved in five runs. A "shown on the dashboard" link from each data page to the
+  shallowest node whose `indicators` include it (a selection, no computation) is the best candidate for the next bet.
+
+**Changes.** None to the site. The signals snapshot and crawl log are committed with this entry.
+
+**Search Console actions (Claude in Chrome, Browser 2, which had access).** Read the Pages report: the overview, the
+crawled-not-indexed list (250 of 414 examples) and the 404 detail. No Request indexing (no page is new or changed),
+no sitemap resubmit (read today, after our newest `<lastmod>`). Tab closed.
+
+**Considered and not done.**
+- **The data-page → dashboard link** (above). It changes the body of all 216 data pages, which are under the
+  description bet until 2026-12-23; new body text near the top could change the snippet Google picks, and the two
+  could not be told apart. Ship it after that review.
+- **Keeping crawlers off `/data/v1/*` downloads:** they are open data that Dataset markup points to; Googlebot spent
+  26 of its 314 fetches there this week. Not worth blocking.
+- **Anything on the UK footprint cluster:** the source-title bet runs to 2026-12-20.
+
+**Asks for the owner.**
+- Bing: 513 impressions and 10 clicks over 2026-11-30 to 2026-12-02, then none. Bing Webmaster Tools' Search
+  Performance by page for those days would say what showed. Unchanged ask.
+- Optional, low value: Cloudflare's Email Address Obfuscation (Scrape Shield) is on and produces the one 404 in
+  Search Console (`/cdn-cgi/l/email-protection`). Turning it off would print the address as plain text; leaving it
+  costs nothing but the report line.
+
+**Next.** On 2026-12-14 review the header-links bet. From about 2026-12-08 check OAI-SearchBot's `__next.` paths in the
+7-day aggregate. After 2026-12-23, take the data-page → dashboard link as the next bet, measured by GA4 chapter-view
+page views from sessions that land on a data page.
+
 ## 2026-12-04 — A quiet day: `/zero`'s description now fits in a search result, and nothing else qualified
 
 **Growth.** Five snapshots. Google (Search Console's clock, about two days behind): 119 impressions in the last 7 days
