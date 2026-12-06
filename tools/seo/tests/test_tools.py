@@ -170,3 +170,18 @@ def test_audit_meta_counts_characters_not_entities():
 
     page = '<meta name="description" content="The UK&#x27;s footprint &amp; more"/>'
     assert seo_audit.meta(page, "description") == "The UK's footprint & more"
+
+
+def test_once_indexed_reads_only_indexed_urls_from_ok_snapshots():
+    from seo_audit import once_indexed
+
+    def snap(status, urls):
+        return {"sources": {"index_coverage": {"status": status, "data": {"urls": urls}}}}
+
+    snaps = [
+        snap("ok", [{"url": "https://x/a", "coverage": "Submitted and indexed"},
+                    {"url": "https://x/b", "coverage": "URL is unknown to Google"}]),
+        snap("ok", [{"url": "https://x/c", "coverage": "Submitted and indexed"}]),
+        {"sources": {"index_coverage": {"status": "unconfigured", "reason": "no secret"}}},
+    ]
+    assert once_indexed(snaps) == {"https://x/a", "https://x/c"}

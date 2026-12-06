@@ -31,7 +31,8 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sources import CHAPTERS, page_type, sitemap_urls  # noqa: E402
 
-REPO = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
 UA = "envdash-seo-audit/1.0 (+https://environmentdashboard.org)"
 TIMEOUT = 30
 AI_AGENTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot",
@@ -266,6 +267,46 @@ def check_deployed_build(audit: Audit, entries: list[dict]) -> None:
         audit.warn("deployed build", f"local build not live: {only_built[:6]}; live not in local build: {only_live[:6]}")
 
 
+def once_indexed(snapshots: list[dict]) -> set[str]:
+    """Every URL that URL Inspection called indexed in any committed signals snapshot."""
+    urls: set[str] = set()
+    for snap in snapshots:
+        ic = snap.get("sources", {}).get("index_coverage", {})
+        if ic.get("status") != "ok":
+            continue
+        for u in ic["data"]["urls"]:
+            if u.get("coverage") == "Submitted and indexed":
+                urls.add(u["url"])
+    return urls
+
+
+def check_dropped_indexed(audit: Audit, base: str, entries: list[dict]) -> None:
+    """A URL Google indexed that has left the sitemap (a retired vintage, a renamed page) loses its ranking and every
+    answer that cites it, unless it permanently redirects to a page still in the sitemap. Learned 2026-12-06, when
+    the weekly data run retired /data/heat/lancet-2025/heatwave-days-global (indexed, ranked, a ChatGPT landing) for
+    its 2026 successor with no redirect."""
+    snapshots = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE / "data" / "signals").glob("*.json"))]
+    live = {e["loc"] for e in entries}
+    dropped = sorted(u for u in once_indexed(snapshots) - live if u.startswith(base))
+    if not dropped:
+        audit.ok("dropped indexed URLs", "every URL Google has indexed is still in the sitemap")
+        return
+    loose: list[str] = []
+    for url in dropped:
+        # A query string reaches the deployment rather than an edge copy of a file it no longer has.
+        r = get(f"{url}?audit=1", allow_redirects=False)
+        target = (r.headers.get("location") or "").split("?")[0]
+        target = target if target.startswith("http") else f"{base}{target}"
+        if r.status_code in (301, 308) and target in live:
+            continue
+        loose.append(f"{url[len(base):]} (HTTP {r.status_code}{', to ' + target[len(base):] if target != base else ''})")
+    if loose:
+        audit.warn("dropped indexed URLs", f"{len(loose)} indexed URL(s) left the sitemap with no permanent redirect "
+                   f"to a sitemap page: {', '.join(loose[:6])}")
+    else:
+        audit.ok("dropped indexed URLs", f"{len(dropped)} left the sitemap, each redirecting permanently to one in it")
+
+
 def check_analytics(audit: Audit, base: str, home: str) -> None:
     if "static.cloudflareinsights.com/beacon.min.js" in home and "data-cf-beacon" in home:
         audit.ok("analytics beacon", "Cloudflare Web Analytics beacon on the home page")
@@ -357,6 +398,7 @@ def run(base: str) -> Audit:
     check_structured_data(audit, base, pages)
     check_llms(audit, base)
     check_deployed_build(audit, entries)
+    check_dropped_indexed(audit, base, entries)
     check_analytics(audit, base, home.text)
     check_headers(audit, base)
     check_soft_404(audit, base)
