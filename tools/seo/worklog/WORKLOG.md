@@ -51,6 +51,80 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 
 ---
 
+## 2026-12-06 — The weekly data run retired an indexed, cited page with no redirect; the audit now says so
+
+**Growth.** Seven snapshots. Google (Search Console's clock, about two days behind): 125 impressions in the last 7
+days against 108 the 7 before (+16%), 1 click against 0; 623 impressions and 4 clicks in 28 days. Bing: 843
+impressions and 13 clicks in 28 days, all from 2026-11-30 to 2026-12-03, none since. Every visitor (Web Analytics):
+660 visits in the last 7 days against 559 (+18%). Readers who allow analytics (GA4, live since 2026-11-29, so its
+week-on-week is the property's age): 386 sessions in 7 days, 123 engaged, 11 engaged from organic search; ChatGPT
+referred 168 sessions in 28 days (80 engaged). Dashboard views opened beyond a chapter's first screen: still the same
+7, of 569 page views (0.02 per session). Of GA4's page views, 368 are data pages and 23 chapters.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics.
+- **Index coverage:** chapter 9/9, home 1/1, hub 2/2, source 107/110, reference 3/6, dataset 180/215 (181
+  yesterday: the retired page below left the sitemap; unknown 23 → 26, which includes its two new successors).
+  Google read the sitemap on 2026-12-05 09:25 UTC, before today's data refresh moved 47 `<lastmod>` dates to
+  2026-12-06.
+- **Search Console:** the same shape. The UK footprint cluster still lands on `/sources/defra-uk-carbon-footprint`
+  (111 impressions, position 51.4). Ranked and ignored at positions 1.7–4.4: livestock methane (2 pages), EV sales
+  share, FAOSTAT, CCKP ERA5, all under the description bet.
+- **Bing:** 427 pages in its index on 2026-12-05 (414 on 2026-12-03), 2 crawl errors.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 16,558 (24,594 the week before, −33%; the robots rule shipped
+  2026-12-03, judged 2026-12-17), ChatGPT-User 469 (−5%), Googlebot 326, PerplexityBot 298 (+37%), bingbot 232,
+  GPTBot 83, Applebot 9. meta-externalagent (241), ClaudeBot (150), Amazonbot (123), DuckDuckBot (85) unverifiable.
+
+**Audit.** 17 pass, 1 warning (no local `web/out`), 0 fail at the start. With the new check: 17 pass, 2 warnings,
+0 fail. The new warning is the finding below.
+
+**Bets reviewed.** None due (next: 2026-12-14, header links).
+
+**Read.**
+- **An indexed, cited page was retired.** Today's weekly data run (`f225233`) moved the Lancet Countdown heatwave
+  series to the 2026 report, a method change, so the 2025 ids were retired rather than spliced and their pages
+  removed. `/data/heat/lancet-2025/heatwave-days-global` was "Submitted and indexed" by URL Inspection, ranked at
+  position 9, and was a ChatGPT landing page this week. Its successor, `/data/heat/lancet-2026/heatwave-days-global`,
+  is a new URL that Google does not know yet. The old URL's origin answers 404, but the edge still serves a copy
+  cached two days ago (`Age` about 172,000 seconds, `s-maxage` 604,800), so a plain fetch sees 200 with the same title
+  as the new page until it expires. `/data/heat/lancet-2025/heatwave-days-countries` was not indexed, so it costs
+  nothing.
+- This will happen at every vintage rotation that changes method: the pipeline's `superseded_by` field exists in the
+  indicator model but is never filled, and nothing maps a retired page to its successor.
+
+**Changes.**
+- `171f7e9` the audit's new `dropped indexed URLs` check: every URL any committed snapshot called indexed that is
+  no longer in the live sitemap warns, unless it answers a permanent redirect to a sitemap page. It asks with a
+  query string so the answer comes from the deployment, not an edge copy. A test covers the snapshot reading.
+  tools/seo pytest (17) and ruff passed. No change to `web/`, so no deploy.
+
+**Search Console actions (Claude in Chrome, Browser 2, which had access).** URL Inspection and Request indexing for
+`/data/heat/lancet-2026/heatwave-days-global` and `/data/heat/lancet-2026/heatwave-days-countries` (both "URL is
+unknown to Google"; both "added to a priority crawl queue"). Not again before 2026-12-20 unless they change.
+Resubmitted `https://environmentdashboard.org/sitemap.xml` (last read 2026-12-05, before today's `<lastmod>`
+dates): "submitted successfully". A domain property needs the full URL; `sitemap.xml` alone is refused. The
+`/search-console/inspect?…&id=` deep link answers 404: use the inspection bar. Tab closed.
+
+**Considered and not done.**
+- **A `_redirects` rule from the retired page to its successor.** It is the fix, but the mapping is the data
+  routine's knowledge (which id supersedes which), and redirecting a retired indexed page is on the ask-first list.
+  Put to the owner below.
+- **Requesting indexing for the retired URL:** it 404s at the origin; nothing to request.
+- **The data-page → dashboard link:** still waits for the description bet (2026-12-23).
+
+**Asks for the owner.**
+- **Redirect retired vintages to their successors.** Proposal: the pipeline fills `superseded_by` when it retires
+  an indicator (here `heat.lancet-2025.heatwave-days-global` → `heat.lancet-2026.heatwave-days-global`, and the
+  same for `-countries`), keeps a record of retired ids in `data/`, and the web build writes a Cloudflare Pages
+  `web/public/_redirects` (or `out/_redirects`) line, `301`, for each, with check-build requiring one for every
+  retired id. The new audit check then passes. This touches `pipeline/` and `data/`, so it is the weekly routine's
+  work or the owner's call.
+- Bing: 843 impressions and 13 clicks over 2026-11-30 to 2026-12-03, then none. Bing Webmaster Tools' Search
+  Performance by page would say what showed. Unchanged ask.
+
+**Next.** Watch the audit's `dropped indexed URLs` line: the old heatwave URL's edge copy should expire by about
+2026-12-11 (it then serves 404 to everyone). From about 2026-12-08 read whether the two lancet-2026 pages are
+crawled. On 2026-12-14 review the header-links bet.
+
 ## 2026-12-05 — The Pages report's 547 "not indexed" are mostly downloads and raw snapshots, not pages; a quiet day with no change
 
 **Growth.** Six snapshots. Google (Search Console's clock, about two days behind): 118 impressions in the last 7 days
