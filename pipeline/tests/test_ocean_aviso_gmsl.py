@@ -85,12 +85,12 @@ def _edited_nc(tmp_path: Path, edit) -> bytes:
 
 
 @pytest.mark.snapshot
-def test_record_of_28_november_2026():
+def test_record_of_5_december_2026():
     rec = av.read_record(_current(av.NC.artifact_id).path.read_bytes())
-    assert rec.created == date(2026, 11, 28)
-    assert (rec.first_date, rec.end_date) == (date(1993, 1, 5), date(2026, 10, 14))
-    assert len(rec.times) == 1242
-    assert rec.msl_m[0] == 0.002085152874514492 and rec.msl_m[-1] == 0.1225258476618385
+    assert rec.created == date(2026, 12, 5)
+    assert (rec.first_date, rec.end_date) == (date(1993, 1, 5), date(2026, 11, 3))
+    assert len(rec.times) == 1244
+    assert rec.msl_m[0] == 0.002085085071898262 and rec.msl_m[-1] == 0.1217217574249154
 
 
 @pytest.mark.snapshot
@@ -106,19 +106,19 @@ def test_monthly_change_since_1993():
     rec = av.read_record(_current(av.NC.artifact_id).path.read_bytes())
     mon = av.monthly_change(rec)
     obs = mon.observations
-    assert len(obs) == 405 and obs[0].period == "1993-01" and obs[-1].period == "2026-09"
-    assert mon.dropped_month == "2026-10"
-    assert mon.cycles_per_month == {2: 9, 3: 362, 4: 34}
+    assert len(obs) == 406 and obs[0].period == "1993-01" and obs[-1].period == "2026-10"
+    assert mon.dropped_month == "2026-11"
+    assert mon.cycles_per_month == {2: 9, 3: 363, 4: 34}
     # January 1993 is the mean of the first three cycles, less the 1993 baseline.
     jan = math.fsum(rec.msl_m[:3]) / 3
     assert obs[0].value == pytest.approx((jan - mon.baseline_m) * 1000, abs=1e-12)
-    assert mon.baseline_m == pytest.approx(0.007233506984834878, abs=1e-15)
+    assert mon.baseline_m == pytest.approx(0.007233477594589714, abs=1e-15)
     assert math.fsum(o.value for o in obs[:12]) == pytest.approx(0, abs=1e-9)
-    assert obs[-1].value == pytest.approx(115.28382783672892, abs=1e-9)
-    # AVISO's page: "Since February 1993, the GMSL has risen by approximately 11 cm." The same file gives 118.2 mm
-    # from February 1993 to September 2026: a rounded statement, compared here only and recorded, not adjusted.
+    assert obs[-1].value == pytest.approx(115.09833888650961, abs=1e-9)
+    # AVISO's page: "Since February 1993, the GMSL has risen by approximately 11 cm." The same file gives 118.1 mm
+    # from February 1993 to October 2026: a rounded statement, compared here only and recorded, not adjusted.
     by = {o.period: o.value for o in obs}
-    assert by["2026-09"] - by["1993-02"] == pytest.approx(118.242, abs=1e-3)
+    assert by["2026-10"] - by["1993-02"] == pytest.approx(118.055, abs=1e-3)
 
 
 @pytest.mark.snapshot
@@ -127,7 +127,7 @@ def test_the_monthly_series_passes_validation():
     t = next(t for t in av.transforms(Paths.default()) if t.spec.id == "gmsl.aviso.monthly")
     result = t.run({av.NC.key: f})
     validate(t, result.observations)
-    assert result.vintage == "2026-11-28 (doi:10.24400/527896/AVISO-2025.010)"
+    assert result.vintage == "2026-12-05 (doi:10.24400/527896/AVISO-2025.010)"
     assert result.changes and "re-based" in result.changes
 
 

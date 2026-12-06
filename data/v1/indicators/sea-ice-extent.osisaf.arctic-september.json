@@ -26,19 +26,19 @@
   "notes": [],
   "notice": null,
   "origins": [
-    {"acquisition": "automatic", "artifact_id": "nh-extent-monthly", "bytes": 17919, "citation_full": "EUMETSAT OSI SAF, Sea-Ice Index (2026), OSI-420-a, doi:10.15770/EUM_SAF_OSI_0026", "date_accessed": "2026-11-29", "date_published": "2026-11-29", "doi": "10.15770/EUM_SAF_OSI_0026", "etag": null, "last_modified": "Sun, 29 Nov 2026 10:22:11 GMT", "licence": {"name": "CC BY 4.0", "spdx": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}, "producer": "EUMETSAT Ocean and Sea Ice SAF (OSI SAF), produced by the Norwegian Meteorological Institute", "r2_url": null, "sha256": "3c19e548f36e0e5db36864d58b621ef73a33397006134bd27a0c20572dd7e1b2", "source_id": "osisaf-sea-ice-index", "title": "EUMETSAT OSI SAF Sea-Ice Index v3.0 (OSI-420-a)", "url_download": "https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/nh/ice_extent_nh_sii-v3p0_monthly.txt", "url_main": "https://osi-saf.eumetsat.int/products/osi-420-a", "version_producer": "3.0", "wayback_url": null}
+    {"acquisition": "automatic", "artifact_id": "nh-extent-monthly", "bytes": 17919, "citation_full": "EUMETSAT OSI SAF, Sea-Ice Index (2026), OSI-420-a, doi:10.15770/EUM_SAF_OSI_0026", "date_accessed": "2026-12-06", "date_published": "2026-12-06", "doi": "10.15770/EUM_SAF_OSI_0026", "etag": null, "last_modified": "Sun, 06 Dec 2026 10:22:13 GMT", "licence": {"name": "CC BY 4.0", "spdx": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}, "producer": "EUMETSAT Ocean and Sea Ice SAF (OSI SAF), produced by the Norwegian Meteorological Institute", "r2_url": null, "sha256": "57b595a1d1326867b8d225aa894c815b0cb376aba4b394ebfc743f93caaa7b0e", "source_id": "osisaf-sea-ice-index", "title": "EUMETSAT OSI SAF Sea-Ice Index v3.0 (OSI-420-a)", "url_download": "https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/nh/ice_extent_nh_sii-v3p0_monthly.txt", "url_main": "https://osi-saf.eumetsat.int/products/osi-420-a", "version_producer": "3.0", "wayback_url": null}
   ],
   "processing": [
     {
-      "description": "Read the September rows of ice_extent_nh_sii-v3p0_monthly.txt (OSI SAF Sea-Ice Index v3.0, Northern Hemisphere monthly mean extent in km²), created by OSI SAF on 29 November 2026. Only Septembers that had ended when the file was created are used.",
-      "inputs": ["3c19e548f36e0e5db36864d58b621ef73a33397006134bd27a0c20572dd7e1b2"],
+      "description": "Read the September rows of ice_extent_nh_sii-v3p0_monthly.txt (OSI SAF Sea-Ice Index v3.0, Northern Hemisphere monthly mean extent in km²), created by OSI SAF on 6 December 2026. Only Septembers that had ended when the file was created are used.",
+      "inputs": ["57b595a1d1326867b8d225aa894c815b0cb376aba4b394ebfc743f93caaa7b0e"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/ice/osisaf_sea_ice.py",
       "transform_sha256": "28f380a158835f270ecf4c06ffefa1110e78ea31b9ed6aaaa105f92b6dd36e2e"
     },
     {
       "description": "Converted km² to million km² (divided by 1,000,000, exact decimal arithmetic). Months marked -999 after the record starts would be published as missing.",
-      "inputs": ["3c19e548f36e0e5db36864d58b621ef73a33397006134bd27a0c20572dd7e1b2"],
+      "inputs": ["57b595a1d1326867b8d225aa894c815b0cb376aba4b394ebfc743f93caaa7b0e"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/ice/osisaf_sea_ice.py",
       "transform_sha256": "28f380a158835f270ecf4c06ffefa1110e78ea31b9ed6aaaa105f92b6dd36e2e"

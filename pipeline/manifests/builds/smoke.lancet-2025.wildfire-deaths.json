@@ -1,8 +1,8 @@
 {
   "export": "data/v1/indicators/smoke.lancet-2025.wildfire-deaths.json",
-  "export_sha256": "1e2762cfd78004a9b3b799d792620d8e9c07c001259038b3d1f270527e6df9f2",
+  "export_sha256": "6f378ce939f16b509db9e4126338a36c7eb37c3123963e90f74abf8d717565bd",
   "indicator_id": "smoke.lancet-2025.wildfire-deaths",
-  "key": "24b0d408b458ed5179a5fd6cda6bef22f1defd88f3f085931da768a9fb3157ff",
+  "key": "daf58b5f5a8d06aced35280139429e9305fb3e8cc1381de9173f7f2da3234193",
   "key_parts": {
     "contract_sha256": "9ec65048f6281c8514e25c919755af5827bd57e865f55831a1fab7ec1a505b5c",
     "inputs": {
@@ -14,9 +14,9 @@
     "key_files": {},
     "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
     "sources": {
-      "lancet-countdown-2025": "787579b8b6fbb359c132fd21ef740fbabdd36a209645ce396fc4d6c5dbc04b61"
+      "lancet-countdown-2025": "36fa17c8eb7e614fdf83e431b116c31aa98ea7156f3c652724613225e73d848b"
     },
-    "transform_sha256": "75985a2b665e824921a92776c1a906cf782b95d5a59bd2e087ac9cadde166fc5"
+    "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
   },
   "publisher_checks": [
     {"detail": "ours 153718.63398755688 vs stated 154E3 (tolerance ±500, difference 281.366)", "entity": "WLD", "period": "2024", "quote": "Deaths from wildfire-derived PM2.5 air pollution reached a record-high 154,000 in 2024, up by 36% from the 2003-2012 average.", "source_id": "lancet-countdown-2025", "stated": "154E3", "status": "pass", "url": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.1_Mortality_Data-Download_2025-Lancet-Countdown-Report-1.xlsx", "vintage": "2025 report"}

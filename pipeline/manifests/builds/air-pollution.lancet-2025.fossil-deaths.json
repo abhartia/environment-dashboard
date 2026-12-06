@@ -1,8 +1,8 @@
 {
   "export": "data/v1/indicators/air-pollution.lancet-2025.fossil-deaths.json",
-  "export_sha256": "7f8cc908341d9ba66496f80b85a289a51720521b316313c85be4e85438fe8aec",
+  "export_sha256": "e5dc3123aca7f1c0332289f84be47ac1555668cc897f74333c187c2c360ef745",
   "indicator_id": "air-pollution.lancet-2025.fossil-deaths",
-  "key": "108b7a566650190649872fae5353e0baf5cc6a449b60b6d40a4c089f1a606bc5",
+  "key": "5b1906f21574ecea4bd2185a69fe47871b036cd5a024c5e904da3b94cce24689",
   "key_parts": {
     "contract_sha256": "9ec65048f6281c8514e25c919755af5827bd57e865f55831a1fab7ec1a505b5c",
     "inputs": {
@@ -14,9 +14,9 @@
     "key_files": {},
     "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
     "sources": {
-      "lancet-countdown-2025": "787579b8b6fbb359c132fd21ef740fbabdd36a209645ce396fc4d6c5dbc04b61"
+      "lancet-countdown-2025": "36fa17c8eb7e614fdf83e431b116c31aa98ea7156f3c652724613225e73d848b"
     },
-    "transform_sha256": "75985a2b665e824921a92776c1a906cf782b95d5a59bd2e087ac9cadde166fc5"
+    "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
   },
   "publisher_checks": [
     {"detail": "ours 2677081.0 vs stated 2.68E6 (tolerance ±5000, difference 2919)", "entity": "WLD", "period": "2010", "quote": "Deaths attributable to ambient PM2.5 from fossil fuel combustion decreased by 5.8 % from 2.68 million in 2010 to 2.52 million in 2022.", "source_id": "lancet-countdown-2025", "stated": "2.68E6", "status": "pass", "url": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-3.2.1_Data-Download_2025-Lancet-Countdown-Report-1.xlsx", "vintage": "2025 report"},

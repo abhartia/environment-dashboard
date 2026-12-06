@@ -34,28 +34,28 @@
       "inputs": ["36d16d2ba3acb43e333fca86f6873b558f9ea4816ea97c740bb5b85c228413cb"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-      "transform_sha256": "75985a2b665e824921a92776c1a906cf782b95d5a59bd2e087ac9cadde166fc5"
+      "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
     },
     {
       "description": "Mapped each ISO3 code to the site's entity of that code (pipeline/geo/entities.csv); every code is in it.",
       "inputs": ["36d16d2ba3acb43e333fca86f6873b558f9ea4816ea97c740bb5b85c228413cb"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-      "transform_sha256": "75985a2b665e824921a92776c1a906cf782b95d5a59bd2e087ac9cadde166fc5"
+      "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
     },
     {
       "description": "Checked in every row that the value equals the total hours lost (TotalsunAgCon, thousands of hours) over the people employed in the four sectors (EmplPop 15+).",
       "inputs": ["36d16d2ba3acb43e333fca86f6873b558f9ea4816ea97c740bb5b85c228413cb"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-      "transform_sha256": "75985a2b665e824921a92776c1a906cf782b95d5a59bd2e087ac9cadde166fc5"
+      "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
     },
     {
       "description": "Published the country-years with no value per worker as missing, with the reason, never filled: 204 '#DIV/0!'; 1 'blank' cells. A division by zero is accepted only where the sheet gives no one employed in the four sectors.",
       "inputs": ["36d16d2ba3acb43e333fca86f6873b558f9ea4816ea97c740bb5b85c228413cb"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-      "transform_sha256": "75985a2b665e824921a92776c1a906cf782b95d5a59bd2e087ac9cadde166fc5"
+      "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
     }
   ],
   "published_value": null,
