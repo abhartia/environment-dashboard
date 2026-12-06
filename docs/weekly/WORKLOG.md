@@ -3,6 +3,90 @@
 One entry per Sunday run of the data steward routine (newest first): what was refreshed, what failed and why, what
 was fixed, what depth was added, dead ends, and what the next run should do first.
 
+## 2026-12-06
+
+Fifth run on the Windows machine. `%USERPROFILE%\.secrets` holds only the Earthdata token, which expires 2027-01-24
+(49 days left). There are still no R2, GFW, Internet Archive or EIA keys. I made a fresh worktree from origin/main
+(7acc8b2) and copied the snapshot cache and private exports in from the main checkout. CI and deploy were green
+before the run.
+
+**Refresh (d990c41).** `envdash refresh` took about 25 minutes and validate reported 0 problems. New vintages:
+- Ember yearly and monthly files of 1 December. World clean share 2025 went 42.483 → 42.478 %. The monthly series
+  was revised by under 1 point, mostly between gas and other fossil, so a producer revision.
+- Climate Watch NDC tracker: 156 → 166 countries with a 2025 NDC.
+- FAO FRA: Argentina's 2025 forest area was revised up 63 thousand ha, so the world went 4,140,426.59 →
+  4,140,489.98 thousand ha.
+- EFFIS 2026: 704,245 → 704,606 ha.
+- Others: AVISO file of 5 December (to October), C3S Climate Pulse to 4 December, NSIDC, OSI SAF, OISST, Systems
+  Change Lab (197 outcome indicators), Eurostat, the EIA manifest and Rutgers snow cover to November.
+
+There are no errata. The Lancet 2025 builds re-recorded the transform's hash as committed: last week's manifests
+named a draft from before the final edit. Values were unchanged. Nine snapshot tests were re-pinned to the new files
+(Climate Watch, Systems Change Lab, Ember yearly and monthly, AVISO). `report-issues` opened three new issues
+(ipcc-ar6-wg1-spm1, spm3 and spm6) and updated #3, #16, #24 and #28.
+
+**Failed.**
+- `ipcc-ar6-wg1-spm1`, `spm3` and `spm6`: CEDA (dap.ceda.ac.uk) answered HTTP 500 on every file, after 3 attempts
+  each. This is host-side, and the pinned files are unchanged.
+- `ember-yearly` by country: the 1 December file fails the share check exactly as the 17 November file did (Cook
+  Islands 2021: 100.498 %), so it stays on 3 November (#24).
+- `gfw-tree-cover-loss`: no key.
+- `stechemesser-2024`: the quote was not updated, so the owner still needs to re-read the terms.
+- `unep-agr-2025`: manual.
+
+**Depth shipped: G7 step 1, heatwave days from the Lancet Countdown 2026 report (f225233).** The 1.1.1
+heatwave-days workbook (`downloads/2026/1.1.1/28d3ac88b829/…`) runs 2006–2025, where the 2025 one ran only
+2020–2024.
+- New ids: `heat.lancet-2026.heatwave-days-global` and `-countries` (220 countries). The latest world value is 11.3
+  days per person attributable in 2025, of 13.5 observed. The key finding "83% (11.3 of 13.5)" is checked on both
+  numbers, and both pass.
+- `/people?v=heatwaves` is now a line chart over 20 years (it was two bars for one year). `countries`, the `hw-<ISO>`
+  views, heat's country "so what" cards and the home band read the new ids.
+- The 2025 ids, their transform and the `heatwave-days-attributable-1-1-1` artifact are retired. The vulnerable
+  workbook stays on 2025.
+- The method changed: 3-day heatwaves (2025: 2-day) and a multi-method counterfactual. Attributable days are counted
+  cell by cell, so they are not observed minus expected days.
+  - The old identity check was replaced by two checks: no negative values, and attributable days never above
+    observed days.
+  - The "negative attributable" branch of the country nodes was removed.
+- Workbook quirks: the guidance sheet is "Data Guidance", and its Report line reads "The 2026 global report of …".
+  The layout is wide, one column per scenario and year, with ten-year averages that are not published. The key
+  finding contains an en dash; an early console print showed it as U+FFFD, which was a display artefact.
+
+I chose G7 because it was "next run first" two weeks running, and the site's series ended in 2024.
+
+**Visual check (built-in browser, static export on :3201).**
+- `/people?v=heatwaves` at desktop draws both lines for 2006–2025. The number links to
+  `/data/heat/lancet-2026/heatwave-days-global#2025`.
+- At 375×812, `heatwaves` and `hw-IND` have no page scroll (scrollHeight 812). India's chart draws, and its number
+  links to the countries data page.
+- The only console errors are the local server's 404s on RSC prefetch files, as before.
+
+**Gates.** All passed, before each commit:
+- Pipeline: ruff, ruff format, `pytest -q` (1,124 passed), `envdash validate` (0 problems).
+- Web: gen:api clean, typecheck, lint, `npm test` (242), and build with check-build (5,480 files, 215 indicators).
+- Snapshot tests: 472 passed. The only failures are the four expected ones (three UNEP-annex tests, and the golden
+  rebuild with WinError 1314).
+
+CI and deploy were green for both the refresh and the depth commit.
+
+**Not archived.** There are still no R2 or Internet Archive keys, so this week's new snapshots, including the 1.1.1
+workbook 28d3ac88…, have no `r2_key`. Their bytes were copied into the main checkout's `pipeline/.snapshots` before
+the worktree was removed. No private export changed.
+
+**Owner actions.**
+1. Put `r2-envdash-access-key-id`, `r2-envdash-secret-access-key`, `gfw-api-key`, `archive-org-s3-access`,
+   `archive-org-s3-secret` and `eia-api-key` in `%USERPROFILE%\.secrets` as DPAPI files. Five weeks of snapshots are
+   waiting to be archived.
+2. Re-read stechemesser-2024's terms (zenodo.org/records/12773811) and set its `licence_quote` to "Creative Commons
+   Attribution 4.0 International" with `checked_on` (#28).
+3. As before: the Living Planet Report 2026 CSVs, `AGR2025_Online_Annexes.pdf` and the IDMC key. Optionally, tell
+   Ember about its small-territory shares.
+
+**Next run first.** Re-fetch Ember and CEDA. Then do G7's next workbook, 1.1.1 vulnerable populations
+(`…/1.1.1/52081113e976/…`), the same way. Read its layout first, since the 2026 files differ from the 2025 ones.
+Run `envdash archive` if the R2 keys exist.
+
 ## 2026-11-29
 
 Fourth run on the Windows machine. `%USERPROFILE%\.secrets` now holds the renewed Earthdata token, whose `exp` is
