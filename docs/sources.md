@@ -272,6 +272,27 @@ the same day; see "what the changes mean where you live").
   own view, worded as the producer's attribution. Its guidance table also describes counterfactual columns that no
   sheet holds. The publisher check is the key finding's "record-high 710,000 estimated deaths" in 2023.
 
+## Decision on heatwave days from the Lancet Countdown 2026 report (2026-12-06)
+
+- **1.1.1 attributable heatwave days move to `lancet-countdown-2026`.** The refresh re-read the terms page today and
+  found the quote unchanged. The workbook's "Data Guidance" sheet repeats CC BY-NC-SA 4.0. The file is
+  `downloads/2026/1.1.1/28d3ac88b829/…-heatwave-days.xlsx` (sha256 28d3ac88…b819), and the class stays noncommercial.
+- **It is a method change, so the 2025 series was retired, not joined.** The 2026 file covers 2006–2025, where the
+  2025 file covered 2020–2024. A heatwave is now 3 or more days (it was 2 or more), and the counterfactual comes from a
+  multi-method approach (it was 24 paired CMIP6 runs). Attributable days are now counted cell by cell, so the
+  guidance says they are "not strictly the difference" between observed and counterfactual days. So the 2025 check
+  that observed days equal expected plus attributable days is gone. In its place, no value may be negative and
+  attributable days may never exceed observed days, both of which the definition implies.
+  - `heat.lancet-2025.heatwave-days-global` and `-countries` were removed, along with their artifact. Their snapshot
+    stays in the manifests.
+  - `heat.lancet-2026.heatwave-days-global` and `-countries` replace them on `/people?v=heatwaves`, `countries` and
+    `hw-<ISO3>`. They also replace them on heat's country "so what" cards and on the home band.
+  - The vulnerable-populations workbook (1.1.1, Tartarini and Jay) stays on the 2025 report until its own 2026
+    workbook is read.
+- **Publisher checks.** The key finding is "83% (11.3 of 13.5)" heatwave days in 2025. Both numbers are checked
+  against the world's 2025 values, attributable and observed. The finding's sentence names the 1986–2005 95th
+  percentile, which matches the method change above.
+
 ## Decision on a second estimate of deaths from fossil-fuel air pollution: Lelieveld et al. 2023 (2026-10-12)
 
 Evidence: docs/research/sources-consequences-2026-10-11.json (research[5] candidate 1 and verification[5] verdict 1).

@@ -1,8 +1,8 @@
 {
   "export": "data/v1/indicators/drought.lancet-2025.land-share.json",
-  "export_sha256": "fddc5c33f253ce4916f5e03231c6c129c72dd6d387f826b8c21a67249e71b3be",
+  "export_sha256": "7fc1abdcda0c253c5e99e1d17e3eb943e55e9f56f9e84988c5a43bdcbd77b255",
   "indicator_id": "drought.lancet-2025.land-share",
-  "key": "dcd1b7465562f2834d6233b7b16e8f52d47b7561c0f8c47dc610f415b85f08b2",
+  "key": "485e4b14dfcea3a527e0a30b5caad602a370619f0e4b76faacbbce278d12b503",
   "key_parts": {
     "contract_sha256": "9ec65048f6281c8514e25c919755af5827bd57e865f55831a1fab7ec1a505b5c",
     "inputs": {
@@ -14,9 +14,9 @@
     "key_files": {},
     "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
     "sources": {
-      "lancet-countdown-2025": "36fa17c8eb7e614fdf83e431b116c31aa98ea7156f3c652724613225e73d848b"
+      "lancet-countdown-2025": "17fbca11f4178ac65bc81715a2674cfc75d7e3840c6bd241f4aa7d452725364a"
     },
-    "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+    "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
   },
   "publisher_checks": [
     {"detail": "ours 60.6941829279543 vs stated 60.7 (tolerance ±0.05, difference 0.00581707)", "entity": "WLD", "period": "2024", "quote": "The percentage of the global land area affected by at least one month of extreme drought reached a record-breaking 60.7% in 2024, 299% above the 1951-1960 average", "source_id": "lancet-countdown-2025", "stated": "60.7", "status": "pass", "url": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.2_Data-Download_2025-Lancet-Countdown-Report.xlsx", "vintage": "2025 report"}

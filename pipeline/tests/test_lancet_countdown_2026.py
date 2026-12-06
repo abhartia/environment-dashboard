@@ -12,7 +12,7 @@ import io
 import openpyxl
 import pytest
 
-from envdash import snapshots
+from envdash import geo, snapshots
 from envdash.paths import Paths
 from envdash.registry import load_registry
 from envdash.transforms.impacts import lancet_countdown as lc25
@@ -45,7 +45,7 @@ def _edited(raw: bytes, sheet: str, old, new, row_with=None) -> bytes:
 
 def test_transform_declares_its_registered_input_and_check():
     paths = Paths.default()
-    (t,) = lc.transforms(paths)
+    t = {t.spec.id: t for t in lc.transforms(paths)}["heat.lancet-2026.deaths-global"]
     assert t.spec.id == "heat.lancet-2026.deaths-global"
     src = load_registry(paths).sources[lc.SOURCE]
     assert t.inputs == (lc.MORTALITY,) and lc.MORTALITY.artifact_id in {a.id for a in src.artifacts}
@@ -101,3 +101,76 @@ def test_an_empty_cell_inside_the_sheet_is_refused_not_filled():
     raw = _current_bytes(lc.SOURCE, lc.MORTALITY.artifact_id)
     with pytest.raises(lc25.LancetFormatError, match="empty cell"):
         lc.parse_mortality(_edited(raw, "Global", 428726, None))
+
+
+# --- 1.1.1 heatwave days ------------------------------------------------------------------------------------------
+
+
+def test_heatwave_transforms_declare_their_registered_input_and_checks():
+    paths = Paths.default()
+    ts = {t.spec.id: t for t in lc.transforms(paths)}
+    world, here = ts["heat.lancet-2026.heatwave-days-global"], ts["heat.lancet-2026.heatwave-days-countries"]
+    src = load_registry(paths).sources[lc.SOURCE]
+    url = str(next(a.url for a in src.artifacts if a.id == lc.HEATWAVE.artifact_id))
+    assert world.inputs == here.inputs == (lc.HEATWAVE,) and url == lc.HEATWAVE_URL
+    # "83% (11.3 of 13.5)": both numbers are checked against the world's 2025 values.
+    stated = {(dict(c.dims)["scenario"], c.period, c.stated, c.tolerance) for c in world.checks}
+    assert stated == {("attributable", "2025", "11.3", 0.05), ("observed", "2025", "13.5", 0.05)}
+    assert all(c.quote == lc.HW_KEY_FINDING and c.url == url for c in world.checks)
+    assert "1.1.1" in src.obligations.attribution and "Pershing" in src.obligations.attribution
+
+
+def test_the_2025_workbook_no_longer_publishes_attributable_heatwave_days():
+    ids = {t.spec.id for t in lc25.transforms(Paths.default())}
+    assert not {"heat.lancet-2025.heatwave-days-global", "heat.lancet-2025.heatwave-days-countries"} & ids
+    assert "heat.lancet-2025.heatwave-days-vulnerable" in ids
+    artifacts = {a.id for a in load_registry(Paths.default()).sources[lc25.SOURCE].artifacts}
+    assert "heatwave-days-attributable-1-1-1" not in artifacts
+
+
+@pytest.mark.snapshot
+def test_heatwave_days_world_and_countries():
+    world, countries, years = lc.parse_heatwave(_current_bytes(lc.SOURCE, lc.HEATWAVE.artifact_id))
+    assert years == list(range(2006, 2026))
+    by = {(o.dims["scenario"], o.period): o.value for o in world}
+    assert len(world) == 3 * 20
+    assert round(by[("attributable", "2025")], 1) == 11.3 and round(by[("observed", "2025")], 1) == 13.5
+    # The producer's 83 %: 11.3 of 13.5 days.
+    assert round(100 * by[("attributable", "2025")] / by[("observed", "2025")]) == 83
+    places = {o.entity for o in countries}
+    assert len(places) == 220 and len(countries) == 220 * 3 * 20
+    assert "WLD" not in places and {"IND", "USA", "ABW"} <= places
+
+
+@pytest.mark.snapshot
+def test_heatwave_a_different_report_year_is_refused():
+    raw = _current_bytes(lc.SOURCE, lc.HEATWAVE.artifact_id)
+    report = "The 2026 global report of the Lancet Countdown on Health and Climate Change"
+    with pytest.raises(lc25.LancetFormatError, match="2027 report"):
+        lc.parse_heatwave(_edited(raw, "Data Guidance", report, report.replace("2026", "2027")))
+
+
+@pytest.mark.snapshot
+def test_heatwave_more_attributable_than_observed_days_is_refused():
+    raw = _current_bytes(lc.SOURCE, lc.HEATWAVE.artifact_id)
+    world, _c, _y = lc.parse_heatwave(raw)
+    observed = next(o.value for o in world if o.period == "2025" and o.dims["scenario"] == "observed")
+    attributable = next(o.value for o in world if o.period == "2025" and o.dims["scenario"] == "attributable")
+    with pytest.raises(lc25.LancetFormatError, match="more attributable days"):
+        lc.parse_heatwave(_edited(raw, "2026 Report Data_Global", attributable, observed + 1))
+
+
+@pytest.mark.snapshot
+def test_heatwave_an_empty_value_is_refused_not_filled():
+    raw = _current_bytes(lc.SOURCE, lc.HEATWAVE.artifact_id)
+    world, _c, _y = lc.parse_heatwave(raw)
+    observed = next(o.value for o in world if o.period == "2024" and o.dims["scenario"] == "observed")
+    with pytest.raises(lc25.LancetFormatError, match="not a number"):
+        lc.parse_heatwave(_edited(raw, "2026 Report Data_Global", observed, None))
+
+
+@pytest.mark.snapshot
+def test_heatwave_an_unknown_country_code_is_refused_not_guessed():
+    raw = _current_bytes(lc.SOURCE, lc.HEATWAVE.artifact_id)
+    with pytest.raises(geo.UnknownEntity, match="XGB"):
+        lc.parse_heatwave(_edited(raw, "2026 Report Data_Country", "GBR", "XGB"))

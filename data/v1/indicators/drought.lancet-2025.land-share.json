@@ -1,5 +1,5 @@
 {
-  "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
+  "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
   "description": "Percent of the world's land with at least one, three or six months of extreme meteorological drought in each year, 1951–2024, estimated by the Lancet Countdown (indicator 1.2.2) from a drought index (SPEI-6, against 1986–2005). The index weighs precipitation against the evaporative demand of the air, so warmer air itself pushes it towards drought. It is not drought caused by climate change, and it does not measure water or crop shortages or the people affected.",
   "dimensions": [
     {
@@ -46,14 +46,14 @@
       "inputs": ["3e9f7cb9aebc8c867703ee672c99e692c0a830096b14b4a4272ab7f1e5817f42"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-      "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+      "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
     },
     {
       "description": "Checked that every year has each duration once and that the share falls (or stays level) as the duration lengthens. The 12-month share is not published: it reads NA in 15 of the 74 years.",
       "inputs": ["3e9f7cb9aebc8c867703ee672c99e692c0a830096b14b4a4272ab7f1e5817f42"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-      "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+      "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
     }
   ],
   "published_value": null,

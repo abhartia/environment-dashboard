@@ -1,4 +1,5 @@
-"""Lancet Countdown 2026 report, world values: heat-related deaths (indicator 1.1.5).
+"""Lancet Countdown 2026 report: heat-related deaths, world (indicator 1.1.5), and heatwave days per person observed,
+expected without climate change and attributable to it, world and by country (indicator 1.1.1).
 
 Input: the 1.1.5 workbook of source lancet-countdown-2026. Like the 2025 workbooks it has a DATA GUIDANCE sheet
 (report, indicator, the report's key finding, column units, licence and suggested citation) and one sheet per
@@ -20,6 +21,9 @@ Values. Factual AN (deaths attributable to heat in the climate that happened) is
 Left out: Factual AF (the share of all deaths) and Pct Climate Change (the share of heat deaths the producer
 attributes to climate change), and the regional sheets. The guidance table also describes Counterfactual AF and AN
 columns that no sheet holds, so the counterfactual deaths are not published either.
+
+Indicator 1.1.1 (attributable heatwave days) has its own layout and checks, described where it is read below. It
+replaces the 2025 report's 1.1.1 series (2020–2024), which is retired rather than spliced.
 """
 
 from __future__ import annotations
@@ -29,7 +33,8 @@ from pathlib import Path
 
 import openpyxl
 
-from envdash.models import Display, Observation, Scope, Unit
+from envdash import geo
+from envdash.models import Dimension, DimensionValue, Display, Observation, Scope, Unit
 from envdash.paths import Paths
 from envdash.transform import Input, InputFile, PublisherCheck, Result, Spec, Transform, Validation
 from envdash.transforms.impacts.lancet_countdown import LancetFormatError, _after, _cells, _open
@@ -137,6 +142,216 @@ def _mortality(files: dict[str, InputFile]) -> Result:
     )
 
 
+# --- 1.1.1 heatwave days attributable to climate change (world and by country) -------------------------------------
+#
+# A wider layout than the 2025 workbook: one row per place and one column per scenario and year ("modern_2006" …
+# "attributable_2025"), under a guidance sheet named "Data Guidance" whose Report line reads "The 2026 global report
+# of the Lancet Countdown on Health and Climate Change". The method changed too: a heatwave is now 3 or more days
+# (2025: 2 or more), the counterfactual comes from "a multi-method approach" (2025: 24 paired CMIP6 simulations), and
+# attributable days are counted cell by cell, so the guidance says they are "not strictly the difference between
+# modern and counterfactual" at country or world level. The 2025 identity check (observed = counterfactual +
+# attributable) is therefore not made; what is checked instead is what the definition implies: no value is negative,
+# and attributable days never exceed observed days.
+
+HEATWAVE = Input(SOURCE, "heatwave-days-1-1-1")
+HEATWAVE_URL = (
+    "https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx"
+)
+HW_GUIDANCE = "Data Guidance"
+HW_REPORT = re.compile(r"The (\d{4}) global report of the Lancet Countdown on Health and Climate Change")
+HW_INDICATOR = "Indicator 1.1.1: Exposure of Vulnerable Populations to Heatwaves -- attributable heatwave days"
+# Verbatim from the workbook, which ends the sentence without a full stop.
+HW_KEY_FINDING = (
+    "Globally, 83% (11.3 of 13.5) of the heatwave days to which people were exposed on average in 2025 would not have "
+    "been expected to occur without climate change. It defines as a period of 3 or more days where both the minimum "
+    "and maximum temperatures are above the 95th percentile of 1986–2005"
+)
+HW_GLOBAL_SHEET = "2026 Report Data_Global"
+HW_COUNTRY_SHEET = "2026 Report Data_Country"
+HW_COUNTRY_KEYS = ("Country", "ISO3", "LC Grouping", "WHO Region", "HDI Group 2025", "population")
+HW_SCENARIOS = (
+    ("observed", "Observed", "modern"),
+    ("counterfactual", "Expected without human-caused climate change", "counterfactual"),
+    ("attributable", "Attributable to climate change", "attributable"),
+)
+HW_UNITS = {"modern_YYYY": "days", "counterfactual_YYYY": "days", "attributable_YYYY": "days"}
+HW_BASIS = (
+    "A heatwave is a period of 3 or more days when both the minimum and the maximum temperature are above the local "
+    "1986–2005 95th percentile. Observed days from ERA5; days expected without human-caused warming from "
+    "counterfactual daily temperatures estimated by several methods. Attributable days are those that occur in the "
+    "observed climate but not in the counterfactual one, counted cell by cell before averaging over people "
+    "(WorldPop), so they are not exactly observed minus expected days."
+)
+
+
+def read_hw_guidance(wb: openpyxl.Workbook) -> dict[str, str]:
+    """The column units, after checking the report year, indicator, key finding and citation."""
+    if HW_GUIDANCE not in wb.sheetnames:
+        raise LancetFormatError(f"1.1.1: no {HW_GUIDANCE!r} sheet in {wb.sheetnames}")
+    rows = [_cells(r) for r in wb[HW_GUIDANCE].iter_rows(values_only=True)]
+    fields = {r[0].strip(): r[1] for r in rows if len(r) == 2 and isinstance(r[0], str)}
+    m = HW_REPORT.fullmatch(str(fields.get("Report", "")).strip())
+    if not m:
+        raise LancetFormatError(f"1.1.1: {HW_GUIDANCE} Report is {fields.get('Report')!r}")
+    if int(m.group(1)) != REPORT_YEAR:
+        raise LancetFormatError(
+            f"1.1.1: workbook is from the {m.group(1)} report; {SOURCE} holds the {REPORT_YEAR} report. A new report "
+            "is a new registry entry."
+        )
+    if str(fields.get("Indicator", "")).strip() != HW_INDICATOR:
+        raise LancetFormatError(f"1.1.1: workbook is {fields.get('Indicator')!r}, expected {HW_INDICATOR!r}")
+    finding = _after(rows, "1. Report Key Findings")
+    citation = _after(rows, "3. Suggested Citation")
+    if [str(c).strip() for c in finding] != [HW_KEY_FINDING]:
+        raise LancetFormatError(f"1.1.1: key finding changed to {finding!r}")
+    if [str(c).strip() for c in citation] != [CITATION]:
+        raise LancetFormatError(f"1.1.1: suggested citation changed to {citation!r}")
+    units: dict[str, str] = {}
+    for r in rows:
+        # A column letter or a range of them ("G-Z", "AA-AT"); rows without a unit have three cells.
+        if len(r) == 4 and isinstance(r[0], str) and re.fullmatch(r"[A-Z]{1,2}(-[A-Z]{1,2})?", r[0].strip()):
+            units[str(r[1]).strip()] = str(r[2]).strip()
+    for col, unit in HW_UNITS.items():
+        if units.get(col) != unit:
+            raise LancetFormatError(f"1.1.1: guidance gives column {col!r} units {units.get(col)!r}, not {unit!r}")
+    return units
+
+
+def _hw_years(header: tuple, start: int) -> list[int]:
+    """The years of the yearly columns from `start` on, after checking every scenario has the same consecutive years
+    in the order modern, counterfactual, attributable. Ten-year average columns ("modern_2006_2015") are skipped."""
+    cols = [str(c) for c in header[start:]]
+    yearly = {prefix: [] for *_, prefix in HW_SCENARIOS}
+    order: list[str] = []
+    for c in cols:
+        m = re.fullmatch(r"(modern|counterfactual|attributable)_(\d{4})(_\d{4})?", c)
+        if not m:
+            raise LancetFormatError(f"1.1.1: unexpected column {c!r}")
+        if not order or order[-1] != m.group(1):
+            order.append(m.group(1))
+        if not m.group(3):
+            yearly[m.group(1)].append(int(m.group(2)))
+    if order != [prefix for *_, prefix in HW_SCENARIOS]:
+        raise LancetFormatError(f"1.1.1: scenario columns are in the order {order}")
+    years = yearly["modern"]
+    if not years or years != list(range(years[0], years[-1] + 1)) or any(v != years for v in yearly.values()):
+        raise LancetFormatError(f"1.1.1: yearly columns differ or are not consecutive: {yearly}")
+    return years
+
+
+def _hw_values(header: tuple, row: tuple, entity: str, years: list[int]) -> list[Observation]:
+    """One place's observed, counterfactual and attributable days for each year, checked: every cell a number, none
+    negative, and attributable days never more than observed days."""
+    cell = dict(zip(header, row, strict=True))
+    out: list[Observation] = []
+    for year in years:
+        got: dict[str, float] = {}
+        for scenario, _label, prefix in HW_SCENARIOS:
+            v = cell[f"{prefix}_{year}"]
+            if not isinstance(v, int | float) or isinstance(v, bool):
+                raise LancetFormatError(f"1.1.1: {entity} {prefix}_{year} is {v!r}, not a number")
+            if v < 0:
+                raise LancetFormatError(f"1.1.1: {entity} {prefix}_{year} is negative ({v})")
+            got[scenario] = float(v)
+        if got["attributable"] > got["observed"]:
+            raise LancetFormatError(
+                f"1.1.1: {entity} {year} has more attributable days ({got['attributable']}) than observed days "
+                f"({got['observed']})"
+            )
+        out.extend(
+            Observation(entity=entity, period=f"{year:04d}", value=v, dims={"scenario": s}) for s, v in got.items()
+        )
+    return out
+
+
+def _body(wb: openpyxl.Workbook, sheet: str) -> tuple[tuple, list[tuple]]:
+    if sheet not in wb.sheetnames:
+        raise LancetFormatError(f"1.1.1: no sheet {sheet!r} in {wb.sheetnames}")
+    rows = list(wb[sheet].iter_rows(values_only=True))
+    if not rows:
+        raise LancetFormatError(f"1.1.1: sheet {sheet!r} is empty")
+    body = list(rows[1:])
+    while body and all(c is None for c in body[-1]):
+        body.pop()
+    return tuple(rows[0]), body
+
+
+def parse_heatwave(raw: bytes) -> tuple[list[Observation], list[Observation], list[int]]:
+    """(the world's observations, each country's observations, the years). Every country has every year."""
+    wb = _open(raw)
+    read_hw_guidance(wb)
+    header, body = _body(wb, HW_GLOBAL_SHEET)
+    if header[:2] != (None, "population"):
+        raise LancetFormatError(f"1.1.1: {HW_GLOBAL_SHEET!r} starts with columns {header[:2]}")
+    years = _hw_years(header, 2)
+    if len(body) != 1 or body[0][0] != "global":
+        raise LancetFormatError(f"1.1.1: {HW_GLOBAL_SHEET!r} should hold one row named 'global', not {len(body)}")
+    world = _hw_values(header, body[0], "WLD", years)
+
+    header, body = _body(wb, HW_COUNTRY_SHEET)
+    if header[: len(HW_COUNTRY_KEYS)] != HW_COUNTRY_KEYS:
+        raise LancetFormatError(f"1.1.1: {HW_COUNTRY_SHEET!r} starts with columns {header[: len(HW_COUNTRY_KEYS)]}")
+    if _hw_years(header, len(HW_COUNTRY_KEYS)) != years:
+        raise LancetFormatError(f"1.1.1: {HW_COUNTRY_SHEET!r} years differ from {HW_GLOBAL_SHEET!r}")
+    countries: list[Observation] = []
+    seen: dict[str, str] = {}
+    for r in body:
+        iso = r[1]
+        if not isinstance(iso, str) or iso in seen:
+            raise LancetFormatError(f"1.1.1: {HW_COUNTRY_SHEET!r} row has ISO3 {iso!r} (missing or repeated)")
+        seen[iso] = geo.resolve(iso, "iso3")
+        countries.extend(_hw_values(header, r, seen[iso], years))
+    if len(set(seen.values())) != len(seen):
+        raise LancetFormatError(f"1.1.1: two ISO3 codes of {HW_COUNTRY_SHEET!r} name the same entity")
+    return world, countries, years
+
+
+def _ordered(obs: list[Observation]) -> list[Observation]:
+    return [o for s, *_ in HW_SCENARIOS for o in obs if o.dims["scenario"] == s]
+
+
+def _hw_steps(years: list[int]) -> list[str]:
+    return [
+        f"Read the yearly modern (observed), counterfactual (expected without human-caused climate change) and "
+        f"attributable columns, {years[0]}–{years[-1]}, of the indicator 1.1.1 heatwave-days workbook of the Lancet "
+        f"Countdown {REPORT_YEAR} report. Values are published as in the workbook; the ten-year averages and the "
+        "population column are not published.",
+        "Checked that no value is negative and that attributable days never exceed observed days. Attributable days "
+        "are counted by the producer cell by cell, so they are not exactly observed minus expected days and are not "
+        "checked against that difference.",
+        "Not joined to the 2025 report's series, which ran 2020–2024 with heatwaves of 2 or more days and another "
+        "counterfactual.",
+    ]
+
+
+def _heatwave_world(files: dict[str, InputFile]) -> Result:
+    world, _countries, years = parse_heatwave(files[HEATWAVE.key].path.read_bytes())
+    return Result(
+        observations=_ordered(world),
+        vintage=VINTAGE,
+        year=str(REPORT_YEAR),
+        date_published=PUBLISHED,
+        steps=[f"The sheet {HW_GLOBAL_SHEET!r} (the world).", *_hw_steps(years)],
+    )
+
+
+def _heatwave_countries(files: dict[str, InputFile]) -> Result:
+    world, countries, years = parse_heatwave(files[HEATWAVE.key].path.read_bytes())
+    n = len({o.entity for o in countries})
+    return Result(
+        observations=_ordered(world + countries),
+        vintage=VINTAGE,
+        year=str(REPORT_YEAR),
+        date_published=PUBLISHED,
+        steps=[
+            f"The sheets {HW_GLOBAL_SHEET!r} (the world) and {HW_COUNTRY_SHEET!r} ({n} countries and territories by "
+            "ISO3 code, each mapped to the site's entity of that code in pipeline/geo/entities.csv). The producer's "
+            "names, groupings, regions and HDI groups are not published.",
+            *_hw_steps(years),
+        ],
+    )
+
+
 def transforms(paths: Paths) -> list[Transform]:
     here = Path(__file__)
     return [
@@ -177,5 +392,77 @@ def transforms(paths: Paths) -> list[Transform]:
                     url=MORTALITY_URL,
                 ),
             ),
+        ),
+        Transform(
+            spec=Spec(
+                id="heat.lancet-2026.heatwave-days-global",
+                title="Heatwave days per person, observed and attributable to climate change, world",
+                description="Heatwave days that people were exposed to on average each year worldwide, 2006–2025: as "
+                "observed, as expected in a modelled climate without human-caused warming, and those attributable to "
+                "climate change, from the Lancet Countdown's 2026 report (indicator 1.1.1).",
+                kind="series",
+                unit=Unit(code="days", label="days per person", short="days"),
+                display=Display(decimals=1),
+                dimensions=(
+                    Dimension(
+                        id="scenario",
+                        label="Scenario",
+                        values=[DimensionValue(id=s, label=label) for s, label, _ in HW_SCENARIOS],
+                    ),
+                ),
+                scope=Scope(geography="World", basis=HW_BASIS),
+                geo_coverage="global-only",
+                headline_entity="WLD",
+                headline_dims=(("scenario", "attributable"),),
+            ),
+            inputs=(HEATWAVE,),
+            run=_heatwave_world,
+            module_file=here,
+            validation=Validation(min_rows=3 * 20, value_range=(0.0, 366.0)),
+            checks=tuple(
+                PublisherCheck(
+                    source_id=SOURCE,
+                    vintage=VINTAGE,
+                    entity="WLD",
+                    period="2025",
+                    # "83% (11.3 of 13.5)": the days attributable and the days observed in 2025.
+                    stated=stated,
+                    quote=HW_KEY_FINDING,
+                    url=HEATWAVE_URL,
+                    dims=(("scenario", scenario),),
+                )
+                for scenario, stated in (("attributable", "11.3"), ("observed", "13.5"))
+            ),
+        ),
+        Transform(
+            spec=Spec(
+                id="heat.lancet-2026.heatwave-days-countries",
+                title="Heatwave days per person, observed and attributable to climate change, world and by country",
+                description="Heatwave days that people were exposed to on average each year, 2006–2025, in the world "
+                "and in each of 220 countries and territories: as observed, as expected in a modelled climate without "
+                "human-caused warming, and those attributable to climate change, from the Lancet Countdown's 2026 "
+                "report (indicator 1.1.1). Estimates for smaller areas are more uncertain, as the producer notes.",
+                kind="series",
+                unit=Unit(code="days", label="days per person", short="days"),
+                display=Display(decimals=1),
+                dimensions=(
+                    Dimension(
+                        id="scenario",
+                        label="Scenario",
+                        values=[DimensionValue(id=s, label=label) for s, label, _ in HW_SCENARIOS],
+                    ),
+                ),
+                scope=Scope(
+                    geography="World, and countries and territories as the producer draws them (UN territories)",
+                    basis=HW_BASIS + " Each country's value is its people's average.",
+                ),
+                geo_coverage="mixed",
+                headline_entity="WLD",
+                headline_dims=(("scenario", "attributable"),),
+            ),
+            inputs=(HEATWAVE,),
+            run=_heatwave_countries,
+            module_file=here,
+            validation=Validation(min_rows=3 * 20 * 200, value_range=(0.0, 366.0)),
         ),
     ]

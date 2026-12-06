@@ -1,5 +1,5 @@
 {
-  "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
+  "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
   "description": "Heatwave days that adults over 65 and infants under one year old were exposed to on average each year worldwide, 1980–2024, from the Lancet Countdown (indicator 1.1.1). These are heatwaves of any cause as observed in ERA5; the days are not attributed to climate change.",
   "dimensions": [
     {
@@ -45,14 +45,14 @@
       "inputs": ["a5b880ab56941f8a8db93b8412b47bb1d9415db8f138acf3d156445ec7b313a7"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-      "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+      "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
     },
     {
       "description": "Total person-days are not published. The over-75 columns are not published either: the guidance sheet's column table does not describe them, and they read 0 in every year before 2000, when the over-65 values do not.",
       "inputs": ["a5b880ab56941f8a8db93b8412b47bb1d9415db8f138acf3d156445ec7b313a7"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-      "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+      "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
     }
   ],
   "published_value": null,

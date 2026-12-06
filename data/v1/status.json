@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T13:36:35Z",
+  "generated_at": "2026-12-06T14:20:47Z",
   "run_url": null,
   "schema_version": 1,
   "sources": {
@@ -202,7 +202,7 @@
       "vintage": "2026-12-01"
     },
     "ember-yearly": {
-      "checked_at": "2026-12-06T13:16:59Z",
+      "checked_at": "2026-12-06T14:20:47Z",
       "last_success": "2026-11-21T19:13:24Z",
       "manual_last_verified": null,
       "reason": "electricity.ember.clean-share-by-country: EmberFormatError: Cook Islands (the) 2021: the source shares add up to 100.498, not 100; electricity.ember.lifecycle-intensity-by-country: EmberFormatError: Cook Islands (the) 2021: the source shares add up to 100.498, not 100; electricity.ember.mix-by-country: EmberFormatError: Cook Islands (the) 2021: the source shares add up to 100.498, not 100",
@@ -589,11 +589,11 @@
       "vintage": "2025 report"
     },
     "lancet-countdown-2026": {
-      "checked_at": "2026-12-06T13:27:21Z",
-      "last_success": "2026-12-06T13:27:21Z",
+      "checked_at": "2026-12-06T14:19:11Z",
+      "last_success": "2026-12-06T14:16:03Z",
       "manual_last_verified": null,
-      "reason": null,
-      "state": "unchanged",
+      "reason": "heat.lancet-2026.heatwave-days-countries: LancetFormatError: 1.1.1: key finding changed to ['Globally, 83% (11.3 of 13.5) of the heatwave days to which people were exposed on average in 2025 would not have been expected to occur without climate change. It defines as a period of 3 or more days where both the minimum and maximum temperatures are above the 95th percentile of 1986–2005']; heat.lancet-2026.heatwave-days-global: LancetFormatError: 1.1.1: key finding changed to ['Globally, 83% (11.3 of 13.5) of the heatwave days to which people were exposed on average in 2025 would not have been expected to occur without climate change. It defines as a period of 3 or more days where both the minimum and maximum temperatures are above the 95th percentile of 1986–2005']",
+      "state": "failed",
       "terms": "unchanged",
       "vintage": "2026 report"
     },
@@ -904,7 +904,7 @@
       "vintage": null
     },
     "unep-agr-2025": {
-      "checked_at": "2026-12-06T13:32:08Z",
+      "checked_at": "2026-12-06T14:20:47Z",
       "last_success": "2026-11-21T19:28:32Z",
       "manual_last_verified": null,
       "reason": "adaptation-finance.unep-agr-2025.international-public-flows: no snapshot yet for ['unep-agr-2025/online-annexes-pdf']; run envdash fetch (or envdash snapshot add)",

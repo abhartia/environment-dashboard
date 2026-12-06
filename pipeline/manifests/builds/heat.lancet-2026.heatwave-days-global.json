@@ -1,0 +1,25 @@
+{
+  "export": "data/v1/indicators/heat.lancet-2026.heatwave-days-global.json",
+  "export_sha256": "6397c1ed4e8612b4d440191f47874061906798e297b52dc2da0f16f6bbef94a6",
+  "indicator_id": "heat.lancet-2026.heatwave-days-global",
+  "key": "23cdcb3c2eab01b74f2bff86fa1eea94b04b71a28c8268a0696e0de3def78cc3",
+  "key_parts": {
+    "contract_sha256": "9ec65048f6281c8514e25c919755af5827bd57e865f55831a1fab7ec1a505b5c",
+    "inputs": {
+      "lancet-countdown-2026/heatwave-days-1-1-1": {
+        "manifest_sha256": "f8482295860e7c11a051e61caa4438cc81d4a12b94c845bc7f7929f061aeef0d",
+        "sha256": "28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819"
+      }
+    },
+    "key_files": {},
+    "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+    "sources": {
+      "lancet-countdown-2026": "79a86c0a615123ef0144110103cebe9bc495ffade4e0e6746782a21f7e42eeda"
+    },
+    "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
+  },
+  "publisher_checks": [
+    {"detail": "ours 11.2930583776306 vs stated 11.3 (tolerance ±0.05, difference 0.00694162)", "entity": "WLD", "period": "2025", "quote": "Globally, 83% (11.3 of 13.5) of the heatwave days to which people were exposed on average in 2025 would not have been expected to occur without climate change. It defines as a period of 3 or more days where both the minimum and maximum temperatures are above the 95th percentile of 1986–2005", "source_id": "lancet-countdown-2026", "stated": "11.3", "status": "pass", "url": "https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx", "vintage": "2026 report"},
+    {"detail": "ours 13.5333621629544 vs stated 13.5 (tolerance ±0.05, difference 0.0333622)", "entity": "WLD", "period": "2025", "quote": "Globally, 83% (11.3 of 13.5) of the heatwave days to which people were exposed on average in 2025 would not have been expected to occur without climate change. It defines as a period of 3 or more days where both the minimum and maximum temperatures are above the 95th percentile of 1986–2005", "source_id": "lancet-countdown-2026", "stated": "13.5", "status": "pass", "url": "https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx", "vintage": "2026 report"}
+  ]
+}

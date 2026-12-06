@@ -1,5 +1,5 @@
 {
-  "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+  "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
   "description": "Deaths attributable to heat each year worldwide, 2006–2023, as estimated by the Lancet Countdown's 2026 report (indicator 1.1.5). The numbers are modelled from temperature–mortality relationships, not counted, and count heat of any cause.",
   "dimensions": [],
   "display": {
@@ -24,9 +24,9 @@
   },
   "licence_class": "noncommercial",
   "notes": [],
-  "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicator 1.1.5 is computed from ERA5 and contains modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+  "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5 and 1.1.1 are computed from ERA5 and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
   "origins": [
-    {"acquisition": "automatic", "artifact_id": "heat-mortality-1-1-5", "bytes": 99631, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-11-29", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": null, "sha256": "6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-mortality.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
+    {"acquisition": "automatic", "artifact_id": "heat-mortality-1-1-5", "bytes": 99631, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-11-29", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": null, "sha256": "6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths and heatwave days", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-mortality.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
   ],
   "processing": [
     {
@@ -34,21 +34,21 @@
       "inputs": ["6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
-      "transform_sha256": "f88819786db39d8f1ee2d9aca61c57ff55f673c6a81a2dbe561c3d4a6daca78b"
+      "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
     },
     {
       "description": "The workbook's guidance sheet gives the unit of Factual AN as deaths. The share of all deaths (Factual AF), the share attributed to climate change (Pct Climate Change) and the regional sheets are not published here.",
       "inputs": ["6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
-      "transform_sha256": "f88819786db39d8f1ee2d9aca61c57ff55f673c6a81a2dbe561c3d4a6daca78b"
+      "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
     },
     {
       "description": "Not joined to the 2025 report's series, which ran 1990–2021 on an earlier method: the years both cover differ (2021: 558,304 in the 2025 workbook, 389,402 in this one).",
       "inputs": ["6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
-      "transform_sha256": "f88819786db39d8f1ee2d9aca61c57ff55f673c6a81a2dbe561c3d4a6daca78b"
+      "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
     }
   ],
   "published_value": null,

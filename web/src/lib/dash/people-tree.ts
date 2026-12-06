@@ -26,7 +26,7 @@ const HUMAN = "warming.igcc-2025.human-induced";
 const HOTTEST = "extremes.igcc-2025.txx-land";
 const RAIN = "rain.lancet-2025.extreme-events";
 const DROUGHT = "drought.lancet-2025.land-share";
-const HEATWAVE = "heat.lancet-2025.heatwave-days-global";
+const HEATWAVE = "heat.lancet-2026.heatwave-days-global";
 const VULNERABLE = "heat.lancet-2025.heatwave-days-vulnerable";
 const DEATHS = "heat.lancet-2026.deaths-global";
 const LABOUR = "heat.lancet-2025.labour-hours-global";
@@ -34,7 +34,7 @@ const CHILDREN = "lifetime.grant-2025.unprecedented-heatwaves";
 const DISPLACED = "displacement.idmc-gidd.weather-by-hazard";
 const BELOW_TIDE = "coastal.kulp-strauss-2019.below-high-tide";
 const BELOW_FLOOD = "coastal.kulp-strauss-2019.annual-flood";
-const HEATWAVE_HERE = "heat.lancet-2025.heatwave-days-countries";
+const HEATWAVE_HERE = "heat.lancet-2026.heatwave-days-countries";
 const WORK_HERE = "heat.lancet-2025.labour-hours-per-worker";
 const BELOW_TIDE_HERE = "coastal.kulp-strauss-2019.below-high-tide-by-country";
 const BELOW_FLOOD_HERE = "coastal.kulp-strauss-2019.annual-flood-by-country";
@@ -259,26 +259,17 @@ function observed(): Built {
 }
 
 function heatwaves(): Built {
-  const ind = indicator(HEATWAVE);
+  const { short, decimals } = u(HEATWAVE);
   const year = latestPeriod(HEATWAVE);
-  const value = (scenario: string) => headline(HEATWAVE, "WLD", { scenario }, year).value;
+  const scenario = (id: string, colour: string) => ({ key: id, label: dimLabel(HEATWAVE, "scenario", id), colour, points: points(HEATWAVE, "WLD", { scenario: id }) });
   return {
     id: "heatwaves",
     parent: "root",
     crumb: "Heatwave days",
     kicker: "Heatwave days caused by climate change (modelled)",
     headline: headline(HEATWAVE, "WLD", { scenario: "attributable" }, year),
-    sentence: `of heatwave in ${year} that would not have happened without human-caused warming, by the Lancet Countdown's models.`,
-    chart: bars(
-      [
-        { key: "observed", label: dimLabel(HEATWAVE, "scenario", "observed"), value: value("observed"), colour: WARM },
-        { key: "counterfactual", label: dimLabel(HEATWAVE, "scenario", "counterfactual"), value: value("counterfactual"), colour: GREY },
-      ],
-      ind.unit.short,
-      ind.display.decimals,
-      year,
-      "Average heatwave days per person in the year, as observed and as modelled for a world without human-caused warming.",
-    ),
+    sentence: `of heatwave per person in ${year} that would not have happened without human-caused warming, by the Lancet Countdown's models. The grey line is the days expected without the warming.`,
+    chart: line([scenario("observed", WARM), scenario("counterfactual", GREY)], short, decimals),
     drills: [
       { label: "Where you live", to: "countries" },
       { label: "Babies and people over 65", to: "vulnerable" },
@@ -705,7 +696,7 @@ function countries(): Built {
       ind.unit.short,
       ind.display.decimals,
       year,
-      `The ${top.length} largest of ${ranked.length} countries and territories: heatwave days per person in ${year} beyond those expected without human-caused warming. The producer notes that estimates for small places are more uncertain.`,
+      `The ${top.length} largest of ${ranked.length} countries and territories: heatwave days per person in ${year} that would not have happened without human-caused warming. The producer notes that estimates for small places are more uncertain.`,
     ),
     drills: [crossTo("Where it is warming", "heat:countries")],
     credit: credit(HEATWAVE_HERE),
@@ -723,17 +714,13 @@ function heatwavesHere(iso: string): Built {
   if (hasWork(iso)) drills.push({ label: `Work lost to heat in ${name}`, to: `work-${iso}` });
   if (hasCoast(iso)) drills.push({ label: `People below high tide in ${name}`, to: `coast-${iso}` });
   drills.push({ label: "Heatwave days caused by the warming, world", to: "heatwaves" }, crossTo("Where it is warming", "heat:countries"));
-  // A country the producer's models give fewer heatwave days than a world without the warming has a negative value.
-  const what =
-    h.value >= 0
-      ? `of heatwave per person in ${name} in ${year} that would not have happened without human-caused warming, by the Lancet Countdown's models.`
-      : `of heatwave per person in ${name} in ${year}: fewer than the Lancet Countdown's models expect without human-caused warming.`;
+  const what = `of heatwave per person in ${name} in ${year} that would not have happened without human-caused warming, by the Lancet Countdown's models.`;
   const gaps = [hasWork(iso) ? null : `No data for ${name} in the Lancet Countdown's work hours.`, hasCoast(iso) ? null : `No data for ${name} in Kulp and Strauss's coastal estimates.`];
   return {
     id: `hw-${iso}`,
     parent: "countries",
     crumb: name,
-    kicker: h.value >= 0 ? `Heatwave days caused by climate change in ${name}` : `Heatwave days in ${name}, with and without climate change`,
+    kicker: `Heatwave days caused by climate change in ${name}`,
     headline: h,
     sentence: [what, "The grey line is the days expected without the warming.", ...gaps].filter(Boolean).join(" "),
     chart: line([scenario("observed", WARM), scenario("counterfactual", GREY)], short, decimals),

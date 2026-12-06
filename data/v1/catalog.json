@@ -380,7 +380,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "354edf2e85207b371590f94a7961d27f89e5b5ef9e793b12f954d0cc9d0b7480",
+      "export_sha256": "6e09656ed16327f5ba25bc62b7a9f6510372696449999a44f2b2615178d17764",
       "geo_coverage": "global-only",
       "id": "air-pollution.lancet-2025.deaths-by-sector-fuel",
       "latest": {
@@ -396,7 +396,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
         "description": "Deaths each year worldwide attributable to outdoor fine particles (PM2.5) from each emitting sector and fuel, 2007–2022, as modelled by the Lancet Countdown with IIASA's GAINS model (indicator 3.2.1). Deaths from burning coal, oil and gas are a harm of the burning itself, not of the warming.",
         "kind": "series",
         "licence": {
@@ -414,14 +414,14 @@
             "inputs": ["bde1cab1171764da6c8e631ae45e93a9b4f0460d68c6ad704eaca0dd1aa5cf7f"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           },
           {
             "description": "Published every sector and fuel as in the workbook, zeros included (the guidance sheet says a 0 is a value). Death rates, PM2.5 concentrations and the regional sheets are not published.",
             "inputs": ["bde1cab1171764da6c8e631ae45e93a9b4f0460d68c6ad704eaca0dd1aa5cf7f"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           }
         ],
         "published_value": null,
@@ -450,7 +450,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "e5dc3123aca7f1c0332289f84be47ac1555668cc897f74333c187c2c360ef745",
+      "export_sha256": "3e02bac3384c88c761683794e9e20ac4191ac327677b9a15cc8a708e7142a725",
       "geo_coverage": "global-only",
       "id": "air-pollution.lancet-2025.fossil-deaths",
       "latest": {
@@ -465,7 +465,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2025 report data: indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0. Changes: deaths from coal and from liquids and gas added over the seven emitting sectors, and the two fuels added together.",
+        "attribution": "Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2025 report data: indicator 1.1.1 by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0. Changes: deaths from coal and from liquids and gas added over the seven emitting sectors, and the two fuels added together.",
         "description": "Deaths each year worldwide from breathing outdoor fine particles (PM2.5) from burning coal, oil and gas, 2007–2022: a harm of the burning itself, not of the warming. Calculated by adding the Lancet Countdown's deaths from coal and from liquids and gas over all seven emitting sectors (indicator 3.2.1), modelled with IIASA's GAINS model.",
         "kind": "derived",
         "licence": {
@@ -483,14 +483,14 @@
             "inputs": ["bde1cab1171764da6c8e631ae45e93a9b4f0460d68c6ad704eaca0dd1aa5cf7f"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           },
           {
             "description": "Added the coal deaths of the seven sectors, and separately their liquids-and-gas deaths, for each year (whole deaths, exact), and added the two for deaths from fossil fuels, as the report's key finding does. Biomass and other sources are left out.",
             "inputs": ["bde1cab1171764da6c8e631ae45e93a9b4f0460d68c6ad704eaca0dd1aa5cf7f"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           }
         ],
         "published_value": null,
@@ -3151,7 +3151,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "fddc5c33f253ce4916f5e03231c6c129c72dd6d387f826b8c21a67249e71b3be",
+      "export_sha256": "7fc1abdcda0c253c5e99e1d17e3eb943e55e9f56f9e84988c5a43bdcbd77b255",
       "geo_coverage": "global-only",
       "id": "drought.lancet-2025.land-share",
       "latest": {
@@ -3166,7 +3166,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
         "description": "Percent of the world's land with at least one, three or six months of extreme meteorological drought in each year, 1951–2024, estimated by the Lancet Countdown (indicator 1.2.2) from a drought index (SPEI-6, against 1986–2005). The index weighs precipitation against the evaporative demand of the air, so warmer air itself pushes it towards drought. It is not drought caused by climate change, and it does not measure water or crop shortages or the people affected.",
         "kind": "series",
         "licence": {
@@ -3184,14 +3184,14 @@
             "inputs": ["3e9f7cb9aebc8c867703ee672c99e692c0a830096b14b4a4272ab7f1e5817f42"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           },
           {
             "description": "Checked that every year has each duration once and that the share falls (or stays level) as the duration lengthens. The 12-month share is not published: it reads NA in 15 of the 74 years.",
             "inputs": ["3e9f7cb9aebc8c867703ee672c99e692c0a830096b14b4a4272ab7f1e5817f42"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           }
         ],
         "published_value": null,
@@ -13424,153 +13424,8 @@
         "decimals": 1
       },
       "downloadable": true,
-      "entities": ["ABW", "AFG", "AGO", "AIA", "ALB", "AND", "ARE", "ARG", "ARM", "ASM", "ATG", "AUS", "AUT", "AZE", "BDI", "BEL", "BEN", "BFA", "BGD", "BGR", "BHR", "BHS", "BIH", "BLR", "BLZ", "BMU", "BOL", "BRA", "BRB", "BRN", "BTN", "BWA", "CAF", "CAN", "CHE", "CHL", "CHN", "CIV", "CMR", "COD", "COG", "COK", "COL", "COM", "CPV", "CRI", "CUB", "CUW", "CYM", "CYP", "CZE", "DEU", "DJI", "DMA", "DNK", "DOM", "DZA", "ECU", "EGY", "ERI", "ESP", "EST", "ETH", "FIN", "FJI", "FRA", "FSM", "GAB", "GBR", "GEO", "GHA", "GIN", "GLP", "GMB", "GNB", "GNQ", "GRC", "GRD", "GTM", "GUF", "GUM", "GUY", "HKG", "HND", "HRV", "HTI", "HUN", "IDN", "IND", "IRL", "IRN", "IRQ", "ISL", "ISR", "ITA", "JAM", "JOR", "JPN", "KAZ", "KEN", "KGZ", "KHM", "KIR", "KNA", "KOR", "KWT", "LAO", "LBN", "LBR", "LBY", "LCA", "LIE", "LKA", "LSO", "LTU", "LUX", "LVA", "MAC", "MAR", "MCO", "MDA", "MDG", "MDV", "MEX", "MHL", "MKD", "MLI", "MLT", "MMR", "MNE", "MNG", "MNP", "MOZ", "MRT", "MSR", "MTQ", "MUS", "MWI", "MYS", "NAM", "NCL", "NER", "NGA", "NIC", "NIU", "NLD", "NOR", "NPL", "NRU", "NZL", "OMN", "PAK", "PAN", "PCN", "PER", "PHL", "PLW", "PNG", "POL", "PRI", "PRK", "PRT", "PRY", "PSE", "PYF", "QAT", "ROU", "RUS", "RWA", "SAU", "SDN", "SEN", "SGP", "SLB", "SLE", "SLV", "SMR", "SOM", "SRB", "SSD", "STP", "SUR", "SVK", "SVN", "SWE", "SWZ", "SXM", "SYC", "SYR", "TCA", "TCD", "TGO", "THA", "TJK", "TKL", "TKM", "TLS", "TON", "TTO", "TUN", "TUR", "TUV", "TZA", "UGA", "UKR", "URY", "USA", "UZB", "VCT", "VEN", "VGB", "VIR", "VNM", "VUT", "WLD", "WLF", "WSM", "YEM", "ZAF", "ZMB", "ZWE"],
-      "export_sha256": "fb4268bab5dc8166542a784e651b287a3877a064bb957db9ffb63c7d94d4c646",
-      "geo_coverage": "mixed",
-      "id": "heat.lancet-2025.heatwave-days-countries",
-      "latest": {
-        "age_bp": null,
-        "dims": {
-          "scenario": "attributable"
-        },
-        "entity": "WLD",
-        "period": "2024",
-        "status": "final",
-        "value": 25.751287959286
-      },
-      "licence_class": "noncommercial",
-      "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
-        "description": "Heatwave days that people were exposed to on average each year, 2020–2024, in the world and in each of 220 countries and territories: as observed, as expected in a modelled climate without human-caused warming, and the difference attributable to climate change, from the Lancet Countdown (indicator 1.1.1). Estimates for small countries are more uncertain, as the producer notes; where a country had fewer heatwave days than its modelled counterfactual, the attributable value is negative.",
-        "kind": "series",
-        "licence": {
-          "name": "CC BY-NC-SA 4.0",
-          "spdx": "CC-BY-NC-SA-4.0",
-          "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-        },
-        "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.1, 1.1.3 and 1.2.3 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2025; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. Indicator 1.2.2 is computed from the Standardised Precipitation-Evapotranspiration Index (SPEI, Consejo Superior de Investigaciones Científicas).",
-        "origins": [
-          {"acquisition": "automatic", "artifact_id": "heatwave-days-attributable-1-1-1", "bytes": 205138, "citation_full": "Romanello M, Walawender M, Hsu S-C, et al. The 2025 report of the Lancet Countdown on health and climate change. Lancet 2025; published online Oct 29. https://doi.org/10.1016/S0140-6736(25)01919-1.", "date_accessed": "2026-10-04", "date_published": "2025-10-29", "doi": "10.1016/S0140-6736(25)01919-1", "etag": "\"32152-6425ae06a502f\"", "last_modified": "Thu, 30 Oct 2025 07:05:39 GMT", "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/53a22362f5b35c8cf91aa9d6c9f8ce0e7c97ce36f198f0b793ad70437989f632.zst", "sha256": "53a22362f5b35c8cf91aa9d6c9f8ce0e7c97ce36f198f0b793ad70437989f632", "source_id": "lancet-countdown-2025", "title": "Lancet Countdown 2025: heatwaves, work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution", "url_download": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.1.1_Attributable_Data-Download_2025-Lancet-Countdown-Report-1.xlsx", "url_main": "https://lancetcountdown.org/explore-our-data/", "version_producer": "2025 report", "wayback_url": null}
-        ],
-        "processing": [
-          {
-            "description": "Read the sheets '2025_Report _Data_Global' (the world) and '2025_Report_Data_Country' (220 countries and territories by ISO3 code) of the indicator 1.1.1 (attributable heatwave days) workbook of the Lancet Countdown 2025 report, 2020–2024: heatwave days observed, expected without climate change (Counterfactual) and attributable to climate change (Attributable_to_CC), published as in the workbook. The producer's country names, WHO regions and HDI levels are not published.",
-            "inputs": ["53a22362f5b35c8cf91aa9d6c9f8ce0e7c97ce36f198f0b793ad70437989f632"],
-            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
-            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
-          },
-          {
-            "description": "Mapped each ISO3 code to the site's entity of that code (pipeline/geo/entities.csv); every code is in it.",
-            "inputs": ["53a22362f5b35c8cf91aa9d6c9f8ce0e7c97ce36f198f0b793ad70437989f632"],
-            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
-            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
-          },
-          {
-            "description": "Checked that observed days equal expected days plus attributable days in every row, and that every country has a value for each year of the world sheet. A country with fewer heatwave days than its modelled counterfactual has a negative attributable value, published as it is.",
-            "inputs": ["53a22362f5b35c8cf91aa9d6c9f8ce0e7c97ce36f198f0b793ad70437989f632"],
-            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
-            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
-          }
-        ],
-        "published_value": null,
-        "scope": {
-          "baseline": null,
-          "basis": "A heatwave is at least two consecutive days when both minimum and maximum temperature exceed the local 1986–2005 95th percentile. Observed days from ERA5; days expected without human-caused warming from 24 paired CMIP6 climate model simulations. Each country's value is its people's average.",
-          "bunkers": null,
-          "geography": "World, and countries and territories as the producer draws them (UN territories)",
-          "gwp": null,
-          "lulucf": null
-        }
-      },
-      "source_ids": ["lancet-countdown-2025"],
-      "time_basis": "calendar",
-      "title": "Heatwave days per person, observed and attributable to climate change, world and by country",
-      "unit": {
-        "code": "days",
-        "label": "days per person",
-        "short": "days"
-      },
-      "vintage": "2025 report"
-    },
-    {
-      "display": {
-        "decimals": 1
-      },
-      "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "3f5d97cd5f5c59df967aa324b6d06bacd5d644cc4d5e3a497461c42556127a52",
-      "geo_coverage": "global-only",
-      "id": "heat.lancet-2025.heatwave-days-global",
-      "latest": {
-        "age_bp": null,
-        "dims": {
-          "scenario": "observed"
-        },
-        "entity": "WLD",
-        "period": "2024",
-        "status": "final",
-        "value": 30.7905888162652
-      },
-      "licence_class": "noncommercial",
-      "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
-        "description": "Heatwave days that people were exposed to on average each year, 2020–2024, as observed, as expected in a modelled climate without human-caused warming, and the difference attributable to climate change, from the Lancet Countdown (indicator 1.1.1).",
-        "kind": "series",
-        "licence": {
-          "name": "CC BY-NC-SA 4.0",
-          "spdx": "CC-BY-NC-SA-4.0",
-          "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-        },
-        "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.1, 1.1.3 and 1.2.3 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2025; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. Indicator 1.2.2 is computed from the Standardised Precipitation-Evapotranspiration Index (SPEI, Consejo Superior de Investigaciones Científicas).",
-        "origins": [
-          {"acquisition": "automatic", "artifact_id": "heatwave-days-attributable-1-1-1", "bytes": 205138, "citation_full": "Romanello M, Walawender M, Hsu S-C, et al. The 2025 report of the Lancet Countdown on health and climate change. Lancet 2025; published online Oct 29. https://doi.org/10.1016/S0140-6736(25)01919-1.", "date_accessed": "2026-10-04", "date_published": "2025-10-29", "doi": "10.1016/S0140-6736(25)01919-1", "etag": "\"32152-6425ae06a502f\"", "last_modified": "Thu, 30 Oct 2025 07:05:39 GMT", "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/53a22362f5b35c8cf91aa9d6c9f8ce0e7c97ce36f198f0b793ad70437989f632.zst", "sha256": "53a22362f5b35c8cf91aa9d6c9f8ce0e7c97ce36f198f0b793ad70437989f632", "source_id": "lancet-countdown-2025", "title": "Lancet Countdown 2025: heatwaves, work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution", "url_download": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.1.1_Attributable_Data-Download_2025-Lancet-Countdown-Report-1.xlsx", "url_main": "https://lancetcountdown.org/explore-our-data/", "version_producer": "2025 report", "wayback_url": null}
-        ],
-        "processing": [
-          {
-            "description": "Read the sheet '2025_Report _Data_Global' of the indicator 1.1.1 (attributable heatwave days) workbook of the Lancet Countdown 2025 report, 2020–2024: heatwave days observed, expected without climate change (Counterfactual) and attributable to climate change (Attributable_to_CC), published as in the workbook.",
-            "inputs": ["53a22362f5b35c8cf91aa9d6c9f8ce0e7c97ce36f198f0b793ad70437989f632"],
-            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
-            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
-          },
-          {
-            "description": "Checked that observed days equal expected days plus attributable days in every year.",
-            "inputs": ["53a22362f5b35c8cf91aa9d6c9f8ce0e7c97ce36f198f0b793ad70437989f632"],
-            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
-            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
-          }
-        ],
-        "published_value": null,
-        "scope": {
-          "baseline": null,
-          "basis": "A heatwave is at least two consecutive days when both minimum and maximum temperature exceed the local 1986–2005 95th percentile. Observed days from ERA5; days expected without human-caused warming from 24 paired CMIP6 climate model simulations.",
-          "bunkers": null,
-          "geography": "World",
-          "gwp": null,
-          "lulucf": null
-        }
-      },
-      "source_ids": ["lancet-countdown-2025"],
-      "time_basis": "calendar",
-      "title": "Heatwave days per person, observed and attributable to climate change, world",
-      "unit": {
-        "code": "days",
-        "label": "days per person",
-        "short": "days"
-      },
-      "vintage": "2025 report"
-    },
-    {
-      "display": {
-        "decimals": 1
-      },
-      "downloadable": true,
-      "entities": ["WLD"],
-      "export_sha256": "b732dc56e379a5d4b37bc533e9fe776da22d09036c2d1a44a938cdc631647f1f",
+      "export_sha256": "aed5b57175558401fc5d820efbeadb829241cb2fc886cbd69e1f007265431470",
       "geo_coverage": "global-only",
       "id": "heat.lancet-2025.heatwave-days-vulnerable",
       "latest": {
@@ -13585,7 +13440,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
         "description": "Heatwave days that adults over 65 and infants under one year old were exposed to on average each year worldwide, 1980–2024, from the Lancet Countdown (indicator 1.1.1). These are heatwaves of any cause as observed in ERA5; the days are not attributed to climate change.",
         "kind": "series",
         "licence": {
@@ -13603,14 +13458,14 @@
             "inputs": ["a5b880ab56941f8a8db93b8412b47bb1d9415db8f138acf3d156445ec7b313a7"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           },
           {
             "description": "Total person-days are not published. The over-75 columns are not published either: the guidance sheet's column table does not describe them, and they read 0 in every year before 2000, when the over-65 values do not.",
             "inputs": ["a5b880ab56941f8a8db93b8412b47bb1d9415db8f138acf3d156445ec7b313a7"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           }
         ],
         "published_value": null,
@@ -13639,7 +13494,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "af4cd6ad34ab01a0c86921059d1ddbaf8e459c4a67bd460890b385af91bf2c63",
+      "export_sha256": "2487c12f6d2f5354d38a2710f3c492be6dd973e8a6a15a42d426aeb18fa4986d",
       "geo_coverage": "global-only",
       "id": "heat.lancet-2025.labour-hours-global",
       "latest": {
@@ -13654,7 +13509,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2025 report data: indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0. Changes: work hours lost converted from thousands of hours to billions of hours.",
+        "attribution": "Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2025 report data: indicator 1.1.1 by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0. Changes: work hours lost converted from thousands of hours to billions of hours.",
         "description": "Working hours that heat stress could have cost each year worldwide, 1990–2024, in services, manufacturing, agriculture and construction, as estimated by the Lancet Countdown (indicator 1.1.3).",
         "kind": "series",
         "licence": {
@@ -13672,21 +13527,21 @@
             "inputs": ["36d16d2ba3acb43e333fca86f6873b558f9ea4816ea97c740bb5b85c228413cb"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           },
           {
             "description": "Checked that the total equals the sum of the four sectors in every year (to one part in a billion).",
             "inputs": ["36d16d2ba3acb43e333fca86f6873b558f9ea4816ea97c740bb5b85c228413cb"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           },
           {
             "description": "Divided every value by one million to give billions of hours (exact decimal arithmetic on the values as stored in the workbook). Employment and hours lost per worker are not published here.",
             "inputs": ["36d16d2ba3acb43e333fca86f6873b558f9ea4816ea97c740bb5b85c228413cb"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           }
         ],
         "published_value": null,
@@ -13715,7 +13570,7 @@
       },
       "downloadable": true,
       "entities": ["ABW", "AFG", "AGO", "AIA", "ALB", "AND", "ARE", "ARG", "ARM", "ASM", "ATG", "AUS", "AUT", "AZE", "BDI", "BEL", "BEN", "BFA", "BGD", "BGR", "BHR", "BHS", "BIH", "BLR", "BLZ", "BMU", "BOL", "BRA", "BRB", "BRN", "BTN", "BWA", "CAF", "CAN", "CHE", "CHL", "CHN", "CIV", "CMR", "COD", "COG", "COK", "COL", "COM", "CPV", "CRI", "CUB", "CUW", "CYM", "CYP", "CZE", "DEU", "DJI", "DMA", "DNK", "DOM", "DZA", "ECU", "EGY", "ERI", "ESP", "EST", "ETH", "FIN", "FJI", "FRA", "FSM", "GAB", "GBR", "GEO", "GHA", "GIN", "GLP", "GMB", "GNB", "GNQ", "GRC", "GRD", "GTM", "GUF", "GUM", "GUY", "HKG", "HND", "HRV", "HTI", "HUN", "IDN", "IND", "IRL", "IRN", "IRQ", "ISL", "ISR", "ITA", "JAM", "JOR", "JPN", "KAZ", "KEN", "KGZ", "KHM", "KIR", "KNA", "KOR", "KWT", "LAO", "LBN", "LBR", "LBY", "LCA", "LIE", "LKA", "LSO", "LTU", "LUX", "LVA", "MAC", "MAR", "MCO", "MDA", "MDG", "MDV", "MEX", "MHL", "MKD", "MLI", "MLT", "MMR", "MNE", "MNG", "MNP", "MOZ", "MRT", "MSR", "MTQ", "MUS", "MWI", "MYS", "NAM", "NCL", "NER", "NGA", "NIC", "NIU", "NLD", "NOR", "NPL", "NRU", "NZL", "OMN", "PAK", "PAN", "PER", "PHL", "PLW", "PNG", "POL", "PRI", "PRK", "PRT", "PRY", "PSE", "PYF", "QAT", "ROU", "RUS", "RWA", "SAU", "SDN", "SEN", "SGP", "SLB", "SLE", "SLV", "SMR", "SOM", "SRB", "SSD", "STP", "SUR", "SVK", "SVN", "SWE", "SWZ", "SXM", "SYC", "SYR", "TCA", "TCD", "TGO", "THA", "TJK", "TKL", "TKM", "TLS", "TON", "TTO", "TUN", "TUR", "TUV", "TZA", "UGA", "UKR", "URY", "USA", "UZB", "VCT", "VEN", "VGB", "VIR", "VNM", "VUT", "WLD", "WLF", "WSM", "YEM", "ZAF", "ZMB", "ZWE"],
-      "export_sha256": "8fa2826d227af7b5a4e36d2d07a2670908e313c47922c0a0097c26714c848d93",
+      "export_sha256": "79d2ac83c738afd9dfd74987f2d04eb3f2bba887889843e797c3581660b9dafa",
       "geo_coverage": "mixed",
       "id": "heat.lancet-2025.labour-hours-per-worker",
       "latest": {
@@ -13728,7 +13583,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
         "description": "Working hours that heat stress could have cost each worker on average each year, 1990–2024, in the world and in each of 219 countries and territories, across services, manufacturing, agriculture and construction, as estimated by the Lancet Countdown (indicator 1.1.3). Heat of any cause: the hours are not attributed to climate change. Where the producer's sheet has no one employed in the four sectors, or no value, the year is published as missing.",
         "kind": "series",
         "licence": {
@@ -13746,28 +13601,28 @@
             "inputs": ["36d16d2ba3acb43e333fca86f6873b558f9ea4816ea97c740bb5b85c228413cb"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           },
           {
             "description": "Mapped each ISO3 code to the site's entity of that code (pipeline/geo/entities.csv); every code is in it.",
             "inputs": ["36d16d2ba3acb43e333fca86f6873b558f9ea4816ea97c740bb5b85c228413cb"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           },
           {
             "description": "Checked in every row that the value equals the total hours lost (TotalsunAgCon, thousands of hours) over the people employed in the four sectors (EmplPop 15+).",
             "inputs": ["36d16d2ba3acb43e333fca86f6873b558f9ea4816ea97c740bb5b85c228413cb"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           },
           {
             "description": "Published the country-years with no value per worker as missing, with the reason, never filled: 204 '#DIV/0!'; 1 'blank' cells. A division by zero is accepted only where the sheet gives no one employed in the four sectors.",
             "inputs": ["36d16d2ba3acb43e333fca86f6873b558f9ea4816ea97c740bb5b85c228413cb"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           }
         ],
         "published_value": null,
@@ -13796,7 +13651,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "2d634602cd4bc64a61cb830e7466ff8a70b689af300c57f1480d61135592684c",
+      "export_sha256": "69de3820b22f3a0df99fb7e06b7d8b22320ac7e34f5faa88ebfcfc500695a062",
       "geo_coverage": "global-only",
       "id": "heat.lancet-2026.deaths-global",
       "latest": {
@@ -13809,7 +13664,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
         "description": "Deaths attributable to heat each year worldwide, 2006–2023, as estimated by the Lancet Countdown's 2026 report (indicator 1.1.5). The numbers are modelled from temperature–mortality relationships, not counted, and count heat of any cause.",
         "kind": "series",
         "licence": {
@@ -13817,9 +13672,9 @@
           "spdx": "CC-BY-NC-SA-4.0",
           "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
         },
-        "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicator 1.1.5 is computed from ERA5 and contains modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+        "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5 and 1.1.1 are computed from ERA5 and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
         "origins": [
-          {"acquisition": "automatic", "artifact_id": "heat-mortality-1-1-5", "bytes": 99631, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-11-29", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": null, "sha256": "6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-mortality.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
+          {"acquisition": "automatic", "artifact_id": "heat-mortality-1-1-5", "bytes": 99631, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-11-29", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": null, "sha256": "6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths and heatwave days", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-mortality.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
         ],
         "processing": [
           {
@@ -13827,21 +13682,21 @@
             "inputs": ["6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
-            "transform_sha256": "f88819786db39d8f1ee2d9aca61c57ff55f673c6a81a2dbe561c3d4a6daca78b"
+            "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
           },
           {
             "description": "The workbook's guidance sheet gives the unit of Factual AN as deaths. The share of all deaths (Factual AF), the share attributed to climate change (Pct Climate Change) and the regional sheets are not published here.",
             "inputs": ["6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
-            "transform_sha256": "f88819786db39d8f1ee2d9aca61c57ff55f673c6a81a2dbe561c3d4a6daca78b"
+            "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
           },
           {
             "description": "Not joined to the 2025 report's series, which ran 1990–2021 on an earlier method: the years both cover differ (2021: 558,304 in the 2025 workbook, 389,402 in this one).",
             "inputs": ["6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
-            "transform_sha256": "f88819786db39d8f1ee2d9aca61c57ff55f673c6a81a2dbe561c3d4a6daca78b"
+            "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
           }
         ],
         "published_value": null,
@@ -13861,6 +13716,172 @@
         "code": "deaths",
         "label": "deaths",
         "short": "deaths"
+      },
+      "vintage": "2026 report"
+    },
+    {
+      "display": {
+        "decimals": 1
+      },
+      "downloadable": true,
+      "entities": ["ABW", "AFG", "AGO", "AIA", "ALB", "AND", "ARE", "ARG", "ARM", "ASM", "ATG", "AUS", "AUT", "AZE", "BDI", "BEL", "BEN", "BFA", "BGD", "BGR", "BHR", "BHS", "BIH", "BLR", "BLZ", "BMU", "BOL", "BRA", "BRB", "BRN", "BTN", "BWA", "CAF", "CAN", "CHE", "CHL", "CHN", "CIV", "CMR", "COD", "COG", "COK", "COL", "COM", "CPV", "CRI", "CUB", "CUW", "CYM", "CYP", "CZE", "DEU", "DJI", "DMA", "DNK", "DOM", "DZA", "ECU", "EGY", "ERI", "ESP", "EST", "ETH", "FIN", "FJI", "FRA", "FSM", "GAB", "GBR", "GEO", "GHA", "GIN", "GLP", "GMB", "GNB", "GNQ", "GRC", "GRD", "GTM", "GUF", "GUM", "GUY", "HKG", "HND", "HRV", "HTI", "HUN", "IDN", "IND", "IRL", "IRN", "IRQ", "ISL", "ISR", "ITA", "JAM", "JOR", "JPN", "KAZ", "KEN", "KGZ", "KHM", "KIR", "KNA", "KOR", "KWT", "LAO", "LBN", "LBR", "LBY", "LCA", "LIE", "LKA", "LSO", "LTU", "LUX", "LVA", "MAC", "MAR", "MCO", "MDA", "MDG", "MDV", "MEX", "MHL", "MKD", "MLI", "MLT", "MMR", "MNE", "MNG", "MNP", "MOZ", "MRT", "MSR", "MTQ", "MUS", "MWI", "MYS", "NAM", "NCL", "NER", "NGA", "NIC", "NIU", "NLD", "NOR", "NPL", "NRU", "NZL", "OMN", "PAK", "PAN", "PCN", "PER", "PHL", "PLW", "PNG", "POL", "PRI", "PRK", "PRT", "PRY", "PSE", "PYF", "QAT", "ROU", "RUS", "RWA", "SAU", "SDN", "SEN", "SGP", "SLB", "SLE", "SLV", "SMR", "SOM", "SRB", "SSD", "STP", "SUR", "SVK", "SVN", "SWE", "SWZ", "SXM", "SYC", "SYR", "TCA", "TCD", "TGO", "THA", "TJK", "TKL", "TKM", "TLS", "TON", "TTO", "TUN", "TUR", "TUV", "TZA", "UGA", "UKR", "URY", "USA", "UZB", "VCT", "VEN", "VGB", "VIR", "VNM", "VUT", "WLD", "WLF", "WSM", "YEM", "ZAF", "ZMB", "ZWE"],
+      "export_sha256": "7b8b239d4f535e08f0834d8092156644e9fa4985d7f09f2cc0d31d611f382603",
+      "geo_coverage": "mixed",
+      "id": "heat.lancet-2026.heatwave-days-countries",
+      "latest": {
+        "age_bp": null,
+        "dims": {
+          "scenario": "attributable"
+        },
+        "entity": "WLD",
+        "period": "2025",
+        "status": "final",
+        "value": 11.2930583776306
+      },
+      "licence_class": "noncommercial",
+      "provenance": {
+        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+        "description": "Heatwave days that people were exposed to on average each year, 2006–2025, in the world and in each of 220 countries and territories: as observed, as expected in a modelled climate without human-caused warming, and those attributable to climate change, from the Lancet Countdown's 2026 report (indicator 1.1.1). Estimates for smaller areas are more uncertain, as the producer notes.",
+        "kind": "series",
+        "licence": {
+          "name": "CC BY-NC-SA 4.0",
+          "spdx": "CC-BY-NC-SA-4.0",
+          "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        },
+        "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5 and 1.1.1 are computed from ERA5 and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+        "origins": [
+          {"acquisition": "automatic", "artifact_id": "heatwave-days-1-1-1", "bytes": 310696, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-06", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": null, "sha256": "28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths and heatwave days", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
+        ],
+        "processing": [
+          {
+            "description": "The sheets '2026 Report Data_Global' (the world) and '2026 Report Data_Country' (220 countries and territories by ISO3 code, each mapped to the site's entity of that code in pipeline/geo/entities.csv). The producer's names, groupings, regions and HDI groups are not published.",
+            "inputs": ["28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+            "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
+          },
+          {
+            "description": "Read the yearly modern (observed), counterfactual (expected without human-caused climate change) and attributable columns, 2006–2025, of the indicator 1.1.1 heatwave-days workbook of the Lancet Countdown 2026 report. Values are published as in the workbook; the ten-year averages and the population column are not published.",
+            "inputs": ["28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+            "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
+          },
+          {
+            "description": "Checked that no value is negative and that attributable days never exceed observed days. Attributable days are counted by the producer cell by cell, so they are not exactly observed minus expected days and are not checked against that difference.",
+            "inputs": ["28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+            "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
+          },
+          {
+            "description": "Not joined to the 2025 report's series, which ran 2020–2024 with heatwaves of 2 or more days and another counterfactual.",
+            "inputs": ["28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+            "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
+          }
+        ],
+        "published_value": null,
+        "scope": {
+          "baseline": null,
+          "basis": "A heatwave is a period of 3 or more days when both the minimum and the maximum temperature are above the local 1986–2005 95th percentile. Observed days from ERA5; days expected without human-caused warming from counterfactual daily temperatures estimated by several methods. Attributable days are those that occur in the observed climate but not in the counterfactual one, counted cell by cell before averaging over people (WorldPop), so they are not exactly observed minus expected days. Each country's value is its people's average.",
+          "bunkers": null,
+          "geography": "World, and countries and territories as the producer draws them (UN territories)",
+          "gwp": null,
+          "lulucf": null
+        }
+      },
+      "source_ids": ["lancet-countdown-2026"],
+      "time_basis": "calendar",
+      "title": "Heatwave days per person, observed and attributable to climate change, world and by country",
+      "unit": {
+        "code": "days",
+        "label": "days per person",
+        "short": "days"
+      },
+      "vintage": "2026 report"
+    },
+    {
+      "display": {
+        "decimals": 1
+      },
+      "downloadable": true,
+      "entities": ["WLD"],
+      "export_sha256": "6397c1ed4e8612b4d440191f47874061906798e297b52dc2da0f16f6bbef94a6",
+      "geo_coverage": "global-only",
+      "id": "heat.lancet-2026.heatwave-days-global",
+      "latest": {
+        "age_bp": null,
+        "dims": {
+          "scenario": "attributable"
+        },
+        "entity": "WLD",
+        "period": "2025",
+        "status": "final",
+        "value": 11.2930583776306
+      },
+      "licence_class": "noncommercial",
+      "provenance": {
+        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+        "description": "Heatwave days that people were exposed to on average each year worldwide, 2006–2025: as observed, as expected in a modelled climate without human-caused warming, and those attributable to climate change, from the Lancet Countdown's 2026 report (indicator 1.1.1).",
+        "kind": "series",
+        "licence": {
+          "name": "CC BY-NC-SA 4.0",
+          "spdx": "CC-BY-NC-SA-4.0",
+          "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        },
+        "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5 and 1.1.1 are computed from ERA5 and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+        "origins": [
+          {"acquisition": "automatic", "artifact_id": "heatwave-days-1-1-1", "bytes": 310696, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-06", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": null, "sha256": "28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths and heatwave days", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
+        ],
+        "processing": [
+          {
+            "description": "The sheet '2026 Report Data_Global' (the world).",
+            "inputs": ["28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+            "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
+          },
+          {
+            "description": "Read the yearly modern (observed), counterfactual (expected without human-caused climate change) and attributable columns, 2006–2025, of the indicator 1.1.1 heatwave-days workbook of the Lancet Countdown 2026 report. Values are published as in the workbook; the ten-year averages and the population column are not published.",
+            "inputs": ["28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+            "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
+          },
+          {
+            "description": "Checked that no value is negative and that attributable days never exceed observed days. Attributable days are counted by the producer cell by cell, so they are not exactly observed minus expected days and are not checked against that difference.",
+            "inputs": ["28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+            "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
+          },
+          {
+            "description": "Not joined to the 2025 report's series, which ran 2020–2024 with heatwaves of 2 or more days and another counterfactual.",
+            "inputs": ["28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+            "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
+          }
+        ],
+        "published_value": null,
+        "scope": {
+          "baseline": null,
+          "basis": "A heatwave is a period of 3 or more days when both the minimum and the maximum temperature are above the local 1986–2005 95th percentile. Observed days from ERA5; days expected without human-caused warming from counterfactual daily temperatures estimated by several methods. Attributable days are those that occur in the observed climate but not in the counterfactual one, counted cell by cell before averaging over people (WorldPop), so they are not exactly observed minus expected days.",
+          "bunkers": null,
+          "geography": "World",
+          "gwp": null,
+          "lulucf": null
+        }
+      },
+      "source_ids": ["lancet-countdown-2026"],
+      "time_basis": "calendar",
+      "title": "Heatwave days per person, observed and attributable to climate change, world",
+      "unit": {
+        "code": "days",
+        "label": "days per person",
+        "short": "days"
       },
       "vintage": "2026 report"
     },
@@ -16122,7 +16143,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "b159d28f6868cd188d3f7e1b8421ebda04501410e639c8af1f296156c3ab2220",
+      "export_sha256": "5675e7b63e55edf80b3dbe77c81e56703262115d4d680945b03bd4b5c66d84fc",
       "geo_coverage": "global-only",
       "id": "rain.lancet-2025.extreme-events",
       "latest": {
@@ -16135,7 +16156,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
         "description": "Average number of days a year on which daily precipitation at a place on land exceeded its local 1961–1990 99th percentile, for each year of 1961–1990 and 1995–2024, from the Lancet Countdown (indicator 1.2.3) using the ERA5-Land reanalysis. It counts days of heavy rainfall, not floods, and is not attributed to climate change. The workbook has no values for 1991–1994.",
         "kind": "series",
         "licence": {
@@ -16153,14 +16174,14 @@
             "inputs": ["279a4c3c331e29808fbadd715ab276ec9f7da624d2538e302b2444dc638e6f3b"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           },
           {
             "description": "The workbook has no values for 1991–1994, and none are published. The sheet of land shares with more or fewer events is not published (irregular nine- or ten-year windows, values stored as fractions under a '%' heading).",
             "inputs": ["279a4c3c331e29808fbadd715ab276ec9f7da624d2538e302b2444dc638e6f3b"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           }
         ],
         "published_value": null,
@@ -16784,7 +16805,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "6f378ce939f16b509db9e4126338a36c7eb37c3123963e90f74abf8d717565bd",
+      "export_sha256": "329118cc03efb1304cc2052063fcfdd044f74ec8ec584d4a476a16b8b48a0902",
       "geo_coverage": "global-only",
       "id": "smoke.lancet-2025.wildfire-deaths",
       "latest": {
@@ -16797,7 +16818,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.1 by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
         "description": "Deaths each year worldwide from breathing fine particles (PM2.5) in the smoke of fires, 2003–2024, as modelled by the Lancet Countdown (indicator 1.2.1). It counts all fire smoke: the share caused by climate change is not attributed.",
         "kind": "series",
         "licence": {
@@ -16815,7 +16836,7 @@
             "inputs": ["1cf07d2a285a07cea1b1bfc3d5545a99ba83dcbf362e50377a6a9f48e7d21e7d"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "ccc45cccd7e94918e0b8c36d8044528141a104c677391feb2305d6537c9446b0"
+            "transform_sha256": "ccd1b70b8f152e30c01caa7966784e110680bfee117ae74e9b429de6dac85195"
           }
         ],
         "published_value": null,

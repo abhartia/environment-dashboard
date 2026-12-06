@@ -1,0 +1,101 @@
+{
+  "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+  "description": "Heatwave days that people were exposed to on average each year worldwide, 2006–2025: as observed, as expected in a modelled climate without human-caused warming, and those attributable to climate change, from the Lancet Countdown's 2026 report (indicator 1.1.1).",
+  "dimensions": [
+    {
+      "id": "scenario",
+      "label": "Scenario",
+      "values": [
+        {"id": "observed", "label": "Observed"},
+        {"id": "counterfactual", "label": "Expected without human-caused climate change"},
+        {"id": "attributable", "label": "Attributable to climate change"}
+      ]
+    }
+  ],
+  "display": {
+    "decimals": 1
+  },
+  "geo_coverage": "global-only",
+  "headline_entity": "WLD",
+  "id": "heat.lancet-2026.heatwave-days-global",
+  "kind": "series",
+  "latest": {
+    "age_bp": null,
+    "dims": {
+      "scenario": "attributable"
+    },
+    "entity": "WLD",
+    "period": "2025",
+    "status": "final",
+    "value": 11.2930583776306
+  },
+  "licence": {
+    "name": "CC BY-NC-SA 4.0",
+    "spdx": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "licence_class": "noncommercial",
+  "notes": [],
+  "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5 and 1.1.1 are computed from ERA5 and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+  "origins": [
+    {"acquisition": "automatic", "artifact_id": "heatwave-days-1-1-1", "bytes": 310696, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-06", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": null, "sha256": "28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths and heatwave days", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
+  ],
+  "processing": [
+    {
+      "description": "The sheet '2026 Report Data_Global' (the world).",
+      "inputs": ["28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+      "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
+    },
+    {
+      "description": "Read the yearly modern (observed), counterfactual (expected without human-caused climate change) and attributable columns, 2006–2025, of the indicator 1.1.1 heatwave-days workbook of the Lancet Countdown 2026 report. Values are published as in the workbook; the ten-year averages and the population column are not published.",
+      "inputs": ["28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+      "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
+    },
+    {
+      "description": "Checked that no value is negative and that attributable days never exceed observed days. Attributable days are counted by the producer cell by cell, so they are not exactly observed minus expected days and are not checked against that difference.",
+      "inputs": ["28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+      "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
+    },
+    {
+      "description": "Not joined to the 2025 report's series, which ran 2020–2024 with heatwaves of 2 or more days and another counterfactual.",
+      "inputs": ["28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+      "transform_sha256": "962acc595e3102f126c285ae9bd85dbacc86e78131b18334dc51cc62fd4fe5cd"
+    }
+  ],
+  "published_value": null,
+  "schema_version": 1,
+  "scope": {
+    "baseline": null,
+    "basis": "A heatwave is a period of 3 or more days when both the minimum and the maximum temperature are above the local 1986–2005 95th percentile. Observed days from ERA5; days expected without human-caused warming from counterfactual daily temperatures estimated by several methods. Attributable days are those that occur in the observed climate but not in the counterfactual one, counted cell by cell before averaging over people (WorldPop), so they are not exactly observed minus expected days.",
+    "bunkers": null,
+    "geography": "World",
+    "gwp": null,
+    "lulucf": null
+  },
+  "superseded_by": null,
+  "table": {
+    "dims": {
+      "scenario": ["observed", "observed", "observed", "observed", "observed", "observed", "observed", "observed", "observed", "observed", "observed", "observed", "observed", "observed", "observed", "observed", "observed", "observed", "observed", "observed", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "counterfactual", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable", "attributable"]
+    },
+    "entity": ["WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD"],
+    "period": ["2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+    "status": ["final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final"],
+    "value": [6.34061498292742, 5.92405886154764, 4.52714294924734, 4.49075863307348, 11.8993330768523, 5.09118854863226, 8.16004815573716, 5.42814697371313, 5.34197370030083, 12.3133427684372, 13.0511542919832, 11.4729642332072, 8.33035289796319, 11.6296971088555, 12.4822733767425, 12.3552289346057, 9.53106772432066, 18.2447927839836, 25.468691503742, 13.5333621629544, 1.22804733353183, 1.23085582360619, 0.585656188636732, 0.518024876057506, 2.45429884648799, 0.832784145178384, 1.83602580935422, 1.1802019897397, 0.829317709358368, 1.91666871039029, 1.37449791320753, 1.66063792018964, 1.69806019090839, 1.32439545582175, 1.24666706538907, 1.66383478232086, 1.73199731908222, 2.30958146387592, 3.15662611870282, 2.2928931409824, 5.12363504635647, 4.7154616012756, 3.94502433400012, 3.98949640672052, 9.47224419647509, 4.30123320742562, 6.38501066895629, 4.28697594216876, 4.57192218255963, 10.4257212897841, 11.7512486236756, 9.83428322752543, 6.66675864221772, 10.3594747177734, 11.2683104794045, 10.7367397120085, 7.85514897023688, 15.9880213920771, 22.3903172615215, 11.2930583776306]
+  },
+  "time_basis": "calendar",
+  "title": "Heatwave days per person, observed and attributable to climate change, world",
+  "unit": {
+    "code": "days",
+    "label": "days per person",
+    "short": "days"
+  },
+  "vintage": "2026 report"
+}
