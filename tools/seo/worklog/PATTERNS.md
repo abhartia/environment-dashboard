@@ -61,3 +61,8 @@ routine. They are here because they cost those routines weeks. Confirm each one 
   CSV and JSON downloads and `files.environmentdashboard.org/raw/*.zst` snapshots (nearly all of the 414
   crawled-not-indexed). It also updates about weekly. For our pages, read URL Inspection per sitemap URL
   (`index_coverage`), never this total.
+- **Here, Request indexing has bought an index entry, not just a crawl** (seen 2026-12-01 for `/data` and
+  `/sources`, 2026-12-07 for both `/data/heat/lancet-2026/*` pages): "URL is unknown" to indexed within a day of the
+  request. The inherited simmerlist pattern (a crawl, not an entry) was about thin pages on a demoted domain. Keep
+  requests to pages that are new, changed or newly linked, at most 10 a day, and never while a bet measures the same
+  pages' discovery.

@@ -51,6 +51,70 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 
 ---
 
+## 2026-12-07 — Both Lancet 2026 heatwave pages were indexed within a day of the request; a quiet day with no change
+
+**Growth.** Eight snapshots. Google (Search Console's clock, about two days behind): 141 impressions in the last 7
+days against 109 the 7 before (+29%), 2 clicks against 0; 611 impressions and 4 clicks in 28 days. Bing: 762
+impressions and 8 clicks in the last 7 days against 161 and 5, still almost all from 2026-11-30 to 2026-12-03.
+Every visitor (Web Analytics): 661 visits in the last 7 days against 529 (+25%). Readers who allow analytics (GA4,
+live since 2026-11-29, so its week-on-week is still the property's age): 372 sessions in 7 days, 127 engaged, 11
+engaged from organic search; ChatGPT referred 189 sessions in 28 days (94 engaged). Dashboard views opened beyond a
+chapter's first screen: 11 of 645 page views in 28 days (7 last run), still 0.02 per session. Of GA4's page views,
+416 are data pages and 30 chapters.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics.
+- **Index coverage:** chapter 9/9, home 1/1, hub 2/2, source 107/110, reference 3/6, dataset 182/215 (180 yesterday:
+  both `/data/heat/lancet-2026/heatwave-days-global` and `-countries` are "Submitted and indexed", crawled
+  2026-12-06 22:18 UTC, the evening of the request). Dataset unknown 27, discovered 3, crawled-not-indexed 3.
+  `/sources/lancet-countdown-2026` is "Discovered - currently not indexed". Google read the sitemap 2026-12-06
+  22:18 UTC, after our newest `<lastmod>` (2026-12-06).
+- **Search Console:** the same shape. The UK footprint cluster lands on `/sources/defra-uk-carbon-footprint` (114
+  impressions, position 51.9). Ranked and ignored at positions 1.7–5.9: livestock methane (2 pages), FAOSTAT, EV
+  sales share, CCKP ERA5, all under the description bet.
+- **Bing:** 438 pages in its index on 2026-12-06 (427 on 2026-12-05), 0 crawl errors (2 before).
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 15,328 (27,566 the 7 before, −44%; 5,793 of them `__next.`
+  payloads, 38%, against 65% before the robots rule, and the window still holds 2026-12-01 to 12-03), ChatGPT-User
+  493 (−14%), Googlebot 324, PerplexityBot 312 (+16%), bingbot 190, GPTBot 81, Applebot 11. meta-externalagent
+  (243), ClaudeBot (150), Amazonbot (138), DuckDuckBot (96) unverifiable.
+
+**Audit.** 17 pass, 2 warnings, 0 fail: no local `web/out` (no build today), and the retired
+`/data/heat/lancet-2025/heatwave-days-global` (origin 404, no redirect). A plain fetch still gets the edge's cached
+200 copy, as expected until about 2026-12-11. No change since the last run.
+
+**Bets reviewed.** None due (next: 2026-12-14, header links).
+
+**Read.**
+- **Request indexing bought an index entry, twice now.** Both Lancet 2026 pages went from "URL is unknown" to indexed
+  the same evening they were requested, as the two hubs did on 2026-12-01. Unlike simmerlist's thin venue pages,
+  this site's pages are being taken when asked. Promoted to PATTERNS.md.
+- **Readers land on pages Google does not know.** `/data/sea-ice-extent/nsidc/arctic-september` is the second most
+  visited page (136 visits in 28 days, Web Analytics) and `/data/species/iucn-red-list/threatened-count` the seventh
+  (71), both "URL is unknown to Google": ChatGPT sends their readers. They are among the 27 the header-links bet
+  measures on 2026-12-14, so no request today (as decided on 2026-12-01). If the bet shows them still unknown, they
+  are the first to request.
+- `/favicon.ico` answers 200; the crawl log's 83 OAI-SearchBot 404s in the window are not dated within it, and the
+  bet is read on 2026-12-15.
+
+**Changes.** None to the site. The signals snapshot, the crawl log and this entry are committed.
+
+**Search Console actions.** None. No page is new or changed since yesterday's requests, and Google read the sitemap
+after our newest `<lastmod>`. Chrome was not opened.
+
+**Considered and not done.**
+- **Request indexing for arctic-september and threatened-count:** would leave the header-links bet unreadable; after
+  2026-12-14.
+- **Request indexing for `/sources/lancet-countdown-2026`** (Discovered): it is linked from the two pages just indexed,
+  so this is the test of whether a link from an indexed page is enough. Read again on 2026-12-10.
+- **The data-page → dashboard link:** still waits for the description bet (2026-12-23).
+
+**Asks for the owner.** Unchanged: redirect retired vintages to their successors (the 2026-12-06 proposal: the
+pipeline fills `superseded_by`, the build writes a `_redirects` 301 for each retired id); and Bing Webmaster Tools'
+Search Performance by page for 2026-11-30 to 2026-12-03.
+
+**Next.** On 2026-12-10 read `/sources/lancet-countdown-2026`'s state. From 2026-12-11 the retired heatwave URL should
+answer 404 to everyone. On 2026-12-14 review the header-links bet; if arctic-september and threatened-count are still
+unknown, request them.
+
 ## 2026-12-06 — The weekly data run retired an indexed, cited page with no redirect; the audit now says so
 
 **Growth.** Seven snapshots. Google (Search Console's clock, about two days behind): 125 impressions in the last 7
