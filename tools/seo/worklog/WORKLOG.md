@@ -51,6 +51,69 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 
 ---
 
+## 2026-12-12 — Crawls rose for every verified search crawler while Google's index held still; a quiet day with no change
+
+**Growth.** Twelve snapshots. Google (Search Console's clock, about two days behind): 141 impressions in the last 7
+days against 133 (+6%), 2 clicks against 1; 514 impressions and 5 clicks in 28 days. Bing: 925 impressions in the
+last 7 days against 923 (flat), 5 clicks against 13; 1,848 impressions and 18 clicks in 28 days. Its last two days
+read near zero, which is reporting lag. Every visitor (Web Analytics): 855 visits in the last 7 days against 652
+(+31%). Readers who allow analytics (GA4, live since 2026-11-29, still filling): 441 sessions in 7 days against 385
+(+15%), 115 engaged against 122 (−6%), 8 engaged from organic search (11 before); ChatGPT referred 277 sessions in 28
+days (134 engaged). Dashboard views opened beyond a chapter's first screen: 23 of 1,110 page views in 28 days (23
+last run), still 0.03 per session. Of GA4's page views, 687 are data pages and 51 chapters.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics.
+- **Index coverage:** chapter 9/9, home 1/1, hub 2/2, source 108/110, reference 3/6, dataset 183/215 (all
+  unchanged). Dataset unknown 25, discovered 4, crawled-not-indexed 3. The only moves are between-read churn:
+  `/data/electricity/ember/clean-share-by-country` and `/data/gmsl/aviso/rate` Discovered → unknown,
+  `/data/electricity/ember/lifecycle-intensity-by-country` and `/privacy` unknown → Discovered. Google read the
+  sitemap 2026-12-11 04:26 UTC, after our newest `<lastmod>` (2026-12-06).
+- **Search Console:** the same shape. The UK footprint cluster ("average carbon footprint uk" 28 impressions at
+  92.4, "carbon footprint uk average" 14 at 88.3, "uk ghg emissions" 9 at 21.7) lands on
+  `/sources/defra-uk-carbon-footprint` (116 impressions, position 52.9). Ranked and ignored: `/data/ev/iea/sales-share`
+  (25 at 9.0), `/sources/natural-earth` (24 at 29.7), `/sources/unep-food-waste-index-2024` (23 at 66.6),
+  `/sources/nsidc-sea-ice-index` (20 at 37.8), all under open bets.
+- **Bing:** 493 pages in its index on 2026-12-11 (479 on 2026-12-10), 1 crawl error, 102 crawled that day.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 11,354 (19,565 the 7 before, −42%; the robots rule's bet reads on
+  2026-12-17), ChatGPT-User 615 (+39%), Googlebot 419 (+35%), bingbot 352 (+52%), PerplexityBot 334 (+21%), Applebot
+  107 (65 of them downloads), GPTBot 67. Amazonbot (180), meta-externalagent (112), DuckDuckBot (84), ClaudeBot (12),
+  Claude-User (12) unverifiable, so not counted as crawling.
+
+**Audit.** 17 pass, 2 warnings, 0 fail: no local `web/out` (no build today), and the retired
+`/data/heat/lancet-2025/heatwave-days-global` (404, no redirect). No change since the last run.
+
+**Bets reviewed.** None due (next: 2026-12-14, header links).
+
+**Read.**
+- **Crawling is up, indexing is not.** Googlebot (+35%) and bingbot (+52%) fetched more this week than any week in
+  the series, mostly dataset pages, yet Google's dataset count has sat at 183/215 for six runs. Whether the extra
+  Googlebot fetches reach the 25 unknown data pages is the header-links bet's question; read it whole on 2026-12-14.
+- **Readers keep growing off search.** Web Analytics visits +31% and ChatGPT-User fetches +39% week on week;
+  Google's engaged organic sessions are 8 against 11 (small numbers). The growth is still ChatGPT and direct arrivals
+  on data pages.
+- **Nothing qualified for a site change.** Every page a signal points at has an open bet: data pages (descriptions,
+  to 2026-12-23), source pages (titles, to 2026-12-20), the hubs' unknown data pages (header links, to 2026-12-14).
+
+**Changes.** None to the site. The signals snapshot, the crawl log and this entry are committed.
+
+**Search Console actions.** None. No page is new or changed since the last run, Google read the sitemap after our
+newest `<lastmod>`, and requests for the unknown data pages wait for the header-links bet. Chrome was not opened.
+
+**Considered and not done.**
+- **Request indexing for threatened-count and the other unknown data pages:** after the header-links review on
+  2026-12-14.
+- **Retitling `/data/footprint/defra/per-capita` for the UK cluster:** after the source-title (2026-12-20) and
+  description (2026-12-23) bets.
+
+**Asks for the owner.** Unchanged: redirect retired vintages to their successors (the 2026-12-06 proposal: the
+pipeline fills `superseded_by`, the build writes a `_redirects` 301 for each retired id; the retired heatwave URL
+404s to everyone); and Bing Webmaster Tools' Search Performance by page for 2026-11-30 to 2026-12-03.
+
+**Next.** Tomorrow (Sunday) the weekly data run may move `<lastmod>` dates: if so, check Google reads the sitemap after
+them and resubmit if not. On 2026-12-14 review the header-links bet (dataset index state against 180/215 and 25
+unknown at ship); if threatened-count and other ChatGPT-fed data pages are still unknown, request up to 10 of them.
+On 2026-12-15 review the favicon bet.
+
 ## 2026-12-11 — `/sources/lancet-countdown-2026` was indexed the night after its request, a third case; a quiet day with no change
 
 **Growth.** Eleven snapshots. Google (Search Console's clock, about two days behind): 149 impressions in the last 7
