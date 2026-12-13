@@ -148,48 +148,99 @@ export function EventsBoard({ events, heading, intro }: { events: BoardEvent[]; 
 
 type Countries = GeometryCollection<{ rp?: [number, number] }>;
 
+/** Longitudes further than this from the map's centre sit at its left or right edge, where the Pacific is cut. */
+const EDGE = 150;
+/** A country whose outline covers less than this many square pixels is too small to see at world scale. */
+const TINY = 6;
+
+/** The shortest signed turn from longitude a to b, in degrees (-180 to 180). */
+const turn = (a: number, b: number) => ((((b - a) % 360) + 540) % 360) - 180;
+
+/**
+ * Where the map centres for an open event: on Greenwich while every place it marks is clear of the edges; otherwise on
+ * the event itself (the mean direction of its longitudes), so places either side of the 180° line, such as Fiji and
+ * Samoa, sit together instead of at opposite edges.
+ */
+function centreFor(lons: number[]): number {
+  if (!lons.length || lons.every((l) => Math.abs(l) <= EDGE)) return 0;
+  const rad = Math.PI / 180;
+  const x = lons.reduce((a, l) => a + Math.cos(l * rad), 0);
+  const y = lons.reduce((a, l) => a + Math.sin(l * rad), 0);
+  return Math.atan2(y, x) / rad;
+}
+
 function EventsMap({ events, selected, onSelect }: { events: BoardEvent[]; selected: string; onSelect: (id: string) => void }) {
   const reduce = useReducedMotion();
   const { ref, size } = useSize<HTMLDivElement>({ w: 240, h: 140 });
   const world = useQuery({ ...getWorldShapesOptions(), staleTime: Number.POSITIVE_INFINITY });
   const open = events.find((e) => e.id === selected) ?? null;
 
-  const drawn = useMemo(() => {
+  // The shapes and the fit, once per size: fitted on Greenwich. Turning an Equal Earth map about the pole keeps its
+  // outline, so the same scale and offset hold at any centre.
+  const geo = useMemo(() => {
     if (!world.data || !size) return null;
     const topo = world.data as unknown as Topology<{ countries: Countries }>;
     const fc = feature(topo, topo.objects.countries);
     const land = { ...fc, features: fc.features.filter((f) => f.id !== "ATA") };
-    const projection = geoEqualEarth().fitExtent(
+    const fit = geoEqualEarth().fitExtent(
       [
         [4, 4],
         [Math.max(8, size.w - 4), Math.max(8, size.h - 4)],
       ],
       land,
     );
+    // Each country's representative point (a point inside it), where a study with no coordinates of its own is
+    // marked: a ring, not a dot, because it says "somewhere in this country", not where.
+    const rp = new Map(fc.features.flatMap((f) => (f.properties?.rp ? [[String(f.id), f.properties.rp] as const] : [])));
+    return { land, rp, scale: fit.scale(), translate: fit.translate() };
+  }, [world.data, size]);
+
+  const lons = open ? (open.point ? [open.point[0]] : open.countries.flatMap((c) => (geo?.rp.get(c) ? [geo.rp.get(c)![0]] : []))) : [];
+  const target = centreFor(lons);
+  const [centre, setCentre] = useState(target);
+  const centreRef = useRef(centre);
+  useEffect(() => {
+    const from = centreRef.current;
+    const by = turn(from, target);
+    if (Math.abs(by) < 0.01) return;
+    const start = performance.now();
+    const ms = reduce ? 0 : 700;
+    let frame = 0;
+    const step = (now: number) => {
+      const t = ms ? Math.min(1, (now - start) / ms) : 1;
+      const eased = 1 - Math.pow(1 - t, 3);
+      centreRef.current = from + by * eased;
+      setCentre(centreRef.current);
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [target, reduce]);
+
+  const drawn = useMemo(() => {
+    if (!geo) return null;
+    const projection = geoEqualEarth().scale(geo.scale).translate(geo.translate).rotate([-centre, 0]);
     const path = geoPath(projection);
     return {
       projection,
-      shapes: land.features.map((f) => ({ id: String(f.id), d: path(f) ?? "" })),
-      // Each country's representative point (a point inside it), where a study with no coordinates of its own is
-      // marked: a ring, not a dot, because it says "somewhere in this country", not where.
-      inside: new Map(
-        fc.features.flatMap((f) => {
-          const rp = f.properties?.rp;
-          const xy = rp ? projection(rp) : null;
-          return xy ? [[String(f.id), xy] as const] : [];
-        }),
-      ),
+      shapes: geo.land.features.map((f) => ({ id: String(f.id), d: path(f) ?? "", tiny: path.area(f) < TINY })),
+      inside: new Map([...geo.rp].flatMap(([id, p]) => {
+        const xy = projection(p);
+        return xy ? [[id, xy] as const] : [];
+      })),
     };
-  }, [world.data, size]);
+  }, [geo, centre]);
 
   const shaded = new Set(open && !open.point ? open.countries : []);
+  const drawnIds = new Map((drawn?.shapes ?? []).map((sh) => [sh.id, sh.tiny] as const));
+  const tinyOrMissing = new Set([...shaded].filter((c) => drawnIds.get(c) ?? true));
   const highlighted = new Set(open ? open.countries : []);
   const colour = open ? familyOf(open.hazard).colour : "transparent";
 
   return (
     <div ref={ref} className="relative min-h-[180px] overflow-hidden rounded-xl bg-paper lg:col-start-2 lg:row-start-2">
       {drawn && size ? (
-        <svg width={size.w} height={size.h} className="absolute inset-0" role="img" aria-label="World map of the events in the list: a dot where each GDACS alert is centred, a ring in each country of a study with no alert, and the countries of an open study shaded">
+        <svg width={size.w} height={size.h} className="absolute inset-0" role="img" aria-label="World map of the events in the list: a dot where each GDACS alert is centred, a ring in each country of a study with no alert, and the countries of an open study shaded (inside the ring for an island too small to draw). The map turns to centre an open event that would sit at its edge.">
           <g>
             {drawn.shapes.map((s) => (
               <path
@@ -232,20 +283,15 @@ function EventsMap({ events, selected, onSelect }: { events: BoardEvent[]; selec
                   const xy = drawn.inside.get(c);
                   if (!xy) return [];
                   const on = e.id === selected;
+                  // An island too small to draw (or with no outline at this scale) is shaded inside its ring instead,
+                  // so the ring visibly sits on land.
+                  const unseen = on && tinyOrMissing.has(c);
                   return [
-                    <circle
-                      key={`${e.id}-${c}`}
-                      cx={xy[0]}
-                      cy={xy[1]}
-                      r={on ? 6 : 4}
-                      fill="#ffffff"
-                      stroke={familyOf(e.hazard).colour}
-                      strokeWidth={on ? 3 : 1.75}
-                      className="cursor-pointer"
-                      onClick={() => onSelect(e.id)}
-                    >
+                    <g key={`${e.id}-${c}`} className="cursor-pointer" onClick={() => onSelect(e.id)}>
                       <title>{`${e.title} (studied; marked at the country, not the place)`}</title>
-                    </circle>,
+                      <circle cx={xy[0]} cy={xy[1]} r={on ? 6 : 4} fill="#ffffff" stroke={familyOf(e.hazard).colour} strokeWidth={on ? 3 : 1.75} />
+                      {unseen ? <circle cx={xy[0]} cy={xy[1]} r={3} fill={colour} fillOpacity={0.55} /> : null}
+                    </g>,
                   ];
                 }),
               )}
