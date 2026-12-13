@@ -293,6 +293,33 @@ the same day; see "what the changes mean where you live").
   against the world's 2025 values, attributable and observed. The finding's sentence names the 1986–2005 95th
   percentile, which matches the method change above.
 
+## Decision on vulnerable people's heatwave days and the attributed share of heat deaths, Lancet Countdown 2026 (2026-12-13)
+
+- **The vulnerable-populations workbook moves to `lancet-countdown-2026`.** The file is
+  `downloads/2026/1.1.1/52081113e976/lancet-countdown-2026-1.1.1-vulnerable-populations.xlsx` (1,677,075 bytes,
+  sha256 52081113…da94), linked from the data explorer. Its "Data Guidance" sheet repeats CC BY-NC-SA 4.0 and the
+  same 2.3 clause on third-party data; its inputs are ERA5-Land (covered by the Copernicus notice), the Lancet
+  Countdown's own hybrid gridded demographic data and WorldPop age structure, which the producer aggregates with (no
+  WorldPop values are published here). The refresh re-read the terms page today and found the quote unchanged, so the
+  class stays noncommercial.
+- **A method change, so the 2025 series was retired, not joined.** The 2026 file runs 1980–2025 with heatwaves of 3
+  or more days; the 2025 one ran 1980–2024 with 2 or more (2024 for adults over 65: 18.6 days per person in 2026,
+  20.8 in 2025). `heat.lancet-2025.heatwave-days-vulnerable` and its artifact were removed (the snapshot stays in the
+  manifests) and `heat.lancet-2026.heatwave-days-vulnerable` replaces it on `/people?v=vulnerable`. The over-75
+  columns the 2025 file carried are gone.
+- **Left out.** The country sheet names places only by name, without an ISO3 code, and some of its rows are short
+  (Aruba 1980 has three cells), so it is not read; nor are the WHO, HDI and Lancet Countdown region sheets.
+- **Checks.** Each per-person value must equal total person-days over population, as the guidance defines it. The key
+  finding gives ten-year averages (infants 5.1 days in 2006–15 and 8.8 in 2016–25; adults over 65 7.2 and 11.5), and
+  these are rebuilt from the same sheet as total person-days over total population across each decade: all four
+  round to the printed values (the plain mean of the yearly values does not: 7.1 and 11.3 for over-65s). The build
+  also checks "2025 reaching the 2nd highest level on record" for over-65s. None of these averages is published.
+- **The share of heat deaths attributed to climate change is published** as `heat.lancet-2026.deaths-climate-share`
+  (1.1.5's Pct Climate Change, 2006–2023, percent), one level below `/people?v=deaths`. It is the producer's own
+  attribution (100 × (factual − counterfactual deaths) / factual deaths, by its model), so "caused by the warming" may
+  be said of it, and of nothing else in 1.1.5. The publisher check is the key finding's "71.5% attributed to climate
+  change" in 2023. The deaths themselves still count heat of any cause.
+
 ## Decision on a second estimate of deaths from fossil-fuel air pollution: Lelieveld et al. 2023 (2026-10-12)
 
 Evidence: docs/research/sources-consequences-2026-10-11.json (research[5] candidate 1 and verification[5] verdict 1).

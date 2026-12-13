@@ -28,7 +28,6 @@ SOURCE = "lancet-countdown-2025"
 IDS = {
     "heat.lancet-2025.labour-hours-global",
     "heat.lancet-2025.labour-hours-per-worker",
-    "heat.lancet-2025.heatwave-days-vulnerable",
     "smoke.lancet-2025.wildfire-deaths",
     "drought.lancet-2025.land-share",
     "rain.lancet-2025.extreme-events",
@@ -150,15 +149,12 @@ def test_declared_constants_of_the_new_workbooks():
     # 1.2.2: the 12-month share is never published; 1.2.3: no row is expected for 1991-1994.
     assert [k for k, *_ in lc.DURATIONS] == ["1m", "3m", "6m"] and lc.LEFT_OUT_DURATION == "12m"
     assert lc.RAIN_PERIODS == ((1961, 1990), (1995, 2024))
-    assert [g for g, *_ in lc.GROUPS] == ["over-65", "infants"]
-    assert all("75" not in col for _, _, col, _ in lc.GROUPS)
     headlines = {i: dict(t.spec.headline_dims) for i, t in ts.items()}
     assert headlines["air-pollution.lancet-2025.deaths-by-sector-fuel"] == {"sector": "power-plants", "fuel": "coal"}
     assert headlines["air-pollution.lancet-2025.fossil-deaths"] == {"fuel": "total"}
     # The wording claims only what the producer measured.
     d = {i: t.spec.description for i, t in ts.items()}
     assert "not attributed" in d["smoke.lancet-2025.wildfire-deaths"]
-    assert "not attributed" in d["heat.lancet-2025.heatwave-days-vulnerable"]
     assert "not drought caused by climate change" in d["drought.lancet-2025.land-share"]
     assert "warmer air itself pushes it towards drought" in d["drought.lancet-2025.land-share"]
     assert "not floods" in d["rain.lancet-2025.extreme-events"]
@@ -167,7 +163,7 @@ def test_declared_constants_of_the_new_workbooks():
         assert "modelled" in d[i]
     # The notice names ERA5 only for the indicators computed from it, and credits SPEI for 1.2.2.
     notice = load_registry(Paths.default()).sources[SOURCE].obligations.notice or ""
-    assert "Indicators 1.1.1, 1.1.3 and 1.2.3 are computed from ERA5 or ERA5-Land" in notice
+    assert "Indicators 1.1.3 and 1.2.3 are computed from ERA5 or ERA5-Land" in notice
     assert "Indicator 1.2.2 is computed from the Standardised Precipitation-Evapotranspiration Index" in notice
 
 
@@ -252,41 +248,6 @@ def test_a_changed_unit_is_refused():
     edited = _replaced(raw, "DATA GUIDANCE", "TotalsunAgCon", "Hours in 1000s", "Hours")
     with pytest.raises(lc.LancetFormatError, match="TotalsunAgCon"):
         lc.parse_work_hours(edited)
-
-
-@pytest.mark.snapshot
-def test_vulnerable_heatwave_days_and_the_key_finding():
-    raw = _current_bytes(SOURCE, lc.VULNERABLE.artifact_id)
-    obs, g = lc.parse_vulnerable(raw)
-    assert g.report_year == 2025 and len(obs) == 2 * 45
-    by = {(o.dims["group"], o.period): Decimal(repr(o.value)) for o in obs}
-    assert {p for _, p in by} == {str(y) for y in range(1980, 2025)}
-    assert by[("over-65", "2024")] == Decimal("20.76785436154853")
-    assert by[("infants", "2024")] == Decimal("20.45295544481495")
-    assert by[("over-65", "1980")] == Decimal("2.818277721614311")
-    assert g.key_finding == (
-        "In 2024, people older than 65 years and infants younger than 1-year experienced record-high heatwave "
-        "exposures – up by 304% and 389%, respectively, from the 1986-2005 baseline."
-    )
-    # The key finding's percentages are the per-person averages (the published column), against 1986-2005.
-    rise = {}
-    for group in ("over-65", "infants"):
-        series = {p: v for (gr, p), v in by.items() if gr == group}
-        assert series["2024"] == max(series.values())  # "record-high"
-        base = _mean([series[str(y)] for y in range(1986, 2006)])
-        rise[group] = _round((series["2024"] / base - 1) * 100, "1")
-    assert rise == {"over-65": Decimal("304"), "infants": Decimal("389")}
-
-
-@pytest.mark.snapshot
-def test_vulnerable_over_75_columns_are_left_out_for_their_stated_reason():
-    raw = _current_bytes(SOURCE, lc.VULNERABLE.artifact_id)
-    wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
-    assert "exposure_average_75" not in lc.read_guidance(wb).units
-    rows = lc.read_table(wb, lc.VULNERABLE_SHEET, lc.VULNERABLE_COLUMNS, "test")
-    i75, i65 = lc.VULNERABLE_COLUMNS.index("exposure_average_75"), lc.VULNERABLE_COLUMNS.index("exposure_average_65")
-    assert [r[0] for r in rows if r[i75] == 0] == list(range(1980, 2000))
-    assert all(r[i65] > 0 for r in rows)
 
 
 @pytest.mark.snapshot

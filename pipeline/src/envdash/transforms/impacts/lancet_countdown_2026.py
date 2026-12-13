@@ -17,18 +17,20 @@ method; its 2021 value was 558,304 where this one's is 389,402).
 
 Units. The guidance column table must give Factual AN in deaths. A changed unit, header or layout stops the build.
 
-Values. Factual AN (deaths attributable to heat in the climate that happened) is published as in the Global sheet.
-Left out: Factual AF (the share of all deaths) and Pct Climate Change (the share of heat deaths the producer
-attributes to climate change), and the regional sheets. The guidance table also describes Counterfactual AF and AN
-columns that no sheet holds, so the counterfactual deaths are not published either.
+Values. Factual AN (deaths attributable to heat in the climate that happened) is published as in the Global sheet, and
+so, as its own indicator, is Pct Climate Change (the share of those deaths the producer attributes to climate change).
+Left out: Factual AF (the share of all deaths) and the regional sheets. The guidance table also describes
+Counterfactual AF and AN columns that no sheet holds, so the counterfactual deaths are not published either.
 
-Indicator 1.1.1 (attributable heatwave days) has its own layout and checks, described where it is read below. It
-replaces the 2025 report's 1.1.1 series (2020–2024), which is retired rather than spliced.
+Indicator 1.1.1 (attributable heatwave days) and the 1.1.1 vulnerable-populations workbook (heatwave days of infants
+and adults over 65) have their own layouts and checks, described where they are read below. They replace the 2025
+report's 1.1.1 series, which are retired rather than spliced.
 """
 
 from __future__ import annotations
 
 import re
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import openpyxl
@@ -134,8 +136,8 @@ def _mortality(files: dict[str, InputFile]) -> Result:
             f"indicator 1.1.5 workbook of the Lancet Countdown {REPORT_YEAR} report, one value a year "
             f"{obs[0].period}–{obs[-1].period}. Values are published as in the workbook.",
             "The workbook's guidance sheet gives the unit of Factual AN as deaths. The share of all deaths (Factual "
-            "AF), the share attributed to climate change (Pct Climate Change) and the regional sheets are not "
-            "published here.",
+            "AF) and the regional sheets are not published; the share attributed to climate change (Pct Climate "
+            "Change) is published as its own indicator, heat.lancet-2026.deaths-climate-share.",
             "Not joined to the 2025 report's series, which ran 1990–2021 on an earlier method: the years both cover "
             "differ (2021: 558,304 in the 2025 workbook, 389,402 in this one).",
         ],
@@ -352,6 +354,225 @@ def _heatwave_countries(files: dict[str, InputFile]) -> Result:
     )
 
 
+# --- 1.1.1 heatwave days of infants and adults over 65 (world) ------------------------------------------------------
+#
+# The vulnerable-populations workbook ("1.1.1.2 exposure of vulnerable populations to heatwaves", F. Tartarini and
+# O. Jay) has the same "Data Guidance" sheet as the attributable-days workbook, and a Global sheet in long form: one
+# row per age band and year, 1980–2025, with population, total heatwave person-days, total heatwave counts and the two
+# per-person values. The method changed from the 2025 workbook (heatwaves of 2 or more days, 1980–2024): a heatwave is
+# now 3 or more days, so the two vintages are never joined. The country sheet names places only by name (no ISO3
+# code) and leaves some rows short (Aruba 1980 has three cells), so it is not read; nor are the regional sheets.
+#
+# Checks. Each per-person value must equal total person-days over population (the guidance's own definition, to
+# 1 part in 10,000, as the stored values are single-precision). The key finding's four decade averages are rebuilt
+# from the same sheet, as total person-days over total population across the ten years, and must round to the
+# printed values; and 2025 must be the over-65s' second-highest year, as it says. The averages are a check only:
+# they are not published.
+
+VULNERABLE = Input(SOURCE, "heatwave-vulnerable-1-1-1")
+VULNERABLE_URL = (
+    "https://data.lancetcountdown.org/downloads/2026/1.1.1/52081113e976/"
+    "lancet-countdown-2026-1.1.1-vulnerable-populations.xlsx"
+)
+VULNERABLE_INDICATOR = "1.1.1.2 exposure of vulnerable populations to heatwaves"
+VULNERABLE_KEY_FINDING = (
+    "Average annual heatwave exposure for infants rose from 5.1 days in 2006–15 to 8.8 days in 2016–25. Similarly, "
+    "older adults experienced exposure rising from 7.2 to 11.5 days per person over the same periods, with 2025 "
+    "reaching the 2nd highest level on record."
+)
+VULNERABLE_SHEET = "2026 Report Data_Global"
+VULNERABLE_COLUMNS = (
+    "age_band",
+    "year",
+    "population",
+    "heatwave_days_total",
+    "heatwave_counts_total",
+    "heatwave_days_per_person",
+    "heatwave_counts_per_person",
+)
+VULNERABLE_UNITS = {"population": "Number", "heatwave_days_total": "Number", "heatwave_days_per_person": "Number"}
+# (dimension value, label, the sheet's age_band)
+GROUPS = (("over-65", "Adults over 65", "over_65"), ("infants", "Infants under 1 year old", "under_1"))
+# The key finding's decade averages: (group, first year, last year, as printed).
+VULNERABLE_FINDING_AVERAGES = (
+    ("infants", 2006, 2015, "5.1"),
+    ("infants", 2016, 2025, "8.8"),
+    ("over-65", 2006, 2015, "7.2"),
+    ("over-65", 2016, 2025, "11.5"),
+)
+
+
+def read_vulnerable_guidance(wb: openpyxl.Workbook) -> None:
+    """Check the report year, indicator, key finding, citation and the units of the columns read."""
+    if HW_GUIDANCE not in wb.sheetnames:
+        raise LancetFormatError(f"1.1.1 vulnerable: no {HW_GUIDANCE!r} sheet in {wb.sheetnames}")
+    rows = [_cells(r) for r in wb[HW_GUIDANCE].iter_rows(values_only=True)]
+    fields = {r[0].strip(): r[1] for r in rows if len(r) == 2 and isinstance(r[0], str)}
+    m = HW_REPORT.fullmatch(str(fields.get("Report", "")).strip())
+    if not m:
+        raise LancetFormatError(f"1.1.1 vulnerable: {HW_GUIDANCE} Report is {fields.get('Report')!r}")
+    if int(m.group(1)) != REPORT_YEAR:
+        raise LancetFormatError(
+            f"1.1.1 vulnerable: workbook is from the {m.group(1)} report; {SOURCE} holds the {REPORT_YEAR} report. "
+            "A new report is a new registry entry."
+        )
+    if str(fields.get("Indicator", "")).strip() != VULNERABLE_INDICATOR:
+        raise LancetFormatError(
+            f"1.1.1 vulnerable: workbook is {fields.get('Indicator')!r}, expected {VULNERABLE_INDICATOR!r}"
+        )
+    finding = _after(rows, "1. Report Key Findings")
+    citation = _after(rows, "3. Suggested Citation")
+    if [str(c).strip() for c in finding] != [VULNERABLE_KEY_FINDING]:
+        raise LancetFormatError(f"1.1.1 vulnerable: key finding changed to {finding!r}")
+    if [str(c).strip() for c in citation] != [CITATION]:
+        raise LancetFormatError(f"1.1.1 vulnerable: suggested citation changed to {citation!r}")
+    units: dict[str, str] = {}
+    for r in rows:
+        # Column letter, header, unit, description; the letter column is followed by an empty cell, dropped by
+        # _cells, so a described column has four cells.
+        if len(r) == 4 and isinstance(r[0], str) and re.fullmatch(r"[A-Z]", r[0].strip()):
+            units[str(r[1]).strip()] = str(r[2]).strip()
+    for col, unit in VULNERABLE_UNITS.items():
+        if units.get(col) != unit:
+            raise LancetFormatError(
+                f"1.1.1 vulnerable: guidance gives column {col!r} units {units.get(col)!r}, not {unit!r}"
+            )
+
+
+def _vulnerable_rows(wb: openpyxl.Workbook) -> dict[str, dict[int, tuple]]:
+    """{group: {year: row}} from the Global sheet, after checking its header, its age bands and its years."""
+    if VULNERABLE_SHEET not in wb.sheetnames:
+        raise LancetFormatError(f"1.1.1 vulnerable: no sheet {VULNERABLE_SHEET!r} in {wb.sheetnames}")
+    rows = list(wb[VULNERABLE_SHEET].iter_rows(values_only=True))
+    if not rows or tuple(rows[0]) != VULNERABLE_COLUMNS:
+        raise LancetFormatError(
+            f"1.1.1 vulnerable: {VULNERABLE_SHEET!r} columns {rows[0] if rows else None} != {VULNERABLE_COLUMNS}"
+        )
+    band = {b: g for g, _, b in GROUPS}
+    out: dict[str, dict[int, tuple]] = {g: {} for g, *_ in GROUPS}
+    for r in rows[1:]:
+        if all(c is None for c in r):
+            continue
+        if any(c is None for c in r):
+            raise LancetFormatError(f"1.1.1 vulnerable: {VULNERABLE_SHEET!r} row {r} has an empty cell")
+        if r[0] not in band:
+            raise LancetFormatError(f"1.1.1 vulnerable: unknown age band {r[0]!r}")
+        year = r[1]
+        if not isinstance(year, int) or isinstance(year, bool) or year in out[band[r[0]]]:
+            raise LancetFormatError(f"1.1.1 vulnerable: {r[0]} year {year!r} is not a whole number or is repeated")
+        for col, v in zip(VULNERABLE_COLUMNS[2:], r[2:], strict=True):
+            if not isinstance(v, int | float) or isinstance(v, bool) or v < 0:
+                raise LancetFormatError(f"1.1.1 vulnerable: {r[0]} {year} {col} is {v!r}, not a number of 0 or more")
+        out[band[r[0]]][year] = r
+    years = sorted(out[GROUPS[0][0]])
+    if not years or years != list(range(years[0], years[-1] + 1)) or any(sorted(v) != years for v in out.values()):
+        raise LancetFormatError("1.1.1 vulnerable: the age bands' years differ or are not consecutive")
+    return out
+
+
+def _check_vulnerable(by: dict[str, dict[int, tuple]]) -> None:
+    i = {c: k for k, c in enumerate(VULNERABLE_COLUMNS)}
+    for group, years in by.items():
+        for year, r in years.items():
+            pop, total, per = r[i["population"]], r[i["heatwave_days_total"]], r[i["heatwave_days_per_person"]]
+            if pop <= 0 or abs(total / pop - per) > 1e-4 * max(1.0, per):
+                raise LancetFormatError(
+                    f"1.1.1 vulnerable: {group} {year} days per person {per} is not total days {total} over "
+                    f"population {pop}"
+                )
+    for group, first, last, stated in VULNERABLE_FINDING_AVERAGES:
+        rows = [by[group][y] for y in range(first, last + 1)]
+        mean = Decimal(repr(sum(r[i["heatwave_days_total"]] for r in rows))) / Decimal(
+            repr(sum(r[i["population"]] for r in rows))
+        )
+        if mean.quantize(Decimal(stated), rounding=ROUND_HALF_UP) != Decimal(stated):
+            raise LancetFormatError(
+                f"1.1.1 vulnerable: the key finding's {stated} days for {group} in {first}–{last} does not match "
+                f"the sheet ({mean:.3f})"
+            )
+    older = by["over-65"]
+    second = sorted(older, key=lambda y: older[y][i["heatwave_days_per_person"]], reverse=True)[1]
+    if second != 2025:
+        raise LancetFormatError(f"1.1.1 vulnerable: the over-65s' second-highest year is {second}, not 2025")
+
+
+def parse_vulnerable(raw: bytes) -> list[Observation]:
+    wb = _open(raw)
+    read_vulnerable_guidance(wb)
+    by = _vulnerable_rows(wb)
+    _check_vulnerable(by)
+    per = VULNERABLE_COLUMNS.index("heatwave_days_per_person")
+    return [
+        Observation(entity="WLD", period=f"{year:04d}", value=float(r[per]), dims={"group": group})
+        for group, *_ in GROUPS
+        for year, r in sorted(by[group].items())
+    ]
+
+
+def _vulnerable(files: dict[str, InputFile]) -> Result:
+    obs = parse_vulnerable(files[VULNERABLE.key].path.read_bytes())
+    years = sorted({o.period for o in obs})
+    return Result(
+        observations=obs,
+        vintage=VINTAGE,
+        year=str(REPORT_YEAR),
+        date_published=PUBLISHED,
+        steps=[
+            f"Read the sheet {VULNERABLE_SHEET!r} of the indicator 1.1.1 vulnerable-populations workbook of the "
+            f"Lancet Countdown {REPORT_YEAR} report, {years[0]}–{years[-1]}: heatwave_days_per_person for the age "
+            "bands over_65 (adults over 65) and under_1 (infants under one year old), published as in the workbook.",
+            "Checked that each per-person value is the total heatwave person-days over the population, as the "
+            "guidance defines it, and that the key finding's four ten-year averages (total person-days over total "
+            "population across the ten years) round to the printed values. Those averages, the totals, the "
+            "population, the heatwave counts and the country and regional sheets are not published.",
+            "Not joined to the 2025 report's series, which ran 1980–2024 with heatwaves of 2 or more days.",
+        ],
+    )
+
+
+def parse_mortality_share(raw: bytes) -> list[Observation]:
+    """Pct Climate Change of the Global sheet, one value a year, checked like Factual AN: every cell a number between
+    0 and 100. The guidance gives it in % as 100 * (Factual AN - Counterfactual AN) / Factual AN."""
+    wb = _open(raw)
+    _year, units = read_guidance(wb)
+    if units.get("Pct Climate Change") != "%":
+        raise LancetFormatError(
+            f"1.1.5: guidance gives Pct Climate Change units {units.get('Pct Climate Change')!r}, not '%'"
+        )
+    deaths = {o.period for o in parse_mortality(raw)}
+    rows = list(wb[SHEET].iter_rows(values_only=True))
+    obs: list[Observation] = []
+    for r in rows[1:]:
+        if all(c is None for c in r):
+            continue
+        year, pct = r[0], r[3]
+        if not isinstance(pct, int | float) or isinstance(pct, bool) or not 0 <= pct <= 100:
+            raise LancetFormatError(f"1.1.5: Pct Climate Change for {year} is {pct!r}, not a percent")
+        obs.append(Observation(entity="WLD", period=f"{year:04d}", value=float(pct)))
+    if {o.period for o in obs} != deaths:
+        raise LancetFormatError("1.1.5: Pct Climate Change and Factual AN cover different years")
+    return obs
+
+
+def _mortality_share(files: dict[str, InputFile]) -> Result:
+    obs = parse_mortality_share(files[MORTALITY.key].path.read_bytes())
+    return Result(
+        observations=obs,
+        vintage=VINTAGE,
+        year=str(REPORT_YEAR),
+        date_published=PUBLISHED,
+        steps=[
+            f"Read the Pct Climate Change column of the sheet {SHEET!r} of the indicator 1.1.5 workbook of the Lancet "
+            f"Countdown {REPORT_YEAR} report, one value a year {obs[0].period}–{obs[-1].period}, published as in the "
+            "workbook.",
+            "The guidance sheet defines it as 100 × (Factual AN − Counterfactual AN) / Factual AN, in %: the share of "
+            "heat-related deaths the producer attributes to climate change, by its model of deaths in the climate "
+            "that happened against one without human-caused warming. The counterfactual deaths are not in any sheet, "
+            "so they are not published.",
+        ],
+    )
+
+
 def transforms(paths: Paths) -> list[Transform]:
     here = Path(__file__)
     return [
@@ -464,5 +685,76 @@ def transforms(paths: Paths) -> list[Transform]:
             run=_heatwave_countries,
             module_file=here,
             validation=Validation(min_rows=3 * 20 * 200, value_range=(0.0, 366.0)),
+        ),
+        Transform(
+            spec=Spec(
+                id="heat.lancet-2026.heatwave-days-vulnerable",
+                title="Heatwave days per person for adults over 65 and infants, world",
+                description="Heatwave days that adults over 65 and infants under one year old were exposed to on "
+                "average each year worldwide, 1980–2025, from the Lancet Countdown's 2026 report (indicator 1.1.1, "
+                "vulnerable populations). These are heatwaves of any cause as observed in ERA5-Land; the days are "
+                "not attributed to climate change.",
+                kind="series",
+                unit=Unit(code="days", label="days per person", short="days"),
+                display=Display(decimals=1),
+                dimensions=(
+                    Dimension(
+                        id="group",
+                        label="Group",
+                        values=[DimensionValue(id=g, label=label) for g, label, _ in GROUPS],
+                    ),
+                ),
+                scope=Scope(
+                    geography="World",
+                    basis="A heatwave is at least three consecutive days when both the minimum and the maximum "
+                    "temperature exceed the local 1986–2005 95th percentile. Each value is the group's heatwave "
+                    "person-days over its population, from ERA5-Land temperatures and gridded demographic data (the "
+                    "Lancet Countdown's hybrid data for 1980–2000, WorldPop age structure from 2000). The change of "
+                    "demographic source may make values before and after 2000 less comparable.",
+                ),
+                geo_coverage="global-only",
+                headline_entity="WLD",
+                headline_dims=(("group", "over-65"),),
+            ),
+            inputs=(VULNERABLE,),
+            run=_vulnerable,
+            module_file=here,
+            validation=Validation(min_rows=2 * 46, value_range=(0.0, 366.0)),
+        ),
+        Transform(
+            spec=Spec(
+                id="heat.lancet-2026.deaths-climate-share",
+                title="Share of heat-related deaths attributed to climate change, world",
+                description="The percent of heat-related deaths each year worldwide, 2006–2023, that the Lancet "
+                "Countdown's 2026 report (indicator 1.1.5) attributes to human-caused climate change: its modelled "
+                "deaths in the climate that happened, less those it models for a climate without the warming, over "
+                "the first.",
+                kind="series",
+                unit=Unit(code="percent", label="percent", short="%"),
+                display=Display(decimals=1),
+                scope=Scope(
+                    geography="World",
+                    basis="Modelled, as for the deaths themselves (temperature–mortality relationships held constant "
+                    "over time), for the observed climate and a counterfactual one without human-caused warming. "
+                    "The producer's own attribution.",
+                ),
+                geo_coverage="global-only",
+                headline_entity="WLD",
+            ),
+            inputs=(MORTALITY,),
+            run=_mortality_share,
+            module_file=here,
+            validation=Validation(min_rows=18, value_range=(0.0, 100.0)),
+            checks=(
+                PublisherCheck(
+                    source_id=SOURCE,
+                    vintage=VINTAGE,
+                    entity="WLD",
+                    period="2023",
+                    stated="71.5",
+                    quote=KEY_FINDING,
+                    url=MORTALITY_URL,
+                ),
+            ),
         ),
     ]

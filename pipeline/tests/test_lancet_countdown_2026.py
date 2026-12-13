@@ -123,7 +123,6 @@ def test_heatwave_transforms_declare_their_registered_input_and_checks():
 def test_the_2025_workbook_no_longer_publishes_attributable_heatwave_days():
     ids = {t.spec.id for t in lc25.transforms(Paths.default())}
     assert not {"heat.lancet-2025.heatwave-days-global", "heat.lancet-2025.heatwave-days-countries"} & ids
-    assert "heat.lancet-2025.heatwave-days-vulnerable" in ids
     artifacts = {a.id for a in load_registry(Paths.default()).sources[lc25.SOURCE].artifacts}
     assert "heatwave-days-attributable-1-1-1" not in artifacts
 
@@ -174,3 +173,67 @@ def test_heatwave_an_unknown_country_code_is_refused_not_guessed():
     raw = _current_bytes(lc.SOURCE, lc.HEATWAVE.artifact_id)
     with pytest.raises(geo.UnknownEntity, match="XGB"):
         lc.parse_heatwave(_edited(raw, "2026 Report Data_Country", "GBR", "XGB"))
+
+
+# --- 1.1.1 vulnerable populations, and the share of heat deaths attributed to climate change ----------------------
+
+
+def test_vulnerable_and_share_transforms_declare_their_inputs_and_checks():
+    paths = Paths.default()
+    ts = {t.spec.id: t for t in lc.transforms(paths)}
+    src = load_registry(paths).sources[lc.SOURCE]
+    vul, share = ts["heat.lancet-2026.heatwave-days-vulnerable"], ts["heat.lancet-2026.deaths-climate-share"]
+    assert vul.inputs == (lc.VULNERABLE,)
+    assert str(next(a.url for a in src.artifacts if a.id == lc.VULNERABLE.artifact_id)) == lc.VULNERABLE_URL
+    assert "not attributed" in vul.spec.description and "Tartarini" in src.obligations.attribution
+    assert share.inputs == (lc.MORTALITY,)
+    (check,) = share.checks
+    assert (check.period, check.stated, check.tolerance) == ("2023", "71.5", 0.05) and "71.5% attributed" in check.quote
+    # The 2025 report no longer publishes the vulnerable series; vintages are never spliced.
+    assert "heat.lancet-2025.heatwave-days-vulnerable" not in {t.spec.id for t in lc25.transforms(paths)}
+    artifacts = {a.id for a in load_registry(paths).sources[lc25.SOURCE].artifacts}
+    assert "heatwave-exposure-vulnerable-1-1-1" not in artifacts
+
+
+@pytest.mark.snapshot
+def test_vulnerable_heatwave_days_and_the_key_finding():
+    raw = _current_bytes(lc.SOURCE, lc.VULNERABLE.artifact_id)
+    obs = lc.parse_vulnerable(raw)
+    by = {(o.dims["group"], o.period): o.value for o in obs}
+    assert len(obs) == 2 * 46 and {p for _, p in by} == {str(y) for y in range(1980, 2026)}
+    assert round(by[("over-65", "2025")], 2) == 12.8 and round(by[("infants", "2025")], 2) == 8.69
+    # 2024 is the highest year for both groups and 2025 the over-65s' second highest, as the key finding says.
+    older = {p: v for (g, p), v in by.items() if g == "over-65"}
+    assert sorted(older, key=older.__getitem__, reverse=True)[:2] == ["2024", "2025"]
+
+
+@pytest.mark.snapshot
+def test_vulnerable_key_finding_averages_are_checked(monkeypatch):
+    raw = _current_bytes(lc.SOURCE, lc.VULNERABLE.artifact_id)
+    # The over-65s' 2016-25 average rounds to 11.5 only as total person-days over total population (the plain mean of
+    # the yearly values is 11.3), so a finding of 11.3 would fail.
+    wrong = tuple(
+        (g, a, b, "11.3" if (g, a) == ("over-65", 2016) else s) for g, a, b, s in lc.VULNERABLE_FINDING_AVERAGES
+    )
+    monkeypatch.setattr(lc, "VULNERABLE_FINDING_AVERAGES", wrong)
+    with pytest.raises(lc25.LancetFormatError, match=r"11\.3 days for over-65 in 2016–2025"):
+        lc.parse_vulnerable(raw)
+
+
+@pytest.mark.snapshot
+def test_vulnerable_per_person_must_be_total_over_population():
+    raw = _current_bytes(lc.SOURCE, lc.VULNERABLE.artifact_id)
+    obs = lc.parse_vulnerable(raw)
+    v = next(o.value for o in obs if o.period == "2010" and o.dims["group"] == "infants")
+    wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
+    cell = next(r[5] for r in wb[lc.VULNERABLE_SHEET].iter_rows(values_only=True) if r[:2] == ("under_1", 2010))
+    assert float(cell) == v
+    with pytest.raises(lc25.LancetFormatError, match="is not total days"):
+        lc.parse_vulnerable(_edited(raw, lc.VULNERABLE_SHEET, cell, cell + 1, row_with=2010))
+
+
+@pytest.mark.snapshot
+def test_share_of_deaths_attributed_to_climate_change():
+    obs = lc.parse_mortality_share(_current_bytes(lc.SOURCE, lc.MORTALITY.artifact_id))
+    by = {o.period: o.value for o in obs}
+    assert len(obs) == 18 and by["2006"] == 58.6 and by["2023"] == 71.5

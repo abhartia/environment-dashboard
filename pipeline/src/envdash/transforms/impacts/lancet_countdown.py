@@ -1,14 +1,15 @@
-"""Lancet Countdown 2025 report, world values: potential work hours lost to heat (1.1.3), heatwave days of infants and
-adults over 65 (1.1.1), deaths from wildfire smoke (1.2.1), the share of land in extreme drought (1.2.2), extreme
-precipitation events over land (1.2.3) and deaths from outdoor air pollution by sector and fuel (3.2.1). And by
-country: work hours lost per worker (1.1.3).
+"""Lancet Countdown 2025 report, world values: potential work hours lost to heat (1.1.3), deaths from wildfire smoke
+(1.2.1), the share of land in extreme drought (1.2.2), extreme precipitation events over land (1.2.3) and deaths from
+outdoor air pollution by sector and fuel (3.2.1). And by country: work hours lost per worker (1.1.3).
 
 Heat-related deaths (1.1.5) were read from this report until 2026-11-29. They now come from the 2026 report
 (lancet_countdown_2026.py, heat.lancet-2026.deaths-global). Its method changed: it covers 2006–2023 where the 2025
 report covered 1990–2021, and the two give different values for the years both cover. Because the vintages are never
 spliced, the 2025 indicator was retired rather than kept beside the 2026 one. Attributable heatwave days (1.1.1) were
-read from this report until 2026-12-06, for 2020–2024; the 2026 report gives 2006–2025 on another definition (3 or
-more days, another counterfactual), so they too moved to lancet_countdown_2026.py and the 2025 ones were retired.
+read from this report until 2026-12-06, for 2020–2024; the 2026 report gives 2006–2025 on another definition (3 or more
+days, another counterfactual), so they too moved to lancet_countdown_2026.py and the 2025 ones were retired. The
+heatwave days of infants and adults over 65 (1.1.1, vulnerable populations, 1980–2024) followed on 2026-12-13 (2026:
+1980–2025, heatwaves of 3 or more days).
 
 Inputs: the indicator workbooks of source lancet-countdown-2025. Each has a DATA GUIDANCE sheet (report, indicator,
 the report's key finding, column units, licence and suggested citation) and one sheet per geography; the Global sheet
@@ -22,11 +23,10 @@ own registry entry (indicator methods change between reports, so vintages are ne
 citation printed in the workbook must equal the registry's citation text, and the report's publication date is
 read from it ("published online Oct 29").
 
-Units. Each value column's unit is read from the guidance sheet's column table and must be what this module
-assumes: Mortality (1.2.1) and the Deaths columns (3.2.1) deaths; the work-hours-lost columns "Hours in 1000s";
-the average heatwave days of infants and over-65s "days"; the drought
-shares "%"; the 1.2.3 event count "Count". A changed unit, column header or sheet layout stops the build until a
-person re-reads the workbook.
+Units. Each value column's unit is read from the guidance sheet's column table and must be what this module assumes:
+Mortality (1.2.1) and the Deaths columns (3.2.1) deaths; the work-hours-lost columns "Hours in 1000s"; the drought
+shares "%"; the 1.2.3 event count "Count". A changed unit, column header or sheet layout stops the build until a person
+re-reads the workbook.
 
 Values. Deaths, heatwave days, drought shares and event counts are published as in the Global sheets; no missing
 value is filled. Work hours lost are divided by one million (exact decimal arithmetic on the stored digits) to give
@@ -40,9 +40,7 @@ Country gaps. In the 1.1.3 country sheet a value per worker may be a "#DIV/0!" (
 blank (no data); both are published as missing with that reason, never filled.
 
 Left out, with the reason. 1.2.2's 12-month drought share reads NA in 15 of its 74 years, so it is not published.
-The 1.1.1 vulnerable-populations Global sheet's over-75 columns are not described in the guidance column table and
-read 0 in 1980–1999, when the over-65 columns do not; the guidance says a 0 is a value, so they cannot be read as
-missing either, and they are not published. 1.2.3's land-share sheet is not published: its rolling windows are
+1.2.3's land-share sheet is not published: its rolling windows are
 irregular (nine or ten years, the latest "2015-2023" where the key finding says 2015–24) and its "%" columns hold
 fractions.
 """
@@ -67,7 +65,6 @@ SOURCE = "lancet-countdown-2025"
 REPORT_YEAR = 2025
 VINTAGE = f"{REPORT_YEAR} report"
 WORK_HOURS = Input(SOURCE, "work-hours-lost-1-1-3")
-VULNERABLE = Input(SOURCE, "heatwave-exposure-vulnerable-1-1-1")
 SMOKE = Input(SOURCE, "wildfire-smoke-deaths-1-2-1")
 DROUGHT = Input(SOURCE, "drought-land-share-1-2-2")
 RAIN = Input(SOURCE, "extreme-precipitation-1-2-3")
@@ -413,64 +410,6 @@ def _work_per_worker(files: dict[str, InputFile]) -> Result:
             "the people employed in the four sectors (EmplPop 15+).",
             f"Published the country-years with no value per worker as missing, with the reason, never filled: {gaps} "
             "cells. A division by zero is accepted only where the sheet gives no one employed in the four sectors.",
-        ],
-    )
-
-
-# --- 1.1.1 heatwave days of infants and adults over 65 ------------------------------------------------------------
-
-VULNERABLE_SHEET = "2025 Report Data_Global"
-VULNERABLE_COLUMNS = (
-    "Year",
-    "exposure_total_infants",
-    "exposure_average_infants",
-    "exposure_total_65",
-    "exposure_average_65",
-    "exposure_total_75",
-    "exposure_average_75",
-)
-# (dimension value, label, Global-sheet column, column header as printed in the guidance table)
-GROUPS = (
-    ("over-65", "Adults over 65", "exposure_average_65", "exposures_average_65"),
-    ("infants", "Infants under 1 year old", "exposure_average_infants", "exposure_average_infant"),
-)
-
-
-def parse_vulnerable(raw: bytes) -> tuple[list[Observation], Guidance]:
-    wb = _open(raw)
-    g = read_guidance(wb)
-    _check_guidance(
-        g,
-        "1.1.1 exposure of vulnerable populations to heatwaves",
-        {guide: "days" for *_, guide in GROUPS},
-        "1.1.1 vulnerable",
-    )
-    rows = read_table(wb, VULNERABLE_SHEET, VULNERABLE_COLUMNS, "1.1.1 vulnerable")
-    idx = {c: i for i, c in enumerate(VULNERABLE_COLUMNS)}
-    obs = [
-        Observation(entity="WLD", period=f"{r[0]:04d}", value=float(r[idx[col]]), dims={"group": group})
-        for group, _, col, _ in GROUPS
-        for r in rows
-    ]
-    return obs, g
-
-
-def _vulnerable(files: dict[str, InputFile]) -> Result:
-    obs, g = parse_vulnerable(files[VULNERABLE.key].path.read_bytes())
-    years = sorted({o.period for o in obs})
-    return Result(
-        observations=obs,
-        vintage=VINTAGE,
-        year=str(g.report_year),
-        date_published=g.published.isoformat(),
-        steps=[
-            f"Read the sheet {VULNERABLE_SHEET!r} of the indicator 1.1.1 (vulnerable populations) workbook of the "
-            f"Lancet Countdown {g.report_year} report, {years[0]}–{years[-1]}: the average heatwave days per person of "
-            "adults over 65 (exposure_average_65) and of infants under one year old (exposure_average_infants), in "
-            "days as the guidance sheet states, published as in the workbook.",
-            "Total person-days are not published. The over-75 columns are not published either: the guidance "
-            "sheet's column table does not describe them, and they read 0 in every year before 2000, when the "
-            "over-65 values do not.",
         ],
     )
 
@@ -883,41 +822,6 @@ def transforms(paths: Paths) -> list[Transform]:
             run=_work_per_worker,
             module_file=here,
             validation=Validation(min_rows=35 * 200, value_range=(0.0, 3000.0)),
-        ),
-        Transform(
-            spec=Spec(
-                id="heat.lancet-2025.heatwave-days-vulnerable",
-                title="Heatwave days per person for adults over 65 and infants, world",
-                description="Heatwave days that adults over 65 and infants under one year old were exposed to on "
-                "average each year worldwide, 1980–2024, from the Lancet Countdown (indicator 1.1.1). These are "
-                "heatwaves of any cause as observed in ERA5; the days are not attributed to climate change.",
-                kind="series",
-                unit=Unit(code="days", label="days per person", short="days"),
-                display=Display(decimals=1),
-                dimensions=(
-                    Dimension(
-                        id="group",
-                        label="Group",
-                        values=[DimensionValue(id=s, label=label) for s, label, *_ in GROUPS],
-                    ),
-                ),
-                scope=Scope(
-                    geography="World",
-                    basis="A heatwave is at least two consecutive days when both minimum and maximum temperature "
-                    "exceed the local 1986–2005 95th percentile; the report's key finding compares each year with "
-                    "the 1986–2005 average. Each value is the group's heatwave person-days over its population, "
-                    "from ERA5 temperatures, hybrid gridded demographic data and WorldPop age structure. The "
-                    "producer warns that the two population sources may make values before and after 2000 "
-                    "inconsistent.",
-                ),
-                geo_coverage="global-only",
-                headline_entity="WLD",
-                headline_dims=(("group", "over-65"),),
-            ),
-            inputs=(VULNERABLE,),
-            run=_vulnerable,
-            module_file=here,
-            validation=Validation(min_rows=2 * 45, value_range=(0.0, 366.0)),
         ),
         Transform(
             spec=Spec(

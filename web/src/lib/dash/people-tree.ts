@@ -27,8 +27,10 @@ const HOTTEST = "extremes.igcc-2025.txx-land";
 const RAIN = "rain.lancet-2025.extreme-events";
 const DROUGHT = "drought.lancet-2025.land-share";
 const HEATWAVE = "heat.lancet-2026.heatwave-days-global";
-const VULNERABLE = "heat.lancet-2025.heatwave-days-vulnerable";
+const VULNERABLE = "heat.lancet-2026.heatwave-days-vulnerable";
 const DEATHS = "heat.lancet-2026.deaths-global";
+/** The share of DEATHS the Lancet Countdown attributes to human-caused climate change (its model against a climate without it). */
+const DEATHS_CLIMATE = "heat.lancet-2026.deaths-climate-share";
 const LABOUR = "heat.lancet-2025.labour-hours-global";
 const CHILDREN = "lifetime.grant-2025.unprecedented-heatwaves";
 const DISPLACED = "displacement.idmc-gidd.weather-by-hazard";
@@ -55,6 +57,7 @@ const EFFIS = "burned-area.effis.europe-annual";
 export const ATTRIBUTED: { indicator: string; dims?: Record<string, string> }[] = [
   { indicator: HEATWAVE, dims: { scenario: "attributable" } },
   { indicator: HEATWAVE_HERE, dims: { scenario: "attributable" } },
+  { indicator: DEATHS_CLIMATE },
   { indicator: EXTREMES },
 ];
 
@@ -315,9 +318,28 @@ function deaths(): Built {
     headline: headline(DEATHS, "WLD"),
     sentence: `from heat worldwide in ${latestPeriod(DEATHS)}, as estimated by the Lancet Countdown from temperatures and death records. A model, not a count, and heat of any cause, not only the warming people caused.`,
     chart: area([{ key: "deaths", label: "Heat-related deaths", colour: WARM, points: points(DEATHS, "WLD") }], short, decimals, false),
-    drills: [{ label: "Work lost to heat", to: "labour" }, crossTo("Money for adapting", "zero:adapt-finance")],
+    drills: [{ label: "The share caused by the warming", to: "deaths-climate" }, { label: "Work lost to heat", to: "labour" }, crossTo("Money for adapting", "zero:adapt-finance")],
     credit: credit(DEATHS),
     indicators: [DEATHS],
+  };
+}
+
+function deathsClimate(): Built {
+  const { short, decimals } = u(DEATHS_CLIMATE);
+  const h = headline(DEATHS_CLIMATE, "WLD");
+  // The two series must cover the same years, so the share always reads against deaths the parent view shows.
+  if (latestPeriod(DEATHS_CLIMATE) !== latestPeriod(DEATHS)) throw new Error(`${DEATHS_CLIMATE} ends in ${latestPeriod(DEATHS_CLIMATE)}, ${DEATHS} in ${latestPeriod(DEATHS)}`);
+  return {
+    id: "deaths-climate",
+    parent: "deaths",
+    crumb: "Caused by the warming",
+    kicker: "Heat deaths caused by the warming",
+    headline: h,
+    sentence: `of heat-related deaths worldwide in ${h.period} that the Lancet Countdown attributes to human-caused climate change, comparing its model with a climate without the warming.`,
+    chart: line([{ key: "share", label: "Share of heat-related deaths caused by the warming", colour: WARM, points: points(DEATHS_CLIMATE, "WLD") }], short, decimals),
+    drills: [],
+    credit: credit(DEATHS_CLIMATE),
+    indicators: [DEATHS_CLIMATE],
   };
 }
 
@@ -779,6 +801,7 @@ const NODES: Record<string, () => Built> = {
   heatwaves,
   vulnerable,
   deaths,
+  "deaths-climate": deathsClimate,
   labour,
   children,
   displaced,
