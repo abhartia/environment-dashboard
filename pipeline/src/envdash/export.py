@@ -24,7 +24,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from envdash import canonical, geo_shapes
+from envdash import canonical, events, geo_shapes
 from envdash.build import IndicatorOutcome, build_key, build_one, export_path, lock_sha, write_build_record
 from envdash.models import (
     REDISTRIBUTABLE,
@@ -70,6 +70,7 @@ class BuildReport:
     outcomes: list[IndicatorOutcome] = field(default_factory=list)
     literature_errors: dict[str, str] = field(default_factory=dict)
     geo: geo_shapes.Outcome | None = None
+    events: events.Outcome | None = None
 
     @property
     def failed(self) -> list[IndicatorOutcome]:
@@ -77,7 +78,12 @@ class BuildReport:
 
     @property
     def ok(self) -> bool:
-        return not self.failed and not self.literature_errors and (self.geo is None or self.geo.state != "failed")
+        return (
+            not self.failed
+            and not self.literature_errors
+            and (self.geo is None or self.geo.state != "failed")
+            and (self.events is None or self.events.state != "failed")
+        )
 
 
 def _one_line(s: str) -> str:
@@ -318,5 +324,6 @@ def build_and_export(
     )
     canonical.write_if_changed(paths.data / "datapackage.json", canonical.dump_bytes(datapackage(paths, exported)))
     report.geo = geo_shapes.write(paths, registry, force=force)
+    report.events = events.write(paths, registry)
     write_sums(paths)
     return report

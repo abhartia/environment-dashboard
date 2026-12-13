@@ -20,8 +20,11 @@ def test_paths_and_components():
         "/data/v1/geo/world.topo.json",
         "/data/v1/geo/adm1/{entity}.topo.json",
         "/data/v1/geo/cckp-adm1-crosswalk.csv",
+        "/data/v1/events/feed.json",
     }
     for name in ("Catalog", "CatalogEntry", "Indicator", "Observation", "SourceList", "Status", "Source"):
+        assert name in doc["components"]["schemas"]
+    for name in ("EventFeed", "FeedEvent", "EventNews", "RegionalAssessment", "EventFeedPrivate"):
         assert name in doc["components"]["schemas"]
     for name in ("GeoIndex", "GeoFile", "GeoCountry", "TopoJsonTopology"):
         assert name in doc["components"]["schemas"]

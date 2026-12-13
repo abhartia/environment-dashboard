@@ -83,7 +83,7 @@
           "content_key": {
             "anyOf": [
               {
-                "enum": ["zip-members", "xlsx-members"],
+                "enum": ["zip-members", "xlsx-members", "per-feature-records"],
                 "type": "string"
               },
               {"type": "null"}
@@ -128,6 +128,14 @@
             "description": "content_key zip-members: a regex whose matches are removed from member names before fingerprinting, for producers that stamp the download date into every member name.",
             "title": "Member Name Ignore"
           },
+          "per_feature": {
+            "anyOf": [
+              {"$ref": "#/components/schemas/PerFeature"},
+              {"type": "null"}
+            ],
+            "default": null,
+            "description": "Fetch one URL per feature of other artifacts (see PerFeature); url stays null."
+          },
           "url": {
             "anyOf": [
               {"format": "uri", "maxLength": 2083, "minLength": 1, "type": "string"},
@@ -146,7 +154,7 @@
             "title": "Zip Member"
           }
         },
-        "required": ["id", "url", "format", "description", "access", "max_bytes", "discover", "content_key", "member_name_ignore", "zip_member"],
+        "required": ["id", "url", "format", "description", "access", "max_bytes", "discover", "content_key", "member_name_ignore", "zip_member", "per_feature"],
         "title": "Artifact",
         "type": "object"
       },
@@ -437,6 +445,335 @@
         },
         "required": ["decimals"],
         "title": "Display",
+        "type": "object"
+      },
+      "EventFeed": {
+        "additionalProperties": false,
+        "description": "data/v1/events/feed.json: the feed of extreme weather events, with where every field came from.",
+        "properties": {
+          "attribution": {
+            "description": "Credit lines of every open source the feed draws on.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Attribution",
+            "type": "array"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/FeedEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "licence_class": {
+            "enum": ["open", "share-alike", "noncommercial", "no-derivatives", "display-only", "excluded"],
+            "title": "Licence Class",
+            "type": "string"
+          },
+          "origins": {
+            "items": {
+              "$ref": "#/components/schemas/Origin"
+            },
+            "minItems": 1,
+            "title": "Origins",
+            "type": "array"
+          },
+          "private_sha256": {
+            "description": "sha256 of data-private/v1/events/studies.json (display-only study titles and IPCC quotes), which is read at build time and never served.",
+            "title": "Private Sha256",
+            "type": "string"
+          },
+          "processing": {
+            "items": {
+              "$ref": "#/components/schemas/ProcessingStep"
+            },
+            "minItems": 1,
+            "title": "Processing",
+            "type": "array"
+          },
+          "schema_version": {
+            "const": 1,
+            "default": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "since": {
+            "description": "The first date the feed's sources were asked for.",
+            "format": "date",
+            "title": "Since",
+            "type": "string"
+          }
+        },
+        "required": ["schema_version", "description", "since", "licence_class", "attribution", "origins", "processing", "private_sha256", "events"],
+        "title": "EventFeed",
+        "type": "object"
+      },
+      "EventFeedPrivate": {
+        "additionalProperties": false,
+        "description": "data-private/v1/events/studies.json: the feed's display-only parts.",
+        "properties": {
+          "origins": {
+            "items": {
+              "$ref": "#/components/schemas/Origin"
+            },
+            "minItems": 1,
+            "title": "Origins",
+            "type": "array"
+          },
+          "schema_version": {
+            "const": 1,
+            "default": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "statements": {
+            "items": {
+              "$ref": "#/components/schemas/FeedStatement"
+            },
+            "title": "Statements",
+            "type": "array"
+          },
+          "studies": {
+            "items": {
+              "$ref": "#/components/schemas/FeedStudy"
+            },
+            "title": "Studies",
+            "type": "array"
+          }
+        },
+        "required": ["schema_version", "origins", "studies", "statements"],
+        "title": "EventFeedPrivate",
+        "type": "object"
+      },
+      "EventNews": {
+        "additionalProperties": false,
+        "description": "One news article the Europe Media Monitor matched to a GDACS event, as GDACS serves it. The headline belongs to\nits outlet and is shown only as the text of a link to the article.",
+        "properties": {
+          "outlet": {
+            "description": "The outlet's short name in the Europe Media Monitor (e.g. indiatoday).",
+            "title": "Outlet",
+            "type": "string"
+          },
+          "published": {
+            "description": "Publication time as GDACS gives it (ISO 8601, no time zone).",
+            "title": "Published",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": ["published", "outlet", "title", "url"],
+        "title": "EventNews",
+        "type": "object"
+      },
+      "FeedEvent": {
+        "additionalProperties": false,
+        "description": "One event: a GDACS orange or red alert (kind gdacs), or an event only a World Weather Attribution study covers\n(kind study). A study's title and link are display-only and live in the private file, keyed by study_ids.",
+        "properties": {
+          "alert": {
+            "anyOf": [
+              {
+                "enum": ["Orange", "Red"],
+                "type": "string"
+              },
+              {"type": "null"}
+            ],
+            "description": "GDACS's alert level; null for a study.",
+            "title": "Alert"
+          },
+          "countries": {
+            "description": "GDACS's affected countries, or the study's (sorted).",
+            "items": {
+              "type": "string"
+            },
+            "title": "Countries",
+            "type": "array"
+          },
+          "end": {
+            "anyOf": [
+              {"format": "date", "type": "string"},
+              {"type": "null"}
+            ],
+            "description": "GDACS's last date of the event so far; null for a study.",
+            "title": "End"
+          },
+          "hazard": {
+            "enum": ["flood", "heavy-rain", "storm", "tropical-cyclone", "drought", "wildfire", "heat", "marine-heat"],
+            "title": "Hazard",
+            "type": "string"
+          },
+          "id": {
+            "description": "\"gdacs-<eventtype>-<eventid>\" or \"wwa-<post id>\".",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": ["gdacs", "study"],
+            "title": "Kind",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {"type": "string"},
+              {"type": "null"}
+            ],
+            "description": "GDACS's name for the event (e.g. POLO-26), or null.",
+            "title": "Name"
+          },
+          "news": {
+            "description": "The most recent matched news, newest first (at most NEWS_SHOWN).",
+            "items": {
+              "$ref": "#/components/schemas/EventNews"
+            },
+            "title": "News",
+            "type": "array"
+          },
+          "news_total": {
+            "description": "How many distinct articles GDACS matched to the event.",
+            "minimum": 0,
+            "title": "News Total",
+            "type": "integer"
+          },
+          "origins": {
+            "description": "The snapshots this event's fields were read from.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Origins",
+            "type": "array"
+          },
+          "place": {
+            "anyOf": [
+              {"type": "string"},
+              {"type": "null"}
+            ],
+            "description": "For a study: the place in the study's words; null for GDACS.",
+            "title": "Place"
+          },
+          "point": {
+            "anyOf": [
+              {"items": {"type": "number"}, "type": "array"},
+              {"type": "null"}
+            ],
+            "description": "[longitude, latitude] GDACS places the event at; null for a study.",
+            "title": "Point"
+          },
+          "published": {
+            "anyOf": [
+              {"format": "date", "type": "string"},
+              {"type": "null"}
+            ],
+            "description": "For a study: the date WWA published it; null for GDACS.",
+            "title": "Published"
+          },
+          "regional": {
+            "anyOf": [
+              {"$ref": "#/components/schemas/RegionalAssessment"},
+              {"type": "null"}
+            ],
+            "description": "The IPCC's assessment for the AR6 land region the point lies in, for floods (heavy rain) and droughts; null for other hazards, for studies, and for a point outside every inhabited land region."
+          },
+          "report_url": {
+            "anyOf": [
+              {"format": "uri", "maxLength": 2083, "minLength": 1, "type": "string"},
+              {"type": "null"}
+            ],
+            "description": "The event's GDACS report page; null for a study.",
+            "title": "Report Url"
+          },
+          "start": {
+            "anyOf": [
+              {"format": "date", "type": "string"},
+              {"type": "null"}
+            ],
+            "description": "GDACS's first date of the event; null for a study.",
+            "title": "Start"
+          },
+          "study_ids": {
+            "description": "World Weather Attribution posts that study the event.",
+            "items": {
+              "type": "integer"
+            },
+            "title": "Study Ids",
+            "type": "array"
+          },
+          "title": {
+            "description": "GDACS's title (e.g. Tropical Cyclone POLO-26), or the hazard and place of a study.",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": ["id", "kind", "hazard", "name", "title", "start", "end", "published", "alert", "countries", "place", "point", "report_url", "regional", "news", "news_total", "study_ids", "origins"],
+        "title": "FeedEvent",
+        "type": "object"
+      },
+      "FeedStatement": {
+        "additionalProperties": false,
+        "description": "An IPCC statement quoted verbatim (display-only). A footnote marker is written ^n.",
+        "properties": {
+          "hazard": {
+            "enum": ["flood", "heavy-rain", "storm", "tropical-cyclone", "drought", "wildfire", "heat", "marine-heat"],
+            "title": "Hazard",
+            "type": "string"
+          },
+          "page_pdf": {
+            "title": "Page Pdf",
+            "type": "integer"
+          },
+          "paragraph": {
+            "title": "Paragraph",
+            "type": "string"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          }
+        },
+        "required": ["hazard", "paragraph", "page_pdf", "quote"],
+        "title": "FeedStatement",
+        "type": "object"
+      },
+      "FeedStudy": {
+        "additionalProperties": false,
+        "description": "A World Weather Attribution study, display-only: shown as a link titled with WWA's own title.",
+        "properties": {
+          "post": {
+            "title": "Post",
+            "type": "integer"
+          },
+          "published": {
+            "format": "date",
+            "title": "Published",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": ["post", "title", "url", "published"],
+        "title": "FeedStudy",
         "type": "object"
       },
       "GeoCountry": {
@@ -1441,6 +1778,37 @@
         "title": "Origin",
         "type": "object"
       },
+      "PerFeature": {
+        "additionalProperties": false,
+        "description": "One request for each feature of other artifacts of the same source, for producers that serve a list of\nrecords and one more file per record (GDACS's news for each event). The snapshot is one JSON document\n(envdash/perfeature.py): for each request, its URL, HTTP status, the sha256 of the body and the body itself,\nverbatim, so every record's bytes stay checkable.",
+        "properties": {
+          "from_artifacts": {
+            "description": "Artifacts of this source holding GeoJSON FeatureCollections, fetched earlier.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "From Artifacts",
+            "type": "array"
+          },
+          "pause_seconds": {
+            "default": 0.5,
+            "description": "Wait between requests, to be polite.",
+            "maximum": 10,
+            "minimum": 0,
+            "title": "Pause Seconds",
+            "type": "number"
+          },
+          "url": {
+            "description": "URL template; {name} is filled from each feature's properties.",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": ["from_artifacts", "url", "pause_seconds"],
+        "title": "PerFeature",
+        "type": "object"
+      },
       "Person": {
         "additionalProperties": false,
         "properties": {
@@ -1618,6 +1986,41 @@
         },
         "required": ["document", "locator", "quote"],
         "title": "PublishedValueRef",
+        "type": "object"
+      },
+      "RegionalAssessment": {
+        "additionalProperties": false,
+        "description": "The IPCC's assessment (AR6 WGI Figure SPM.3, 1950s to the present) for the AR6 reference region the event's\npoint lies in, for the kind of extreme the event is.",
+        "properties": {
+          "change": {
+            "enum": ["increase", "decrease", "low-agreement", "limited-data"],
+            "title": "Change",
+            "type": "string"
+          },
+          "confidence": {
+            "description": "Confidence in a human contribution to the change.",
+            "enum": ["high", "medium", "low-agreement", "low-evidence"],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "extreme": {
+            "enum": ["hot", "heavy-rain", "drought"],
+            "title": "Extreme",
+            "type": "string"
+          },
+          "region": {
+            "description": "AR6 reference region acronym, e.g. SAS.",
+            "title": "Region",
+            "type": "string"
+          },
+          "region_name": {
+            "description": "Its name as the region file writes it, e.g. S.Asia.",
+            "title": "Region Name",
+            "type": "string"
+          }
+        },
+        "required": ["region", "region_name", "extreme", "change", "confidence"],
+        "title": "RegionalAssessment",
         "type": "object"
       },
       "Scope": {
@@ -2022,6 +2425,25 @@
         },
         "summary": "Every published indicator, without its observations",
         "tags": ["data"]
+      }
+    },
+    "/data/v1/events/feed.json": {
+      "get": {
+        "operationId": "getEventFeed",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventFeed"
+                }
+              }
+            },
+            "description": "The feed."
+          }
+        },
+        "summary": "Extreme weather events since December 2025 (GDACS alerts and studied events), with matched news and the IPCC's regional assessment, and every field's origins",
+        "tags": ["events"]
       }
     },
     "/data/v1/geo/adm1/{entity}.topo.json": {

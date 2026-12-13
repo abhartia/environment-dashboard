@@ -1,0 +1,101 @@
+{
+ "title": "Sources for a feed of recent extreme weather events, with news links and what the science says about climate change's part in each",
+ "researched_on": "2026-12-13",
+ "need": "A list of recent floods, storms, droughts, fires and heatwaves anywhere in the world, each with links to news reports and an explanation of the link to climate change drawn from a primary scientific source. Event records go into public JSON, so the event source must be open. The explanation must come from the attribution study of that event where one exists, and otherwise from the IPCC's assessment for that kind of extreme and that region, never from our own judgement.",
+ "candidates": [
+  {
+   "rank": 1,
+   "name": "GDACS",
+   "producer": "Global Disaster Alert and Coordination System: UN OCHA, UNOSAT and the European Commission's Joint Research Centre (which runs the site and the API)",
+   "landing_url": "https://www.gdacs.org/",
+   "file_urls": [
+    "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=FL&alertlevel=Orange;Red&fromDate=2025-12-01&pagesize=100",
+    "https://www.gdacs.org/gdacsapi/api/emm/getemmnewsbykey?eventtype=FL&eventid=1104124"
+   ],
+   "licence_name": "CC BY 4.0 (European Commission reuse policy)",
+   "licence_terms_url": "https://commission.europa.eu/legal-notice_en",
+   "licence_quote": "Unless otherwise indicated (e.g. in individual copyright notices), content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence",
+   "fetched_on": "2026-12-13",
+   "proposed_licence_class": "open",
+   "granularity": "One record per event: type, GDACS id, name, alert level, start and end dates, affected countries (ISO3), a centroid point and a report link. News: the Europe Media Monitor's matches for each event (outlet, date, headline, link; no article text).",
+   "caveats": [
+    "GDACS's own terms page states no licence; its Copyright link goes to the Commission legal notice quoted above.",
+    "Alert levels estimate the potential need for international help (hazard and the people exposed), not the size of the weather itself.",
+    "Floods come from GloFAS river-flow forecasts, so flash and urban floods can be missing. Heatwaves are not covered.",
+    "Headlines belong to their outlets: they are not mirrored (mirror_raw false) and appear only as link text.",
+    "The news API answers 404 for an event with no matched news, with a body holding a changing trace id; the fetch records the 404 with an empty body."
+   ],
+   "recommendation": "Use, as the event list and the news links."
+  },
+  {
+   "rank": 2,
+   "name": "World Weather Attribution",
+   "producer": "World Weather Attribution (Imperial College London, KNMI, Red Cross Red Crescent Climate Centre and partners)",
+   "landing_url": "https://www.worldweatherattribution.org/analyses/",
+   "file_urls": [
+    "https://www.worldweatherattribution.org/wp-json/wp/v2/posts?per_page=100&after=2025-12-01T00:00:00&_fields=id,date,modified,link,title,categories",
+    "https://www.worldweatherattribution.org/wp-json/wp/v2/categories?per_page=100&_fields=id,name"
+   ],
+   "licence_name": "No licence stated (linking permitted)",
+   "licence_terms_url": "https://www.worldweatherattribution.org/about-this-site/",
+   "licence_quote": "You are permitted to link to any pages on this website",
+   "fetched_on": "2026-12-13",
+   "proposed_licence_class": "display-only",
+   "granularity": "One post per study: id, date, link, title (WWA writes its main finding as the title), categories. 25 posts since 1 December 2025.",
+   "caveats": [
+    "No Creative Commons notice on any page, the RSS feed or the WordPress API, so titles and links stay in data-private and the server-rendered page.",
+    "WWA's data does not say which GDACS event a study covers; a person records that in pipeline/events/wwa.yaml and the build stops on any post without a decision."
+   ],
+   "recommendation": "Use, display-only, as the event's attribution study where one exists."
+  },
+  {
+   "rank": 3,
+   "name": "IPCC AR6 reference regions",
+   "producer": "Santander Meteorology Group (University of Cantabria, CSIC) for the IPCC WGI Atlas (Iturbide and others, 2020)",
+   "landing_url": "https://github.com/SantanderMetGroup/ATLAS/tree/devel/reference-regions",
+   "file_urls": [
+    "https://raw.githubusercontent.com/SantanderMetGroup/ATLAS/578a69b3e5a4ea3f28cee38a6470e3f65c8552e0/reference-regions/WGI-reference-regions-v4/IPCC-WGI-reference-regions-v4_coordinates.csv"
+   ],
+   "licence_name": "CC BY 4.0",
+   "licence_terms_url": "https://raw.githubusercontent.com/SantanderMetGroup/ATLAS/devel/LICENSE.md",
+   "licence_quote": "All code, notebooks and datasets (with the CORDEX exceptions below) in this repository are made available under the **[Creative Commons Attribution license, CC BY 4.0]",
+   "fetched_on": "2026-12-13",
+   "proposed_licence_class": "open",
+   "granularity": "58 regions (46 on land) as vertex lists in longitude and latitude.",
+   "caveats": [
+    "Places a GDACS event's centroid in the region whose observed change and confidence in human influence IPCC AR6 Figure SPM.3 assesses (already registered as ipcc-ar6-wg1-spm3).",
+    "SPM.3 lists Pacific Small Islands (PAC), which has no outline in the file; no event is placed there.",
+    "A centroid outside every land region (small islands, coasts) gets no regional assessment, and the page says so."
+   ],
+   "recommendation": "Use, to match events to SPM.3 regions."
+  },
+  {
+   "rank": 4,
+   "name": "ReliefWeb API (disasters and reports)",
+   "producer": "UN OCHA",
+   "landing_url": "https://apidoc.reliefweb.int/",
+   "file_urls": [
+    "https://api.reliefweb.int/v2/disasters"
+   ],
+   "fetched_on": "2026-12-13",
+   "caveats": [
+    "Answers 403 without an approved appname, which OCHA issues on request. Not registered; could add humanitarian situation reports once the owner requests one."
+   ],
+   "recommendation": "Deferred until an appname is approved."
+  },
+  {
+   "rank": 5,
+   "name": "EM-DAT",
+   "producer": "CRED, UCLouvain",
+   "landing_url": "https://www.emdat.be/",
+   "caveats": [
+    "Already rejected in docs/sources.md: the terms forbid distributing a substantial part of the database and building derivative databases."
+   ],
+   "recommendation": "Not used."
+  }
+ ],
+ "open_questions": [
+  "GDACS has no heatwaves; heat events appear only when WWA has studied them.",
+  "Each new WWA post needs a person to record its decision in pipeline/events/wwa.yaml before the weekly build passes."
+ ]
+}

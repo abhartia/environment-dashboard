@@ -62,7 +62,7 @@ export type Artifact = {
      *
      * For files rebuilt on every request (a zip generated per download): zip-members fingerprints the sorted member names and the sha256 of each member's bytes, ignoring zip timestamps, order and compression; xlsx-members does the same for a workbook, leaving out docProps/core.xml (the creator and the time the workbook was generated). A fetch whose fingerprint equals the current snapshot's keeps that snapshot (no new vintage); the manifest records both the raw sha256 and this content_sha256.
      */
-    content_key: 'zip-members' | 'xlsx-members' | null;
+    content_key: 'zip-members' | 'xlsx-members' | 'per-feature-records' | null;
     /**
      * Description
      */
@@ -91,6 +91,10 @@ export type Artifact = {
      * content_key zip-members: a regex whose matches are removed from member names before fingerprinting, for producers that stamp the download date into every member name.
      */
     member_name_ignore: string | null;
+    /**
+     * Fetch one URL per feature of other artifacts (see PerFeature); url stays null.
+     */
+    per_feature: PerFeature | null;
     /**
      * Url
      *
@@ -331,6 +335,268 @@ export type Display = {
      * Decimals
      */
     decimals: number;
+};
+
+/**
+ * EventFeed
+ *
+ * data/v1/events/feed.json: the feed of extreme weather events, with where every field came from.
+ */
+export type EventFeed = {
+    /**
+     * Attribution
+     *
+     * Credit lines of every open source the feed draws on.
+     */
+    attribution: Array<string>;
+    /**
+     * Description
+     */
+    description: string;
+    /**
+     * Events
+     */
+    events: Array<FeedEvent>;
+    /**
+     * Licence Class
+     */
+    licence_class: 'open' | 'share-alike' | 'noncommercial' | 'no-derivatives' | 'display-only' | 'excluded';
+    /**
+     * Origins
+     */
+    origins: Array<Origin>;
+    /**
+     * Private Sha256
+     *
+     * sha256 of data-private/v1/events/studies.json (display-only study titles and IPCC quotes), which is read at build time and never served.
+     */
+    private_sha256: string;
+    /**
+     * Processing
+     */
+    processing: Array<ProcessingStep>;
+    /**
+     * Schema Version
+     */
+    schema_version: 1;
+    /**
+     * Since
+     *
+     * The first date the feed's sources were asked for.
+     */
+    since: string;
+};
+
+/**
+ * EventFeedPrivate
+ *
+ * data-private/v1/events/studies.json: the feed's display-only parts.
+ */
+export type EventFeedPrivate = {
+    /**
+     * Origins
+     */
+    origins: Array<Origin>;
+    /**
+     * Schema Version
+     */
+    schema_version: 1;
+    /**
+     * Statements
+     */
+    statements: Array<FeedStatement>;
+    /**
+     * Studies
+     */
+    studies: Array<FeedStudy>;
+};
+
+/**
+ * EventNews
+ *
+ * One news article the Europe Media Monitor matched to a GDACS event, as GDACS serves it. The headline belongs to
+ * its outlet and is shown only as the text of a link to the article.
+ */
+export type EventNews = {
+    /**
+     * Outlet
+     *
+     * The outlet's short name in the Europe Media Monitor (e.g. indiatoday).
+     */
+    outlet: string;
+    /**
+     * Published
+     *
+     * Publication time as GDACS gives it (ISO 8601, no time zone).
+     */
+    published: string;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Url
+     */
+    url: string;
+};
+
+/**
+ * FeedEvent
+ *
+ * One event: a GDACS orange or red alert (kind gdacs), or an event only a World Weather Attribution study covers
+ * (kind study). A study's title and link are display-only and live in the private file, keyed by study_ids.
+ */
+export type FeedEvent = {
+    /**
+     * Alert
+     *
+     * GDACS's alert level; null for a study.
+     */
+    alert: 'Orange' | 'Red' | null;
+    /**
+     * Countries
+     *
+     * GDACS's affected countries, or the study's (sorted).
+     */
+    countries: Array<string>;
+    /**
+     * End
+     *
+     * GDACS's last date of the event so far; null for a study.
+     */
+    end: string | null;
+    /**
+     * Hazard
+     */
+    hazard: 'flood' | 'heavy-rain' | 'storm' | 'tropical-cyclone' | 'drought' | 'wildfire' | 'heat' | 'marine-heat';
+    /**
+     * Id
+     *
+     * "gdacs-<eventtype>-<eventid>" or "wwa-<post id>".
+     */
+    id: string;
+    /**
+     * Kind
+     */
+    kind: 'gdacs' | 'study';
+    /**
+     * Name
+     *
+     * GDACS's name for the event (e.g. POLO-26), or null.
+     */
+    name: string | null;
+    /**
+     * News
+     *
+     * The most recent matched news, newest first (at most NEWS_SHOWN).
+     */
+    news: Array<EventNews>;
+    /**
+     * News Total
+     *
+     * How many distinct articles GDACS matched to the event.
+     */
+    news_total: number;
+    /**
+     * Origins
+     *
+     * The snapshots this event's fields were read from.
+     */
+    origins: Array<string>;
+    /**
+     * Place
+     *
+     * For a study: the place in the study's words; null for GDACS.
+     */
+    place: string | null;
+    /**
+     * Point
+     *
+     * [longitude, latitude] GDACS places the event at; null for a study.
+     */
+    point: Array<number> | null;
+    /**
+     * Published
+     *
+     * For a study: the date WWA published it; null for GDACS.
+     */
+    published: string | null;
+    /**
+     * The IPCC's assessment for the AR6 land region the point lies in, for floods (heavy rain) and droughts; null for other hazards, for studies, and for a point outside every inhabited land region.
+     */
+    regional: RegionalAssessment | null;
+    /**
+     * Report Url
+     *
+     * The event's GDACS report page; null for a study.
+     */
+    report_url: string | null;
+    /**
+     * Start
+     *
+     * GDACS's first date of the event; null for a study.
+     */
+    start: string | null;
+    /**
+     * Study Ids
+     *
+     * World Weather Attribution posts that study the event.
+     */
+    study_ids: Array<number>;
+    /**
+     * Title
+     *
+     * GDACS's title (e.g. Tropical Cyclone POLO-26), or the hazard and place of a study.
+     */
+    title: string;
+};
+
+/**
+ * FeedStatement
+ *
+ * An IPCC statement quoted verbatim (display-only). A footnote marker is written ^n.
+ */
+export type FeedStatement = {
+    /**
+     * Hazard
+     */
+    hazard: 'flood' | 'heavy-rain' | 'storm' | 'tropical-cyclone' | 'drought' | 'wildfire' | 'heat' | 'marine-heat';
+    /**
+     * Page Pdf
+     */
+    page_pdf: number;
+    /**
+     * Paragraph
+     */
+    paragraph: string;
+    /**
+     * Quote
+     */
+    quote: string;
+};
+
+/**
+ * FeedStudy
+ *
+ * A World Weather Attribution study, display-only: shown as a link titled with WWA's own title.
+ */
+export type FeedStudy = {
+    /**
+     * Post
+     */
+    post: number;
+    /**
+     * Published
+     */
+    published: string;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Url
+     */
+    url: string;
 };
 
 /**
@@ -1059,6 +1325,35 @@ export type Origin = {
 };
 
 /**
+ * PerFeature
+ *
+ * One request for each feature of other artifacts of the same source, for producers that serve a list of
+ * records and one more file per record (GDACS's news for each event). The snapshot is one JSON document
+ * (envdash/perfeature.py): for each request, its URL, HTTP status, the sha256 of the body and the body itself,
+ * verbatim, so every record's bytes stay checkable.
+ */
+export type PerFeature = {
+    /**
+     * From Artifacts
+     *
+     * Artifacts of this source holding GeoJSON FeatureCollections, fetched earlier.
+     */
+    from_artifacts: Array<string>;
+    /**
+     * Pause Seconds
+     *
+     * Wait between requests, to be polite.
+     */
+    pause_seconds: number;
+    /**
+     * Url
+     *
+     * URL template; {name} is filled from each feature's properties.
+     */
+    url: string;
+};
+
+/**
  * Person
  */
 export type Person = {
@@ -1200,6 +1495,41 @@ export type PublishedValueRef = {
      * Verbatim text the value is taken from.
      */
     quote: string;
+};
+
+/**
+ * RegionalAssessment
+ *
+ * The IPCC's assessment (AR6 WGI Figure SPM.3, 1950s to the present) for the AR6 reference region the event's
+ * point lies in, for the kind of extreme the event is.
+ */
+export type RegionalAssessment = {
+    /**
+     * Change
+     */
+    change: 'increase' | 'decrease' | 'low-agreement' | 'limited-data';
+    /**
+     * Confidence
+     *
+     * Confidence in a human contribution to the change.
+     */
+    confidence: 'high' | 'medium' | 'low-agreement' | 'low-evidence';
+    /**
+     * Extreme
+     */
+    extreme: 'hot' | 'heavy-rain' | 'drought';
+    /**
+     * Region
+     *
+     * AR6 reference region acronym, e.g. SAS.
+     */
+    region: string;
+    /**
+     * Region Name
+     *
+     * Its name as the region file writes it, e.g. S.Asia.
+     */
+    region_name: string;
 };
 
 /**
@@ -1458,6 +1788,22 @@ export type GetCatalogResponses = {
 };
 
 export type GetCatalogResponse = GetCatalogResponses[keyof GetCatalogResponses];
+
+export type GetEventFeedData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/data/v1/events/feed.json';
+};
+
+export type GetEventFeedResponses = {
+    /**
+     * The feed.
+     */
+    200: EventFeed;
+};
+
+export type GetEventFeedResponse = GetEventFeedResponses[keyof GetEventFeedResponses];
 
 export type GetRegionShapesData = {
     body?: never;

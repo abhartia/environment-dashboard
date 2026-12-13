@@ -265,7 +265,20 @@ ArtifactFormat = Literal[
 ]
 """A shapefile's parts are separate artifacts: shp (geometry), shx (its index) and dbf (the attribute table); its .prj
 (coordinate system, WKT) and .cpg (code page) are plain text, so txt."""
-ContentKey = Literal["zip-members", "xlsx-members"]
+ContentKey = Literal["zip-members", "xlsx-members", "per-feature-records"]
+
+
+class PerFeature(Strict):
+    """One request for each feature of other artifacts of the same source, for producers that serve a list of
+    records and one more file per record (GDACS's news for each event). The snapshot is one JSON document
+    (envdash/perfeature.py): for each request, its URL, HTTP status, the sha256 of the body and the body itself,
+    verbatim, so every record's bytes stay checkable."""
+
+    from_artifacts: list[str] = Field(
+        min_length=1, description="Artifacts of this source holding GeoJSON FeatureCollections, fetched earlier."
+    )
+    url: str = Field(description="URL template; {name} is filled from each feature's properties.")
+    pause_seconds: float = Field(default=0.5, ge=0, le=10, description="Wait between requests, to be polite.")
 
 
 class Artifact(Strict):
@@ -301,9 +314,24 @@ class Artifact(Strict):
         "for zips far larger than the one file needed. `format` and `max_bytes` are the member's. The snapshot is the "
         "member's bytes (CRC-32 checked); its manifest records the zip's URL and this member name.",
     )
+    per_feature: PerFeature | None = Field(
+        default=None,
+        description="Fetch one URL per feature of other artifacts (see PerFeature); url stays null.",
+    )
 
     @model_validator(mode="after")
     def _consistent(self) -> Artifact:
+        if self.per_feature is not None:
+            if self.url is not None or self.discover is not None or self.zip_member is not None:
+                raise ValueError(
+                    f"artifact {self.id}: per_feature builds its own URLs; set no url, discover or zip_member"
+                )
+            if self.format != "json":
+                raise ValueError(f"artifact {self.id}: per_feature writes a json document")
+        if self.content_key == "per-feature-records" and self.per_feature is None:
+            raise ValueError(f"artifact {self.id}: content_key per-feature-records applies only to per_feature")
+        if self.per_feature is not None and self.content_key not in (None, "per-feature-records"):
+            raise ValueError(f"artifact {self.id}: a per_feature artifact takes content_key per-feature-records")
         if self.url is not None and self.discover is not None:
             raise ValueError(f"artifact {self.id}: set url or discover, not both")
         if self.content_key == "zip-members" and self.format != "zip":
@@ -362,8 +390,18 @@ class Source(Strict):
     def _consistent(self) -> Source:
         if self.licence_class in {"no-derivatives", "display-only", "excluded"} and self.obligations.mirror_raw:
             raise ValueError(f"{self.id}: class {self.licence_class} cannot have mirror_raw=true")
-        if self.acquisition == "automatic" and any(a.url is None and a.discover is None for a in self.artifacts):
-            raise ValueError(f"{self.id}: automatic sources need a url (or discover) on every artifact")
+        if self.acquisition == "automatic" and any(
+            a.url is None and a.discover is None and a.per_feature is None for a in self.artifacts
+        ):
+            raise ValueError(f"{self.id}: automatic sources need a url (or discover, or per_feature) on every artifact")
+        ids = [a.id for a in self.artifacts]
+        for i, a in enumerate(self.artifacts):
+            if a.per_feature is not None:
+                for list_id in a.per_feature.from_artifacts:
+                    if list_id not in ids[:i]:
+                        raise ValueError(
+                            f"{self.id}: {a.id} reads {list_id}, which must be an artifact listed before it"
+                        )
         return self
 
 
@@ -1016,3 +1054,103 @@ class LiteratureValue(Strict):
         if self.value_text not in self.quote:
             raise ValueError(f"{self.id}: value_text {self.value_text!r} is not part of the quote")
         return self
+
+
+# --- the extreme weather feed (data/v1/events/feed.json; envdash/events.py) ---------------------------------------
+
+Hazard = Literal["flood", "heavy-rain", "storm", "tropical-cyclone", "drought", "wildfire", "heat", "marine-heat"]
+AlertLevel = Literal["Orange", "Red"]
+RegionalChange = Literal["increase", "decrease", "low-agreement", "limited-data"]
+RegionalConfidence = Literal["high", "medium", "low-agreement", "low-evidence"]
+
+
+class EventNews(Strict):
+    """One news article the Europe Media Monitor matched to a GDACS event, as GDACS serves it. The headline belongs to
+    its outlet and is shown only as the text of a link to the article."""
+
+    published: str = Field(description="Publication time as GDACS gives it (ISO 8601, no time zone).")
+    outlet: str = Field(description="The outlet's short name in the Europe Media Monitor (e.g. indiatoday).")
+    title: str
+    url: HttpUrl
+
+
+class RegionalAssessment(Strict):
+    """The IPCC's assessment (AR6 WGI Figure SPM.3, 1950s to the present) for the AR6 reference region the event's
+    point lies in, for the kind of extreme the event is."""
+
+    region: str = Field(description="AR6 reference region acronym, e.g. SAS.")
+    region_name: str = Field(description="Its name as the region file writes it, e.g. S.Asia.")
+    extreme: Literal["hot", "heavy-rain", "drought"]
+    change: RegionalChange
+    confidence: RegionalConfidence = Field(description="Confidence in a human contribution to the change.")
+
+
+class FeedEvent(Strict):
+    """One event: a GDACS orange or red alert (kind gdacs), or an event only a World Weather Attribution study covers
+    (kind study). A study's title and link are display-only and live in the private file, keyed by study_ids."""
+
+    id: str = Field(description='"gdacs-<eventtype>-<eventid>" or "wwa-<post id>".')
+    kind: Literal["gdacs", "study"]
+    hazard: Hazard
+    name: str | None = Field(description="GDACS's name for the event (e.g. POLO-26), or null.")
+    title: str = Field(description="GDACS's title (e.g. Tropical Cyclone POLO-26), or the hazard and place of a study.")
+    start: date | None = Field(description="GDACS's first date of the event; null for a study.")
+    end: date | None = Field(description="GDACS's last date of the event so far; null for a study.")
+    published: date | None = Field(description="For a study: the date WWA published it; null for GDACS.")
+    alert: AlertLevel | None = Field(description="GDACS's alert level; null for a study.")
+    countries: list[EntityCode] = Field(description="GDACS's affected countries, or the study's (sorted).")
+    place: str | None = Field(description="For a study: the place in the study's words; null for GDACS.")
+    point: list[float] | None = Field(description="[longitude, latitude] GDACS places the event at; null for a study.")
+    report_url: HttpUrl | None = Field(description="The event's GDACS report page; null for a study.")
+    regional: RegionalAssessment | None = Field(
+        description="The IPCC's assessment for the AR6 land region the point lies in, for floods (heavy rain) and "
+        "droughts; null for other hazards, for studies, and for a point outside every inhabited land region."
+    )
+    news: list[EventNews] = Field(description="The most recent matched news, newest first (at most NEWS_SHOWN).")
+    news_total: int = Field(ge=0, description="How many distinct articles GDACS matched to the event.")
+    study_ids: list[int] = Field(description="World Weather Attribution posts that study the event.")
+    origins: list[Sha256] = Field(description="The snapshots this event's fields were read from.")
+
+
+class EventFeed(Strict):
+    """data/v1/events/feed.json: the feed of extreme weather events, with where every field came from."""
+
+    schema_version: Literal[1] = SCHEMA_VERSION
+    description: str
+    since: date = Field(description="The first date the feed's sources were asked for.")
+    licence_class: LicenceClass
+    attribution: list[str] = Field(description="Credit lines of every open source the feed draws on.")
+    origins: list[Origin] = Field(min_length=1)
+    processing: list[ProcessingStep] = Field(min_length=1)
+    private_sha256: Sha256 = Field(
+        description="sha256 of data-private/v1/events/studies.json (display-only study titles and IPCC quotes), "
+        "which is read at build time and never served."
+    )
+    events: list[FeedEvent]
+
+
+class FeedStudy(Strict):
+    """A World Weather Attribution study, display-only: shown as a link titled with WWA's own title."""
+
+    post: int
+    title: str
+    url: HttpUrl
+    published: date
+
+
+class FeedStatement(Strict):
+    """An IPCC statement quoted verbatim (display-only). A footnote marker is written ^n."""
+
+    hazard: Hazard
+    paragraph: str
+    page_pdf: int
+    quote: str
+
+
+class EventFeedPrivate(Strict):
+    """data-private/v1/events/studies.json: the feed's display-only parts."""
+
+    schema_version: Literal[1] = SCHEMA_VERSION
+    origins: list[Origin] = Field(min_length=1)
+    studies: list[FeedStudy]
+    statements: list[FeedStatement]

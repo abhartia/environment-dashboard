@@ -14,6 +14,11 @@ xlsx-members: the same fingerprint of a workbook (an xlsx is a zip), without its
 properties, where a workbook built per request records the time it was built (CCKP's API stamps dcterms:created and
 dcterms:modified with the request time; every other member of two downloads 80 s apart was byte-identical). The
 sheets, shared strings, styles and the other properties all enter it.
+
+per-feature-records: for a per_feature document (envdash/perfeature.py), sha256 of the canonical JSON list of
+[url, status, body] for each response, where a body that is a JSON list has its items sorted by their canonical JSON.
+GDACS returns an event's news in a different order on each request (items with the same publication minute swap
+places); the items themselves, their count and every field still enter the fingerprint.
 """
 
 from __future__ import annotations
@@ -62,6 +67,20 @@ def zip_members_sha256(
     return canonical.sha256_bytes(listing.encode("utf-8"))
 
 
+def per_feature_records_sha256(data: bytes) -> str:
+    try:
+        doc = json.loads(data)
+        rows = []
+        for r in doc["responses"]:
+            body = json.loads(r["body"]) if r["body"] else None
+            if isinstance(body, list):
+                body = sorted(body, key=lambda x: canonical.dumps(x))
+            rows.append([r["url"], r["status"], body])
+    except (ValueError, KeyError, TypeError) as e:
+        raise ContentKeyError(f"not a per_feature document: {e}") from None
+    return canonical.sha256_bytes(canonical.dump_bytes(rows))
+
+
 def content_sha256(art: Artifact, data: bytes) -> str | None:
     """The artifact's content fingerprint of these bytes, or None when it declares no content_key."""
     if art.content_key is None:
@@ -70,4 +89,6 @@ def content_sha256(art: Artifact, data: bytes) -> str | None:
         return zip_members_sha256(data, art.member_name_ignore)
     if art.content_key == "xlsx-members":
         return zip_members_sha256(data, art.member_name_ignore, leave_out=frozenset({XLSX_CORE_PROPERTIES}))
+    if art.content_key == "per-feature-records":
+        return per_feature_records_sha256(data)
     raise ContentKeyError(f"unknown content_key {art.content_key!r}")

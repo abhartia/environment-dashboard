@@ -76,6 +76,19 @@ for (const f of files) {
   }
 }
 
+// The event feed's studies are display-only: their titles and links are rendered into /events, never served as data.
+const studiesPath = fileURLToPath(new URL("../../data-private/v1/events/studies.json", import.meta.url));
+const studyUrls = existsSync(studiesPath) ? JSON.parse(readFileSync(studiesPath, "utf8")).studies.map((s) => s.url) : [];
+if (!studyUrls.length) fail("data-private/v1/events/studies.json is missing or lists no studies");
+for (const f of files) {
+  const r = rel(f);
+  if (r.endsWith("studies.json")) fail(`${r}: the private event studies file is served`);
+  if (!r.endsWith(".json") && !r.endsWith(".csv")) continue;
+  const body = readFileSync(f, "utf8");
+  const leaked = studyUrls.find((u) => body.includes(u));
+  if (leaked) fail(`${r}: contains the display-only study link ${leaked}`);
+}
+
 // --- Every published dataset is on the dashboard -------------------------------------------
 // A dataset we may redistribute is published to be seen: each one must be shown by at least one dashboard view
 // (out/dash-data/<chapter>/<node>.json lists the indicators it draws). No-derivatives and display-only values never go
@@ -250,8 +263,9 @@ for (const f of files.filter((f) => f.endsWith(".html"))) {
   if (/(?:href|src)="[^"]*__next\.[^"]*"/.test(html)) fail(`${page} references an RSC payload file, which robots.txt blocks`);
   const markup = markupOf(html);
   const text = visibleText(markup);
-  // Producers' own words (licence terms, quoted statements) are shown verbatim in <blockquote>; voice rules apply to ours.
-  const ownText = visibleText(markup.replace(/<blockquote\b[\s\S]*?<\/blockquote>/gi, " "));
+  // Producers' own words (licence terms, quoted statements) are shown verbatim in <blockquote>, and the titles of
+  // other people's work (news headlines, study titles) in <cite>; voice rules apply to ours.
+  const ownText = visibleText(markup.replace(/<blockquote\b[\s\S]*?<\/blockquote>/gi, " ").replace(/<cite\b[\s\S]*?<\/cite>/gi, " "));
 
   for (const { re, why } of BANNED) if (re.test(ownText)) fail(`${page}: matches ${re} (${why})`);
   const imperative = ownText.match(IMPERATIVE);

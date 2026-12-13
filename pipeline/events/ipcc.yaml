@@ -1,0 +1,69 @@
+# What the IPCC (AR6 WGI Summary for Policymakers, 2021) says about each kind of event, quoted verbatim. Source
+# ipcc-ar6-wg1-spm, artifact spm-pdf, display-only: these quotes go only to data-private and the server-rendered
+# page. The build checks each quote against the text of the PDF page named (envdash/textmatch.py). A footnote
+# marker in the text is written "^15": the build drops the caret when it checks the quote, and the page shows the
+# number as a superscript.
+#
+# Each hazard of the feed (pipeline/events/wwa.yaml lists them) has one statement. Floods and heavy rain also show
+# the IPCC's assessment for the region they are in (Figure SPM.3, panel b), droughts panel c, heat panel a; see
+# envdash/events.py.
+statements:
+  heat:
+    paragraph: A.3.1
+    page: 8
+    quote: >-
+      It is virtually certain that hot extremes (including heatwaves) have become more frequent and more intense
+      across most land regions since the 1950s, while cold extremes (including cold waves) have become less frequent
+      and less severe, with high confidence that human-induced climate change is the main driver^14 of these changes.
+  marine-heat:
+    paragraph: A.3.1
+    page: 8
+    quote: >-
+      Marine heatwaves have approximately doubled in frequency since the 1980s (high confidence), and human influence
+      has very likely contributed to most of them since at least 2006.
+  flood:
+    paragraph: A.3.2
+    page: 8
+    quote: >-
+      The frequency and intensity of heavy precipitation events have increased since the 1950s over most land area
+      for which observational data are sufficient for trend analysis (high confidence), and human-induced climate
+      change is likely the main driver.
+  heavy-rain:
+    paragraph: A.3.2
+    page: 8
+    quote: >-
+      The frequency and intensity of heavy precipitation events have increased since the 1950s over most land area
+      for which observational data are sufficient for trend analysis (high confidence), and human-induced climate
+      change is likely the main driver.
+  storm:
+    paragraph: A.3.2
+    page: 8
+    quote: >-
+      The frequency and intensity of heavy precipitation events have increased since the 1950s over most land area
+      for which observational data are sufficient for trend analysis (high confidence), and human-induced climate
+      change is likely the main driver.
+  drought:
+    paragraph: A.3.2
+    page: 8
+    quote: >-
+      Human-induced climate change has contributed to increases in agricultural and ecological droughts^15 in some
+      regions due to increased land evapotranspiration^16 (medium confidence).
+  tropical-cyclone:
+    paragraph: A.3.4
+    page: 9
+    quote: >-
+      It is likely that the global proportion of major (Category 3–5) tropical cyclone occurrence has increased over
+      the last four decades, and it is very likely that the latitude where tropical cyclones in the western North
+      Pacific reach their peak intensity has shifted northward; these changes cannot be explained by internal
+      variability alone (medium confidence). There is low confidence in long-term (multi-decadal to centennial) trends
+      in the frequency of all-category tropical cyclones. Event attribution studies and physical understanding
+      indicate that human-induced climate change increases heavy precipitation associated with tropical cyclones
+      (high confidence), but data limitations inhibit clear detection of past trends on the global scale.
+  wildfire:
+    paragraph: A.3.5
+    page: 9
+    quote: >-
+      Human influence has likely increased the chance of compound extreme events^18 since the 1950s. This includes
+      increases in the frequency of concurrent heatwaves and droughts on the global scale (high confidence), fire
+      weather in some regions of all inhabited continents (medium confidence), and compound flooding in some
+      locations (medium confidence).

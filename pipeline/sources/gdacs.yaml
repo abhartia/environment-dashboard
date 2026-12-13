@@ -1,0 +1,117 @@
+# GDACS (Global Disaster Alert and Coordination System): its orange and red alerts for floods, tropical cyclones,
+# droughts and forest fires, and the news its Europe Media Monitor matched to each event.
+# Evidence: docs/research/sources-events-2026-12-13.json ("GDACS").
+# Checked 2026-12-13:
+#   - www.gdacs.org/About/termofuse.aspx -> 200. "GDACS specific Disclaimer and Terms of Use" describe the service
+#     (OCHA, UNOSAT, JRC, ECHO; notifications for cyclones are automatic and not reviewed before being issued) and
+#     state no licence of their own. Its "Copyright" link points to the European Commission's legal notice
+#     (commission.europa.eu/legal-notice_en#copyright-notice), quoted below: content owned by the EU is CC BY 4.0
+#     unless otherwise indicated. The site is run by the Commission's Joint Research Centre; nothing on the API marks
+#     the event records otherwise, so the class is open.
+#   - The event list API (gdacsapi/api/events/geteventlist/SEARCH) -> 200, application/json, a GeoJSON
+#     FeatureCollection with one feature per event: eventtype, eventid, episodeid, name, alertlevel (Green, Orange,
+#     Red), fromdate, todate, country, affectedcountries (iso3), a point (polygonlabel "Centroid"), source (GLOFAS,
+#     JTWC, NOAA, GDO, GWIS) and links to its report. No ETag. With alertlevel=Orange;Red and fromDate 2025-12-01 it
+#     returned 17 floods, 15 tropical cyclones, 7 droughts and 15 forest fires; pagesize is 100, and the build fails
+#     if any list fills a page, so a fuller list is never cut silently.
+#   - The news API (gdacsapi/api/emm/getemmnewsbykey?eventtype=..&eventid=..) -> 200, a JSON list of news items the
+#     JRC's Europe Media Monitor matched to the event: pubdate, source (the outlet's short name), link and title. The
+#     description field reads "Article content is not available. Please refer to the linked source". The headlines
+#     belong to their outlets: the site shows each only as the text of a link to the outlet's own article, never the
+#     article.
+#   - Alert levels are GDACS's estimate of the potential need for international help (hazard and the population
+#     exposed), not a measure of the weather itself. Floods come from GloFAS river-flow forecasts, so flash floods and
+#     urban floods can be missing; heatwaves are not covered at all.
+id: gdacs
+title: GDACS alerts for floods, tropical cyclones, droughts and forest fires, with matched news
+publisher: Global Disaster Alert and Coordination System (UN OCHA, UNOSAT and the European Commission's Joint Research Centre)
+landing_url: https://www.gdacs.org/
+description: >-
+  The Global Disaster Alert and Coordination System's orange and red alerts since 1 December 2025 for river floods,
+  tropical cyclones, droughts and forest fires: each event's name, dates, the countries affected, a point GDACS places
+  it at, and the alert level (GDACS's estimate of the potential need for international help). For each event, the
+  news articles the Joint Research Centre's Europe Media Monitor matched to it (outlet, date, headline, link).
+  Heatwaves are not covered, and floods come from river-flow forecasts, so flash floods and city floods can be
+  missing.
+citation:
+  type: dataset
+  title: GDACS event list and Europe Media Monitor news (gdacsapi)
+  author:
+    - {literal: Global Disaster Alert and Coordination System}
+  issued: "2026"
+  publisher: European Commission Joint Research Centre
+  URL: https://www.gdacs.org/
+  text: >-
+    Global Disaster Alert and Coordination System (GDACS), a cooperation framework of the United Nations and the
+    European Commission. https://www.gdacs.org/
+licence_class: open
+licence:
+  name: CC BY 4.0 (European Commission reuse policy)
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+evidence:
+  terms_url: https://commission.europa.eu/legal-notice_en
+  licence_quote: >-
+    Unless otherwise indicated (e.g. in individual copyright notices), content owned by the EU on this website is
+    licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence
+  checked_on: 2026-12-13
+  terms_check: page
+obligations:
+  attribution: >-
+    Global Disaster Alert and Coordination System (GDACS), https://www.gdacs.org/, accessed {date_accessed_long}. CC
+    BY 4.0. News matched by the European Commission Joint Research Centre's Europe Media Monitor; headlines belong to
+    their outlets.
+  attribution_modified: >-
+    Selected by Environment Dashboard from the Global Disaster Alert and Coordination System (GDACS),
+    https://www.gdacs.org/, accessed {date_accessed_long}: orange and red alerts only. CC BY 4.0. News matched by the
+    European Commission Joint Research Centre's Europe Media Monitor; headlines belong to their outlets.
+  notice: >-
+    GDACS alerts are model estimates of the potential need for international help, issued automatically as an event
+    unfolds and not always reviewed by experts; they do not replace official warnings.
+  mirror_raw: false
+acquisition: automatic
+artifacts:
+  - id: events-fl
+    url: https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=FL&alertlevel=Orange;Red&fromDate=2025-12-01&pagesize=100
+    format: json
+    access: {conditional: false}
+    max_bytes: 20000000
+    description: Orange and red flood alerts since 1 December 2025 (GeoJSON FeatureCollection, one feature per event).
+  - id: events-tc
+    url: https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC&alertlevel=Orange;Red&fromDate=2025-12-01&pagesize=100
+    format: json
+    access: {conditional: false}
+    max_bytes: 20000000
+    description: Orange and red tropical cyclone alerts since 1 December 2025.
+  - id: events-dr
+    url: https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=DR&alertlevel=Orange;Red&fromDate=2025-12-01&pagesize=100
+    format: json
+    access: {conditional: false}
+    max_bytes: 20000000
+    description: Orange and red drought alerts active since 1 December 2025 (from the Global Drought Observatory).
+  - id: events-wf
+    url: https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=WF&alertlevel=Orange;Red&fromDate=2025-12-01&pagesize=100
+    format: json
+    access: {conditional: false}
+    max_bytes: 20000000
+    description: Orange and red forest fire alerts since 1 December 2025 (from the Global Wildfire Information System).
+  - id: emm-news
+    url: null
+    format: json
+    access: {conditional: false}
+    max_bytes: 20000000
+    per_feature:
+      from_artifacts: [events-fl, events-tc, events-dr, events-wf]
+      url: https://www.gdacs.org/gdacsapi/api/emm/getemmnewsbykey?eventtype={eventtype}&eventid={eventid}
+    content_key: per-feature-records
+    description: >-
+      For every event in the four lists, the news the Europe Media Monitor matched to it: one request per event, kept
+      verbatim with its sha256 in one document (envdash/perfeature.py).
+status:
+  state: active
+  note: >-
+    Operational service of the UN and the European Commission, updated as events develop. Not a US federal product,
+    though its cyclone tracks come from JTWC and NOAA.
+  us_federal: false
+update_cadence: Continuous; fetched weekly
+research_ref: docs/research/sources-events-2026-12-13.json#GDACS

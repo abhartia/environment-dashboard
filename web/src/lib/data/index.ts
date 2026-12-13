@@ -6,6 +6,8 @@ import path from "node:path";
 import type {
   Catalog,
   CatalogEntry,
+  EventFeed,
+  EventFeedPrivate,
   GeoIndex,
   Indicator,
   IndicatorFile,
@@ -72,6 +74,19 @@ export function source(id: string): Source {
   const s = sourcesCache!.get(id);
   if (!s) throw new Error(`Unknown source "${id}": it is not in data/v1/sources.json`);
   return s;
+}
+
+/** The extreme weather feed (public: GDACS alerts, matched news, the IPCC's regional assessments). */
+export function eventFeed(): EventFeed {
+  return readJson<EventFeed>("events/feed.json");
+}
+
+/**
+ * The feed's display-only parts: World Weather Attribution's study titles and links, and the IPCC's statements. Render
+ * them on the server only; never pass them to a client component.
+ */
+export function eventFeedPrivate(): EventFeedPrivate {
+  return readJson<EventFeedPrivate>("events/studies.json");
 }
 
 export function status(): Status {

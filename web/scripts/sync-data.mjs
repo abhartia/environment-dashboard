@@ -52,6 +52,20 @@ for (const entry of catalog.indicators) {
   cpSync(src, join(GEN, "v1/indicators", `${entry.id}.json`));
   privateCount++;
 }
+// The extreme weather feed's display-only parts (World Weather Attribution's study titles, the IPCC's quoted
+// statements): read at build time only, never served. The public feed records their sha256.
+{
+  const feedPath = join(DATA, "v1/events/feed.json");
+  if (!existsSync(feedPath)) die("data/v1/events/feed.json missing; run `cd pipeline && uv run envdash build`");
+  const feed = JSON.parse(readFileSync(feedPath, "utf8"));
+  const src = join(PRIVATE, "v1/events/studies.json");
+  if (!existsSync(src)) {
+    die("data-private/v1/events/studies.json is missing. Run the pipeline locally, or `uv run envdash private pull`.");
+  }
+  if (sha256(readFileSync(src)) !== feed.private_sha256) die("data-private/v1/events/studies.json does not match data/v1/events/feed.json");
+  mkdirSync(join(GEN, "v1/events"), { recursive: true });
+  cpSync(src, join(GEN, "v1/events/studies.json"));
+}
 // The entity crosswalk (names, kinds) the dashboard labels places with. Built by the pipeline from Natural Earth
 // (public domain); read at build time only.
 cpSync(join(ROOT, "pipeline/geo/entities.csv"), join(GEN, "v1/entities.csv"));

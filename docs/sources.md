@@ -561,6 +561,33 @@ Evidence: the research of 2026-10-15/16 for the future map, re-checked on 2026-1
   longer needed (a rejection no code rule makes, or an acceptance that the code or name rules already make). The
   region maps keep their last version until someone re-matches them.
 
+## Decisions on the extreme weather feed (2026-12-13)
+
+Evidence: docs/research/sources-events-2026-12-13.json.
+
+- **GDACS is the event list** (`gdacs`, open). Its orange and red alerts since 1 December 2025 for floods, tropical
+  cyclones, droughts and forest fires, with each event's dates, countries and centroid. GDACS's own terms state no
+  licence; their Copyright link goes to the European Commission legal notice, which makes EU-owned content CC BY 4.0,
+  and the JRC runs the site and API. An alert level is GDACS's estimate of the potential need for international help,
+  not a measure of the weather, and the page says so. GDACS has no heatwaves and its floods come from river-flow
+  forecasts, so flash floods can be missing: the feed is GDACS's alerts, not every extreme.
+- **News links come from the Europe Media Monitor matches GDACS serves** (`gdacs`, artifact `emm-news`). One request
+  per event, kept as one snapshot whose content key ignores the order the items come in. The headlines belong to
+  their outlets: the raw responses are not mirrored, and the page shows at most six as the text of links to the
+  outlets' own articles, with the outlet and date.
+- **World Weather Attribution studies are display-only** (`world-weather-attribution`). The site permits linking and
+  states no licence, so each study's title and link live in data-private/v1/events/studies.json (referenced from
+  the public feed by sha256) and the server-rendered page, never in data/. Which GDACS event a study covers is a
+  person's reading of the study, recorded with a reason in pipeline/events/wwa.yaml; a study with no GDACS event
+  becomes its own entry with the countries and place it names. The build stops on any post without a decision.
+- **Where no study exists, the IPCC speaks for the kind of extreme and the region.** The event's GDACS centroid is
+  placed in an IPCC AR6 reference region (`iturbide-2020-ar6-regions`, open) and the page gives that region's
+  observed change and confidence in human influence from Figure SPM.3 (`ipcc-ar6-wg1-spm3`): panel b for floods,
+  panel c for droughts. Tropical cyclones and fires have no SPM.3 panel. Every event also quotes the SPM statement
+  for its kind of extreme (pipeline/events/ipcc.yaml, checked against the PDF text). The page says the regional
+  assessment is for the region since the 1950s, not for the event.
+- **ReliefWeb is deferred.** Its API answers 403 without an approved appname from OCHA.
+
 ## Rejected
 
 Recorded on 2026-10-04 while building the first registry. Each entry gives the clause or the reason, so it can be

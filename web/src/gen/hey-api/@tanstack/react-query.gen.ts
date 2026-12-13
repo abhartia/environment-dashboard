@@ -3,8 +3,8 @@
 import { type DefaultError, queryOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { getCatalog, getCckpCrosswalk, getGeoIndex, getIndicator, getRegionShapes, getSources, getStatus, getWorldShapes, type Options } from '../sdk.gen';
-import type { GetCatalogData, GetCatalogResponse, GetCckpCrosswalkData, GetCckpCrosswalkResponse, GetGeoIndexData, GetGeoIndexResponse, GetIndicatorData, GetIndicatorResponse, GetRegionShapesData, GetRegionShapesResponse, GetSourcesData, GetSourcesResponse, GetStatusData, GetStatusResponse, GetWorldShapesData, GetWorldShapesResponse } from '../types.gen';
+import { getCatalog, getCckpCrosswalk, getEventFeed, getGeoIndex, getIndicator, getRegionShapes, getSources, getStatus, getWorldShapes, type Options } from '../sdk.gen';
+import type { GetCatalogData, GetCatalogResponse, GetCckpCrosswalkData, GetCckpCrosswalkResponse, GetEventFeedData, GetEventFeedResponse, GetGeoIndexData, GetGeoIndexResponse, GetIndicatorData, GetIndicatorResponse, GetRegionShapesData, GetRegionShapesResponse, GetSourcesData, GetSourcesResponse, GetStatusData, GetStatusResponse, GetWorldShapesData, GetWorldShapesResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -55,6 +55,24 @@ export const getCatalogOptions = (options?: Options<GetCatalogData>) => queryOpt
         return data;
     },
     queryKey: getCatalogQueryKey(options)
+});
+
+export const getEventFeedQueryKey = (options?: Options<GetEventFeedData>) => createQueryKey('getEventFeed', options);
+
+/**
+ * Extreme weather events since December 2025 (GDACS alerts and studied events), with matched news and the IPCC's regional assessment, and every field's origins
+ */
+export const getEventFeedOptions = (options?: Options<GetEventFeedData>) => queryOptions<GetEventFeedResponse, DefaultError, GetEventFeedResponse, ReturnType<typeof getEventFeedQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getEventFeed({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getEventFeedQueryKey(options)
 });
 
 export const getRegionShapesQueryKey = (options: Options<GetRegionShapesData>) => createQueryKey('getRegionShapes', options);

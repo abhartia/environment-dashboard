@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { GetCatalogData, GetCatalogResponses, GetCckpCrosswalkData, GetCckpCrosswalkResponses, GetGeoIndexData, GetGeoIndexResponses, GetIndicatorData, GetIndicatorErrors, GetIndicatorResponses, GetRegionShapesData, GetRegionShapesErrors, GetRegionShapesResponses, GetSourcesData, GetSourcesResponses, GetStatusData, GetStatusResponses, GetWorldShapesData, GetWorldShapesResponses } from './types.gen';
+import type { GetCatalogData, GetCatalogResponses, GetCckpCrosswalkData, GetCckpCrosswalkResponses, GetEventFeedData, GetEventFeedResponses, GetGeoIndexData, GetGeoIndexResponses, GetIndicatorData, GetIndicatorErrors, GetIndicatorResponses, GetRegionShapesData, GetRegionShapesErrors, GetRegionShapesResponses, GetSourcesData, GetSourcesResponses, GetStatusData, GetStatusResponses, GetWorldShapesData, GetWorldShapesResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -22,6 +22,11 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  * Every published indicator, without its observations
  */
 export const getCatalog = <ThrowOnError extends boolean = false>(options?: Options<GetCatalogData, ThrowOnError>): RequestResult<GetCatalogResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetCatalogResponses, unknown, ThrowOnError>({ url: '/data/v1/catalog.json', ...options });
+
+/**
+ * Extreme weather events since December 2025 (GDACS alerts and studied events), with matched news and the IPCC's regional assessment, and every field's origins
+ */
+export const getEventFeed = <ThrowOnError extends boolean = false>(options?: Options<GetEventFeedData, ThrowOnError>): RequestResult<GetEventFeedResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetEventFeedResponses, unknown, ThrowOnError>({ url: '/data/v1/events/feed.json', ...options });
 
 /**
  * One country's states or provinces as CCKP's regions, with nearby disputed areas

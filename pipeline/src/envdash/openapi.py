@@ -19,7 +19,17 @@ from __future__ import annotations
 from pydantic.json_schema import models_json_schema
 
 from envdash import canonical
-from envdash.models import SCHEMA_VERSION, Catalog, GeoIndex, Indicator, IndicatorFile, SourceList, Status
+from envdash.models import (
+    SCHEMA_VERSION,
+    Catalog,
+    EventFeed,
+    EventFeedPrivate,
+    GeoIndex,
+    Indicator,
+    IndicatorFile,
+    SourceList,
+    Status,
+)
 from envdash.paths import Paths
 
 REF = "#/components/schemas/{model}"
@@ -61,7 +71,10 @@ def _ok(schema: str, description: str) -> dict:
 
 def document() -> dict:
     _, defs = models_json_schema(
-        [(m, "serialization") for m in (Catalog, IndicatorFile, Indicator, SourceList, Status, GeoIndex)],
+        [
+            (m, "serialization")
+            for m in (Catalog, IndicatorFile, Indicator, SourceList, Status, GeoIndex, EventFeed, EventFeedPrivate)
+        ],
         ref_template=REF,
     )
     not_found = {"description": "No such file."}
@@ -110,6 +123,15 @@ def document() -> dict:
                     "summary": "The source registry: licences, evidence, obligations and artifacts",
                     "tags": ["data"],
                     "responses": {"200": _ok("SourceList", "The sources.")},
+                }
+            },
+            "/data/v1/events/feed.json": {
+                "get": {
+                    "operationId": "getEventFeed",
+                    "summary": "Extreme weather events since December 2025 (GDACS alerts and studied events), with "
+                    "matched news and the IPCC's regional assessment, and every field's origins",
+                    "tags": ["events"],
+                    "responses": {"200": _ok("EventFeed", "The feed.")},
                 }
             },
             "/data/v1/geo/index.json": {

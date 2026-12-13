@@ -77,6 +77,9 @@ def _print_build(report: BuildReport) -> None:
         typer.echo(f"  failed   literature/{lid}: {err}")
     if report.geo is not None:
         _print_geo(report.geo)
+    if report.events is not None:
+        e = report.events
+        typer.echo(f"  {e.state:<8} events feed ({e.events} events)" + (f": {e.reason}" if e.reason else ""))
 
 
 def _print_geo(o: geo_shapes.Outcome) -> None:

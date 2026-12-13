@@ -17,6 +17,7 @@ export const NAV = [
   { href: "/heat", label: "Heat" },
   { href: "/oceans", label: "Seas and ice" },
   { href: "/people", label: "People" },
+  { href: "/events", label: "Extreme weather" },
   { href: "/food", label: "Food and land" },
   { href: "/action", label: "What can be done" },
 ] as const;

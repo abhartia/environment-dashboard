@@ -1,0 +1,69 @@
+# The IPCC AR6 WGI reference regions (Iturbide and others, 2020, version 4): the 58 regions, 46 of them on land,
+# that IPCC AR6 Figure SPM.3 assesses, as the corner coordinates that define them.
+# Evidence: docs/research/sources-events-2026-12-13.json ("IPCC AR6 reference regions").
+# Checked 2026-12-13:
+#   - github.com/SantanderMetGroup/ATLAS LICENSE.md (branch devel) -> 200, quoted below: everything in the repository
+#     except some CORDEX simulations is CC BY 4.0. The regions are pinned to commit 578a69b3 (1 December 2026, the
+#     newest touching reference-regions/).
+#   - IPCC-WGI-reference-regions-v4_coordinates.csv -> 200, 6,429 bytes, ETag on raw.githubusercontent.com. One row per
+#     region: continent or ocean, Surface (Land or Ocean), the name, the acronym and its vertices as "lon|lat". The
+#     README says the shapefile and GeoJSON add points "via linear interpolation, while keeping the original vertices
+#     defined in the CSV file", so straight edges between these vertices in longitude and latitude are the regions.
+#     Acronyms ending in "*" are the part of a region beyond the 180° meridian (RAR, NPO, EPO, SPO).
+id: iturbide-2020-ar6-regions
+title: IPCC AR6 WGI reference regions (version 4)
+publisher: Santander Meteorology Group (University of Cantabria, CSIC) for the IPCC WGI Atlas
+landing_url: https://github.com/SantanderMetGroup/ATLAS/tree/devel/reference-regions
+description: >-
+  The outlines of the IPCC Sixth Assessment Report's climate reference regions (Iturbide and others, 2020), the
+  regions in which the IPCC assessed observed changes in hot extremes, heavy rain and drought (Figure SPM.3). Used
+  only to find which region the point GDACS gives for an event lies in.
+citation:
+  type: dataset
+  title: Repository supporting the implementation of FAIR principles in the IPCC-WG1 Atlas
+  author:
+    - {family: Iturbide, given: M.}
+    - {family: Fernández, given: J.}
+    - {family: Gutiérrez, given: J.M.}
+  issued: "2021"
+  publisher: Zenodo
+  DOI: 10.5281/zenodo.3691645
+  URL: https://github.com/SantanderMetGroup/ATLAS
+  text: >-
+    Iturbide, M., Fernández, J., Gutiérrez, J.M., Bedia, J., Cimadevilla, E., Díez-Sierra, J., Manzanas, R.,
+    Casanueva, A., Baño-Medina, J., Milovac, J., Herrera, S., Cofiño, A.S., San Martín, D., García-Díez, M., Hauser,
+    M., Huard, D., Yelekci, Ö. (2021) Repository supporting the implementation of FAIR principles in the IPCC-WG1
+    Atlas. Zenodo, DOI: 10.5281/zenodo.3691645. Available from: https://github.com/IPCC-WG1/Atlas
+licence_class: open
+licence:
+  name: CC BY 4.0
+  spdx: CC-BY-4.0
+  url: https://creativecommons.org/licenses/by/4.0/legalcode
+evidence:
+  terms_url: https://raw.githubusercontent.com/SantanderMetGroup/ATLAS/devel/LICENSE.md
+  licence_quote: >-
+    All code, notebooks and datasets (with the CORDEX exceptions below) in this repository are made available under
+    the **[Creative Commons Attribution license, CC BY 4.0]
+  checked_on: 2026-12-13
+  terms_check: page
+obligations:
+  attribution: >-
+    Iturbide, M. and others (2021), Repository supporting the implementation of FAIR principles in the IPCC-WG1 Atlas,
+    doi:10.5281/zenodo.3691645 (reference regions version 4, Iturbide and others 2020,
+    doi:10.5194/essd-12-2959-2020). CC BY 4.0.
+  attribution_modified: null
+  mirror_raw: true
+acquisition: automatic
+artifacts:
+  - id: coordinates
+    url: https://raw.githubusercontent.com/SantanderMetGroup/ATLAS/578a69b3e5a4ea3f28cee38a6470e3f65c8552e0/reference-regions/WGI-reference-regions-v4/IPCC-WGI-reference-regions-v4_coordinates.csv
+    format: csv
+    description: >-
+      One row per region: continent or ocean, surface (Land or Ocean), name, acronym, then its vertices as
+      "longitude|latitude". 62 rows including the header.
+status:
+  state: archived
+  note: The AR6 regions are fixed for the Sixth Assessment Report; pinned to a commit.
+  us_federal: false
+update_cadence: Fixed (AR6)
+research_ref: docs/research/sources-events-2026-12-13.json#IPCC AR6 reference regions

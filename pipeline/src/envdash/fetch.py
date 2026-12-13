@@ -29,7 +29,7 @@ from urllib.parse import urlencode
 
 import httpx
 
-from envdash import canonical, contentkey, discovery, snapshots, textmatch, zipmember
+from envdash import canonical, contentkey, discovery, perfeature, snapshots, textmatch, zipmember
 from envdash.models import Artifact, Snapshot, SnapshotDiscovery, Source, SourceState
 from envdash.paths import Paths
 from envdash.registry import Registry
@@ -103,6 +103,7 @@ def download(
     headers: dict[str, str] | None = None,
     params: dict[str, str] | None = None,
     follow_redirects: bool = True,
+    accept_not_found: bool = False,
 ) -> Downloaded:
     """GET with a size cap and retries on transport errors, 429 and 5xx. 304 returns empty content.
 
@@ -126,6 +127,10 @@ def download(
                     )
                 if r.status_code == 429 or r.status_code >= 500:
                     raise FetchError(f"HTTP {r.status_code} from {url}")
+                if r.status_code == 404 and accept_not_found:
+                    # The producer's own answer that there is nothing at this URL (per_feature: no news for an event).
+                    body = r.read()[:max_bytes]
+                    return Downloaded(404, body, None, None, r.headers.get("content-type"), shown)
                 if r.status_code != 200:
                     # 4xx other than 429 will not get better by retrying.
                     raise PermanentFetchError(f"HTTP {r.status_code} from {url}")
@@ -301,6 +306,65 @@ def _fetch_zip_member(
     return ArtifactFetch(art.id, "same" if snap.sha256 == cur_sha else "new", snap.sha256), snap.sha256
 
 
+def _fetch_per_feature(
+    client: httpx.Client,
+    paths: Paths,
+    src: Source,
+    art: Artifact,
+    today: date,
+    cur_sha: str | None,
+    fetched: dict[str, str],
+) -> ArtifactFetch:
+    """One request per feature of the list artifacts fetched just before it in this run (envdash/perfeature.py)."""
+    spec = art.per_feature
+    assert spec is not None
+    try:
+        collections = []
+        for list_id in spec.from_artifacts:
+            sha = fetched.get(snapshots.key(src.id, list_id))
+            if sha is None:
+                raise PermanentFetchError(
+                    f"per_feature reads {list_id}, which must be listed before {art.id} and fetch cleanly first"
+                )
+            collections.append(snapshots.cache_path(paths, sha).read_bytes())
+
+        def get(url: str) -> tuple[int, bytes, str | None]:
+            d = download(client, url, max_bytes=art.max_bytes, accept_not_found=True)
+            return d.status, d.content, d.content_type
+
+        data = perfeature.build_document(spec, collections, get)
+        content = contentkey.content_sha256(art, data)
+        cur = snapshots.read_manifest(paths, cur_sha) if cur_sha else None
+        if content is not None and cur is not None and snapshots.cache_path(paths, cur.sha256).exists():
+            cur_content = cur.content_sha256 or contentkey.content_sha256(
+                art, snapshots.cache_path(paths, cur.sha256).read_bytes()
+            )
+            if cur_content == content:
+                return ArtifactFetch(
+                    art.id,
+                    "same",
+                    cur_sha,
+                    reason=f"content unchanged ({art.content_key} {content[:12]}); the new download "
+                    f"({canonical.sha256_bytes(data)[:12]}) is not recorded",
+                )
+        snap, _ = snapshots.record(
+            paths,
+            data=data,
+            source_id=src.id,
+            artifact_id=art.id,
+            url=None,
+            acquisition="automatic",
+            today=today,
+            content_type="application/json",
+            note=f"One request per feature of {', '.join(spec.from_artifacts)}: {spec.url}",
+            content_key=art.content_key,
+            content_sha256=content,
+        )
+        return ArtifactFetch(art.id, "same" if snap.sha256 == cur_sha else "new", snap.sha256)
+    except (FetchError, perfeature.PerFeatureError, contentkey.ContentKeyError) as e:
+        return ArtifactFetch(art.id, "failed", reason=str(e))
+
+
 def manual_fetch(src: Source, checked_at: str) -> SourceFetch:
     """The fetch result of a manual source. Nothing is requested: a person downloads its files and records them with
     envdash snapshot add, so the result is known from the registry entry alone, whenever it is asked for."""
@@ -332,6 +396,12 @@ def fetch_source(
             results.append(r)
             if pointer:
                 new_pointers[k] = pointer
+            continue
+        if art.per_feature is not None:
+            r = _fetch_per_feature(client, paths, src, art, today, current.get(k), new_pointers)
+            results.append(r)
+            if r.sha256 and r.outcome != "failed":
+                new_pointers[k] = r.sha256
             continue
         try:
             headers, params = _auth(art)

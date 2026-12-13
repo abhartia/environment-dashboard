@@ -30,6 +30,7 @@ Generated from `pipeline/sources/*.yaml` by `uv run envdash docs licensing` (run
 | `gcb-2025-national` | Global Carbon Project | CC BY 4.0 (ICOS CCBY4 Data Licence) | open | yes | automatic | 2026-10-04 (page) |
 | `gcp-fossil-co2-2025` | Global Carbon Project (Robbie M. Andrew and Glen P. Peters, CICERO) | CC BY 4.0 | open | yes | automatic | 2026-10-04 (api) |
 | `gcb-2025-essd` | Global Carbon Project; published by Copernicus Publications in Earth System Science Data | CC BY 4.0 | open | yes | automatic | 2026-10-04 (page) |
+| `gdacs` | Global Disaster Alert and Coordination System (UN OCHA, UNOSAT and the European Commission's Joint Research Centre) | CC BY 4.0 (European Commission reuse policy) | open | no | automatic | 2026-12-13 (page) |
 | `gem-coal-plant-tracker` | Global Energy Monitor | CC BY 4.0 | open | no | manual | 2026-10-04 (manual) |
 | `hot-aloha` | Hawaii Ocean Time-series, School of Ocean and Earth Science and Technology, University of Hawai'i at Mānoa | No licence stated; free and open access with an NSF acknowledgement (HOT data policy) | open | yes | automatic | 2026-10-04 (page) |
 | `imbie-2026` | IMBIE Team (led from Northumbria University); archived by the NERC EDS UK Polar Data Centre | Open Government Licence v3.0 | open | yes | automatic | 2026-10-04 (page) |
@@ -74,6 +75,7 @@ Generated from `pipeline/sources/*.yaml` by `uv run envdash docs licensing` (run
 | `andre-2024` | Peter Andre, Teodora Boneva, Felix Chopra and Armin Falk (SAFE and Goethe University Frankfurt, University of Bonn, University of Copenhagen); published in Nature Climate Change | CC BY 4.0 | open | yes | automatic | 2026-10-04 (page) |
 | `drawdown-explorer` | Project Drawdown | CC BY 4.0 (Zenodo deposits by Project Drawdown) | open | no | automatic | 2026-10-04 (page) |
 | `sacchi-2023` | Romain Sacchi, Viola Becattini, Paolo Gabrielli, Brian Cox, Alois Dirnaichner, Christian Bauer and Marco Mazzotti (Paul Scherrer Institut, ETH Zurich, INFRAS and the Potsdam Institute for Climate Impact Research); published in Nature Communications | CC BY 4.0 | open | yes | automatic | 2026-10-08 (api) |
+| `iturbide-2020-ar6-regions` | Santander Meteorology Group (University of Cantabria, CSIC) for the IPCC WGI Atlas | CC BY 4.0 | open | yes | automatic | 2026-12-13 (page) |
 | `kulp-strauss-2019` | Scott A. Kulp and Benjamin H. Strauss (Climate Central); published in Nature Communications (Springer Nature) | CC BY 4.0 | open | yes | automatic | 2026-10-12 (pdf) |
 | `scripps-co2` | Scripps Institution of Oceanography, UC San Diego (Scripps CO2 Program) | CC BY 4.0 | open | yes | automatic | 2026-10-04 (page) |
 | `wynes-nicholas-2017` | Seth Wynes and Kimberly A. Nicholas (Lund University, University of British Columbia); published in Environmental Research Letters (IOP Publishing) | CC BY 3.0 | open | yes | manual | 2026-10-04 (manual) |
@@ -114,5 +116,6 @@ Generated from `pipeline/sources/*.yaml` by `uv run envdash docs licensing` (run
 | `ipcc-ar6-wg3-spm` | Intergovernmental Panel on Climate Change (IPCC), Working Group III | © IPCC, all rights reserved (personal, non-commercial use; no redistribution or derivative works) | display-only | no | automatic | 2026-10-04 (page) |
 | `poore-nemecek-2018` | Joseph Poore (University of Oxford) and Thomas Nemecek (Agroscope); published in Science; series processed by Our World in Data | All rights reserved (Science, exclusive licensee AAAS); no data licence | display-only | no | automatic | 2026-10-04 (page) |
 | `un-m49` | United Nations Statistics Division | © United Nations; UN website Terms of Use (personal, non-commercial use; no redistribution or derivative works) | display-only | no | automatic | 2026-10-04 (page) |
+| `world-weather-attribution` | World Weather Attribution (Imperial College London, KNMI, Red Cross Red Crescent Climate Centre and partners) | No licence stated (linking permitted) | display-only | no | automatic | 2026-12-13 (page) |
 
-110 sources: 89 open, 2 share-alike, 11 noncommercial, 3 no-derivatives, 5 display-only.
+113 sources: 91 open, 2 share-alike, 11 noncommercial, 3 no-derivatives, 6 display-only.

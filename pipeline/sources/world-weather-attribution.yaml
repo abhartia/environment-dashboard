@@ -1,0 +1,69 @@
+# World Weather Attribution (WWA): the studies it has published since 1 December 2025 of whether and how much
+# human-caused climate change changed a specific extreme weather event.
+# Evidence: docs/research/sources-events-2026-12-13.json ("World Weather Attribution").
+# Checked 2026-12-13:
+#   - www.worldweatherattribution.org/about-this-site/ -> 200. The terms state no licence for the site's text; they
+#     permit linking (quoted below). No page, the RSS feed or the WordPress API carries a Creative Commons notice. The
+#     class is therefore display-only: the site shows each study's title, which WWA writes as its main finding
+#     (the Melanesia drought study's title says El Niño drove it, not climate change), as the text of a link to the study, and nothing
+#     more of the study. Titles and links live only in data-private and the server-rendered page, never in data/.
+#   - wp-json/wp/v2/posts?per_page=100&after=2025-12-01T00:00:00 -> 200, application/json, X-WP-Total 25: id, date,
+#     modified, link, title and category ids. wp-json/wp/v2/categories -> 200: Drought, Extreme rainfall, Heatwave,
+#     Storms, Wildfire and others. The build fails if the post list fills its page of 100.
+#   - Which GDACS event a study is about, or where a study with no GDACS event happened, is not in WWA's data: a
+#     person reads each study and records it in pipeline/events/wwa.yaml. The build stops on any post in the list that
+#     has no decision there.
+id: world-weather-attribution
+title: World Weather Attribution studies of extreme weather events
+publisher: World Weather Attribution (Imperial College London, KNMI, Red Cross Red Crescent Climate Centre and partners)
+landing_url: https://www.worldweatherattribution.org/analyses/
+description: >-
+  Rapid studies by World Weather Attribution, an international group of climate scientists, of whether and by how
+  much human-caused climate change made a specific heatwave, downpour, drought, storm or fire weather more likely or
+  more intense, published within weeks of the event. Each study's title states its main finding. Since 1 December
+  2025.
+citation:
+  type: webpage
+  title: World Weather Attribution analyses
+  author:
+    - {literal: World Weather Attribution}
+  issued: "2026"
+  publisher: World Weather Attribution
+  URL: https://www.worldweatherattribution.org/analyses/
+  text: World Weather Attribution. Analyses. https://www.worldweatherattribution.org/analyses/
+licence_class: display-only
+licence:
+  name: No licence stated (linking permitted)
+  spdx: null
+  url: https://www.worldweatherattribution.org/about-this-site/
+evidence:
+  terms_url: https://www.worldweatherattribution.org/about-this-site/
+  licence_quote: You are permitted to link to any pages on this website
+  checked_on: 2026-12-13
+  terms_check: page
+obligations:
+  attribution: World Weather Attribution, https://www.worldweatherattribution.org/
+  attribution_modified: null
+  notice: >-
+    Study titles are World Weather Attribution's and are shown only as links to its studies; read the study for its
+    methods, numbers and limits.
+  mirror_raw: false
+acquisition: automatic
+artifacts:
+  - id: posts
+    url: https://www.worldweatherattribution.org/wp-json/wp/v2/posts?per_page=100&after=2025-12-01T00:00:00&_fields=id,date,modified,link,title,categories
+    format: json
+    access: {conditional: false}
+    description: >-
+      Every study posted since 1 December 2025 (WordPress REST API): id, date, link, title and category ids.
+  - id: categories
+    url: https://www.worldweatherattribution.org/wp-json/wp/v2/categories?per_page=100&_fields=id,name
+    format: json
+    access: {conditional: false}
+    description: The site's categories (Drought, Extreme rainfall, Heatwave, Storms, Wildfire and others), by id.
+status:
+  state: active
+  note: Publishes a rapid study every few weeks; not a US federal programme.
+  us_federal: false
+update_cadence: Every few weeks
+research_ref: docs/research/sources-events-2026-12-13.json#World Weather Attribution

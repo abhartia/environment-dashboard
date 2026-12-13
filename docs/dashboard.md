@@ -46,6 +46,14 @@ down "one idea/disaggregation at a time", that never need scrolling, with no "bo
   traced number and its idea, under a few words saying how the two relate ("Caused by the warming", "Heat of any
   cause", "From the burning itself", "People at risk"). The open node is in the URL (`?v=<node>`), so the back button
   walks back up and any view can be shared.
+- **Extreme weather** (`/events`): not a tree but a feed on one screen. The list of events (GDACS orange and red
+  alerts, and events World Weather Attribution has studied, newest first) sits beside a world map; choosing one in
+  either opens its panel: the WWA study if there is one, the IPCC's assessment for that kind of extreme in the
+  event's region (Figure SPM.3) and statement, and links to the news about it. The open event is in the URL
+  (`?e=<id>`). Every panel is rendered on the server and the client only shows one, so the display-only study titles
+  never pass through a client prop. The feed is built by `pipeline/src/envdash/events.py`; how each study is matched
+  to an event is a person's decision in `pipeline/events/wwa.yaml` (docs/sources.md, "Decisions on the extreme
+  weather feed").
 - **Data and sources** (`/data/...`, `/sources/...`) stay as they are: every number links to its data page and the
   Trace panel. The one-line credit under each view names the producers and licences and links to the data pages,
   which carry each licence's full attribution.

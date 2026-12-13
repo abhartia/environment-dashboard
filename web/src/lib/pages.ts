@@ -12,6 +12,7 @@ const SITE_START = "2026-10-04";
 export const STATIC_PAGES: StaticPage[] = [
   { path: "/", title: "Home", summary: "The climate from 1850 to today in seven measurements, each opening its chapter, and what the climate models project for every country, state and province.", updated: "2026-10-16", priority: 1 },
   ...CHAPTER_META.map((c) => ({ path: `/${c.slug}`, title: c.title, summary: c.question, updated: "2026-10-05", priority: 0.9 })),
+  { path: "/events", title: "Extreme weather", summary: "Floods, storms, droughts, fires and heatwaves since December 2025, with the news about each and what the science says about the part climate change played.", updated: "2026-12-13", priority: 0.9 },
   { path: "/data", title: "Data", summary: "Every published number with its producer, version, licence and provenance.", updated: SITE_START, priority: 0.8 },
   { path: "/sources", title: "Sources", summary: "Every data source, its licence quoted from its own terms, and its status.", updated: SITE_START, priority: 0.7 },
   { path: "/status", title: "Status", summary: "How each source fared in the latest weekly check.", updated: SITE_START, priority: 0.3 },

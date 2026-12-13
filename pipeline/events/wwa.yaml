@@ -1,0 +1,94 @@
+# One decision for every World Weather Attribution post in the current snapshot of world-weather-attribution/posts.
+# The build stops on a post with no decision here, and on a decision for a post the snapshot does not have.
+#
+# A person reads each study (its first paragraphs say what happened, where and when) and records:
+#   gdacs:     the GDACS events it studies, as "<eventtype>-<eventid>" (pipeline/sources/gdacs.yaml), when GDACS
+#              alerted for them. `why` says what in the study and in GDACS's record (place, dates) matches. The event
+#              then shows the study beside GDACS's alert.
+#   study:     the event is not among GDACS's orange and red alerts (heatwaves are never), so the study is the feed
+#              item: `hazard`, the `countries` (ISO 3166-1 alpha-3) and `place` in the study's own geography, as the
+#              study names them. The item is dated by the study's publication date and says so.
+#   skip:      not a study of one event (a year in review, an outlook); `why` says so.
+#
+# Hazards: flood, heavy-rain, storm, tropical-cyclone, drought, wildfire, heat, marine-heat.
+# Read on 2026-12-13 from the posts' opening paragraphs (wp-json excerpt) and pages.
+posts:
+  - post: 12434  # Melanesia drought (2026-12-10)
+    study: {hazard: drought, countries: [PNG, FJI, TON, WSM], place: "Papua New Guinea, Fiji, Tonga and Samoa"}
+  - post: 12367  # Indonesia fire weather (2026-11-12)
+    study: {hazard: wildfire, countries: [IDN], place: "Western Indonesia"}
+  - post: 12292  # Typhoon Dujuan (2026-10-28); not among GDACS's orange or red alerts
+    study: {hazard: tropical-cyclone, countries: [JPN], place: "Japan"}
+  - post: 12241  # Hurricane Polo (2026-10-15)
+    gdacs: [TC-1001325]
+    why: >-
+      The study is of Hurricane Polo, which formed on 20 September 2026 in the Eastern Pacific; GDACS's red alert
+      POLO-26 runs from 21 to 30 September 2026 for Mexico.
+  - post: 12188  # Himalaya rock-ice avalanche and debris flood (2026-09-17)
+    gdacs: [FL-1104124]
+    why: >-
+      The study is of the debris flood along the Nepal–China border on 26 August 2026; GDACS's red flood alert for
+      Nepal runs from 26 August to 1 September 2026, and the news GDACS matched to it reports the Nepal and China
+      floods.
+  - post: 12116  # Caribbean drought (2026-08-28)
+    study: {hazard: drought, countries: [PRI, JAM], place: "Puerto Rico and Jamaica"}
+    # GDACS's "Central America-2026" drought covers a wider area; the study is of these two islands only.
+  - post: 12084  # European marine heatwave (2026-08-19)
+    study: {hazard: marine-heat, countries: [], place: "The Atlantic along Europe's coast and the western Mediterranean"}
+  - post: 12056  # Assam floods (2026-08-14)
+    study: {hazard: flood, countries: [IND], place: "Upper Assam, north-east India"}
+    # GDACS's orange flood alert for India in August 2026 is placed in Tamil Nadu, not Assam.
+  - post: 11987  # Canada fire season (2026-08-06)
+    study: {hazard: wildfire, countries: [CAN], place: "Canada"}
+  - post: 11859  # France and Spain wildfires (2026-07-30)
+    gdacs: [WF-1029628, WF-1029643, WF-1029794]
+    why: >-
+      The study is of the fires burning on 30 July 2026 in south-western France and central and eastern Spain; GDACS's
+      forest fire alerts for south-western France (22 July to 1 August), central Spain (22 to 30 July) and eastern
+      Spain (25 to 30 July) are those burning then.
+  - post: 11774  # European drought (2026-07-23)
+    gdacs: [DR-1018332]
+    why: >-
+      The study is of the drought across Europe from Portugal to southern Finland in spring and summer 2026; GDACS's
+      drought alert "Europe-2026" covers the same countries from 21 December 2025.
+  - post: 11737  # Gulf of Guinea floods (2026-07-16)
+    study: {hazard: flood, countries: [CIV, GHA, TGO, NGA], place: "The Gulf of Guinea coast: Côte d'Ivoire, Ghana, Togo and Nigeria"}
+  - post: 11679  # US heatwave, 4 July (2026-07-03)
+    study: {hazard: heat, countries: [USA], place: "Central and eastern United States"}
+  - post: 11633  # European heatwave, June (2026-06-26)
+    study: {hazard: heat, countries: [FRA, DEU, ITA, ESP, GBR], place: "Western Europe"}
+  - post: 11586  # Hajj heat (2026-05-29)
+    study: {hazard: heat, countries: [SAU], place: "Mecca, Saudi Arabia"}
+  - post: 11531  # South Asia pre-monsoon heat (2026-05-14)
+    study: {hazard: heat, countries: [IND, PAK], place: "India and Pakistan"}
+  - post: 11365  # FIFA World Cup 2026 (2026-05-14)
+    skip: An outlook of heat risk for the tournament's host cities before it was played, not a study of an event.
+  - post: 10641  # March heat in western North America (2026-03-20)
+    study: {hazard: heat, countries: [USA], place: "South-western United States"}
+  - post: 10421  # Minas Gerais floods and landslides (2026-03-12)
+    study: {hazard: flood, countries: [BRA], place: "Minas Gerais, Brazil"}
+    # GDACS's orange flood alert for Brazil in February 2026 is placed in Acre, not Minas Gerais.
+  - post: 10304  # Western Mediterranean storms (2026-02-26)
+    study: {hazard: storm, countries: [ESP, PRT, MAR], place: "Spain, Portugal and Morocco"}
+  - post: 10125  # Chile and Argentina fires (2026-02-11)
+    gdacs: [WF-1027016]
+    why: >-
+      The study is of the fires in the Andean foothills of central-southern Chile and northern Patagonia from early
+      January 2026; GDACS's forest fire alert for Chile runs from 17 to 25 January 2026 in the Biobío region.
+  - post: 9610  # Southern Africa floods (2026-01-29)
+    gdacs: [FL-1103694, FL-1103735]
+    why: >-
+      The study is of the floods in Mozambique, Eswatini, north-eastern South Africa and Zimbabwe since late December
+      2025; GDACS's flood alerts are for Mozambique (22 December 2025 to 26 January 2026) and for Mozambique, South
+      Africa and Zimbabwe (19 January 2026).
+  - post: 8571  # Australian heatwave (2026-01-22)
+    study: {hazard: heat, countries: [AUS], place: "South-eastern Australia"}
+  - post: 7867  # Extreme weather in 2025 (2025-12-29)
+    skip: WWA's review of the year 2025, not a study of one event.
+  - post: 7622  # Cyclone Ditwah and South-East Asia rains (2025-12-10)
+    gdacs: [FL-1103640, FL-1103646, FL-1103621]
+    why: >-
+      The study is of the rain from Cyclonic Storm Ditwah in Sri Lanka from 27 November 2025 and the persistent rain
+      over Indonesia, Malaysia and southern Thailand; GDACS's flood alerts are for Sri Lanka (28 November to 5 December
+      2025), for Indonesia, Malaysia and Thailand (3 to 6 December) and for southern Thailand (17 November to 1
+      December).
