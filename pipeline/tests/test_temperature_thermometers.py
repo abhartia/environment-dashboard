@@ -5,6 +5,7 @@ tests marked snapshot read the full cached files instead."""
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from datetime import date
 from decimal import Decimal
@@ -20,7 +21,7 @@ from envdash.transforms.temperature import c3s_climate_pulse as pulse
 from envdash.transforms.temperature import c3s_era5_bulletin as bulletin
 from envdash.transforms.temperature import gistemp, hadsst4, noaaglobaltemp
 
-from support import fixture
+from support import FIXTURES, fixture
 
 
 def _fixture_input(source_id: str, artifact_id: str) -> InputFile:
@@ -153,8 +154,9 @@ def test_bulletin_result_and_publisher_check():
     r = _run_on_fixtures(t)
     assert (r.vintage, r.year, r.date_published) == ("2026-08", "2026", "2026-09-03")
     assert r.changes is None
-    (outcome,) = run_checks(t, {"c3s-era5-bulletin": r.vintage}, r.observations)
-    assert outcome.status == "pass"
+    outcomes = run_checks(t, {"c3s-era5-bulletin": r.vintage}, r.observations)
+    # One check per vintage C3S made a statement for; only the fixture's own applies.
+    assert sorted(o.status for o in outcomes) == ["not-applicable", "pass"]
 
 
 # The three global all-months links on the September 2026 bulletin page (read 2026-10-18), all one file's bytes.
@@ -172,6 +174,36 @@ def test_bulletin_discover_rule_takes_one_link_after_the_rename():
     assert matched == [_SEPT_2026_LINKS[2]]
     assert bulletin.file_month(matched[0]) == "2026-09"
     assert bulletin.file_month(fixture("c3s-era5-bulletin", "global-allmonths")[1]["url"]) == "2026-08"
+
+
+# The November 2026 file (created 2026-12-03) renamed every column and rewrote the header; both layouts are read.
+_NOV_2026 = FIXTURES / "c3s-era5-bulletin" / "fa8a115c7d16.csv"
+
+
+def test_bulletin_reads_the_november_2026_layout():
+    raw = _NOV_2026.read_text(encoding="utf-8")
+    assert bulletin.layout(raw).columns[-1] == "anom_1850_1900"
+    obs, offsets = bulletin.parse(raw)
+    by = {o.period: o.value for o in obs}
+    # Months both files hold have the same anomaly as the old layout's fixture.
+    old = {o.period: o.value for o in bulletin.parse(_bulletin_raw())[0]}
+    assert {p: by[p] for p in old if p in by} == {p: old[p] for p in old if p in by}
+    assert by["1940-01"] == 0.0145 and by["2026-11"] == 2.0485
+    assert offsets["11"] == [Decimal("0.89")]
+    assert bulletin.last_updated(raw) == date(2026, 12, 3)
+    assert (
+        bulletin.file_month(json.loads(_NOV_2026.with_name(_NOV_2026.name + ".provenance.json").read_text())["url"])
+        == "2026-11"
+    )
+
+
+def test_bulletin_refuses_a_changed_header_in_the_new_layout():
+    raw = _NOV_2026.read_text(encoding="utf-8").replace("Units: degC", "Units: K")
+    with pytest.raises(bulletin.BulletinFormatError, match="Units: degC"):
+        bulletin.parse(raw)
+    raw = _NOV_2026.read_text(encoding="utf-8").replace("anom_1850_1900\n", "anom_preindustrial\n", 1)
+    with pytest.raises(bulletin.BulletinFormatError, match="no known layout"):
+        bulletin.parse(raw)
 
 
 def test_bulletin_refuses_row_whose_ano_pi_is_not_the_sum():

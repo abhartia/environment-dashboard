@@ -131,5 +131,6 @@ def test_full_snapshot_world_totals_and_report_rows():
             # The report's headline: "the world has 4.14 billion hectares (ha) of forest".
             assert round(world["2025"] / 1e6, 2) == 4.14
         else:
-            # Report Table 6: WORLD -10 695 thousand ha a year in 1990-2000.
-            assert round(world["1990/2000"]) == -10695
+            # Report Table 6 prints WORLD -10 695 thousand ha a year in 1990-2000; the platform download of
+            # 2026-12-13 gives -10 728 after Cuba and Malaysia revised their official data.
+            assert round(world["1990/2000"]) == -10728

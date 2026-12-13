@@ -1,0 +1,73 @@
+{
+  "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations). Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+  "description": "The percent of heat-related deaths each year worldwide, 2006–2023, that the Lancet Countdown's 2026 report (indicator 1.1.5) attributes to human-caused climate change: its modelled deaths in the climate that happened, less those it models for a climate without the warming, over the first.",
+  "dimensions": [],
+  "display": {
+    "decimals": 1
+  },
+  "geo_coverage": "global-only",
+  "headline_entity": "WLD",
+  "id": "heat.lancet-2026.deaths-climate-share",
+  "kind": "series",
+  "latest": {
+    "age_bp": null,
+    "dims": {},
+    "entity": "WLD",
+    "period": "2023",
+    "status": "final",
+    "value": 71.5
+  },
+  "licence": {
+    "name": "CC BY-NC-SA 4.0",
+    "spdx": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "licence_class": "noncommercial",
+  "notes": [],
+  "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5 and 1.1.1 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+  "origins": [
+    {"acquisition": "automatic", "artifact_id": "heat-mortality-1-1-5", "bytes": 99631, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-11-29", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95.zst", "sha256": "6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths and heatwave days, including for infants and over-65s", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-mortality.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
+  ],
+  "processing": [
+    {
+      "description": "Read the Pct Climate Change column of the sheet 'Global' of the indicator 1.1.5 workbook of the Lancet Countdown 2026 report, one value a year 2006–2023, published as in the workbook.",
+      "inputs": ["6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+      "transform_sha256": "d7a7c733f9e094fce153c90c142079567509264aeea6baa47d7977c1bfd02935"
+    },
+    {
+      "description": "The guidance sheet defines it as 100 × (Factual AN − Counterfactual AN) / Factual AN, in %: the share of heat-related deaths the producer attributes to climate change, by its model of deaths in the climate that happened against one without human-caused warming. The counterfactual deaths are not in any sheet, so they are not published.",
+      "inputs": ["6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+      "transform_sha256": "d7a7c733f9e094fce153c90c142079567509264aeea6baa47d7977c1bfd02935"
+    }
+  ],
+  "published_value": null,
+  "schema_version": 1,
+  "scope": {
+    "baseline": null,
+    "basis": "Modelled, as for the deaths themselves (temperature–mortality relationships held constant over time), for the observed climate and a counterfactual one without human-caused warming. The producer's own attribution.",
+    "bunkers": null,
+    "geography": "World",
+    "gwp": null,
+    "lulucf": null
+  },
+  "superseded_by": null,
+  "table": {
+    "dims": {},
+    "entity": ["WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD"],
+    "period": ["2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023"],
+    "status": ["final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final"],
+    "value": [58.6, 53.5, 55.5, 51.8, 52.2, 59.8, 48.0, 57.0, 53.1, 64.8, 64.9, 61.8, 66.7, 63.1, 76.5, 79.0, 67.9, 71.5]
+  },
+  "time_basis": "calendar",
+  "title": "Share of heat-related deaths attributed to climate change, world",
+  "unit": {
+    "code": "percent",
+    "label": "percent",
+    "short": "%"
+  },
+  "vintage": "2026 report"
+}

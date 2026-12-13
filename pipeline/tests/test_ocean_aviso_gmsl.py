@@ -85,9 +85,9 @@ def _edited_nc(tmp_path: Path, edit) -> bytes:
 
 
 @pytest.mark.snapshot
-def test_record_of_5_december_2026():
+def test_record_of_12_december_2026():
     rec = av.read_record(_current(av.NC.artifact_id).path.read_bytes())
-    assert rec.created == date(2026, 12, 5)
+    assert rec.created == date(2026, 12, 12)
     assert (rec.first_date, rec.end_date) == (date(1993, 1, 5), date(2026, 11, 3))
     assert len(rec.times) == 1244
     assert rec.msl_m[0] == 0.002085085071898262 and rec.msl_m[-1] == 0.1217217574249154
@@ -127,7 +127,7 @@ def test_the_monthly_series_passes_validation():
     t = next(t for t in av.transforms(Paths.default()) if t.spec.id == "gmsl.aviso.monthly")
     result = t.run({av.NC.key: f})
     validate(t, result.observations)
-    assert result.vintage == "2026-12-05 (doi:10.24400/527896/AVISO-2025.010)"
+    assert result.vintage == "2026-12-12 (doi:10.24400/527896/AVISO-2025.010)"
     assert result.changes and "re-based" in result.changes
 
 

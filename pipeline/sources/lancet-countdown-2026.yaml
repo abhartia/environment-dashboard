@@ -1,6 +1,19 @@
 # Lancet Countdown on Health and Climate Change, 2026 global report: indicator workbooks 1.1.5 (heat-related
-# mortality) and 1.1.1 (attributable heatwave days). The other 2026 indicator workbooks are not registered yet; until
+# mortality), 1.1.1 (attributable heatwave days) and 1.1.1 (vulnerable populations). The other 2026 indicator workbooks are not registered yet; until
 # each is, its 2025 values stay in lancet-countdown-2025 (vintages are never spliced: a 2026 indicator gets its own id).
+# Checked 2026-12-13, adding the 1.1.1 vulnerable-populations workbook and 1.1.5's Pct Climate Change column:
+#   - The weekly refresh re-read lancetcountdown.org/use-our-data/ today: quote unchanged. The workbook's "Data
+#     Guidance" sheet (indicator "1.1.1.2 exposure of vulnerable populations to heatwaves", authors F. Tartarini and
+#     O. Jay) repeats CC BY-NC-SA 4.0 and the 2.3 clause on third-party data. Inputs: ERA5-Land (Copernicus notice),
+#     the Lancet Countdown 2023 hybrid gridded demographic data, and WorldPop age and sex structure, which the
+#     producer aggregates with; no WorldPop values are published here.
+#   - File: data.lancetcountdown.org/downloads/2026/1.1.1/52081113e976/lancet-countdown-2026-1.1.1-vulnerable-
+#     populations.xlsx -> 200, 1,677,075 bytes, sha256 52081113...da94, linked from the data explorer.
+#   - Method change from the 2025 workbook: heatwaves of 3 or more days (2025: 2 or more), 1980-2025 (2025: to 2024);
+#     the over-75 columns are gone. The country sheet names places without ISO3 codes and has short rows, so only
+#     the Global sheet is read.
+#   - 1.1.5's Pct Climate Change (the percent of heat-related deaths the producer attributes to climate change) is
+#     now published from the workbook already registered; its key finding gives 71.5% for 2023.
 # Checked 2026-12-06, adding 1.1.1:
 #   - The weekly refresh re-read lancetcountdown.org/use-our-data/ today and found the licence quote below unchanged
 #     (terms check "unchanged"). The 1.1.1 workbook's "Data Guidance" sheet repeats the licence ("2.2 Data Licence",
@@ -38,7 +51,7 @@
 #     citation says "published online October 2026" without a day.
 #   - /use-of-our-logo/ and the CC licence text: no logo, no endorsement (as for lancet-countdown-2025).
 id: lancet-countdown-2026
-title: "Lancet Countdown 2026: heat-related deaths and heatwave days"
+title: "Lancet Countdown 2026: heat-related deaths and heatwave days, including for infants and over-65s"
 publisher: Lancet Countdown on Health and Climate Change (led by University College London)
 landing_url: https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality
 description: >-
@@ -47,7 +60,8 @@ description: >-
   climate change, for the world, WHO regions, Lancet Countdown regions and Human Development Index groups, with no
   country values. Indicator 1.1.1: heatwave days per person observed, expected without human-caused climate change and
   attributable to it, 2006 to 2025, for the world and 220 countries and territories. Deaths are modelled, not
-  counted.
+  counted. Indicator 1.1.1 (vulnerable populations): heatwave days per person for infants under one and adults over
+  65, 1980 to 2025, for the world.
 citation:
   type: article-journal
   title: >-
@@ -78,22 +92,24 @@ evidence:
   licence_quote: >-
     Lancet Countdown data, and associated data visualisations, are provided at no-cost under a Creative Commons
     Attribution-Non Commercial-Share Alike Licence (CC BY-NC-SA 4.0).
-  checked_on: 2026-12-06
+  checked_on: 2026-12-13
   terms_check: page
 obligations:
   attribution: >-
     Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña,
-    J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4.
+    J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay
+    (vulnerable populations). Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4.
     CC BY-NC-SA 4.0.
   attribution_modified: >-
     Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2026 report data:
     indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing
-    and J. Giguere. Romanello et al., The Lancet,
+    and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations). Romanello
+    et al., The Lancet,
     2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.
   notice: >-
     Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and
     anything built from these figures must be shared under the same licence. Indicators 1.1.5 and 1.1.1 are computed
-    from ERA5 and contain modified Copernicus Climate Change Service information {year}; neither the European Commission nor
+    from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information {year}; neither the European Commission nor
     ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
   mirror_raw: true
   no_logo: true
@@ -107,6 +123,13 @@ artifacts:
       Indicator 1.1.5, heat-related mortality: sheets DATA GUIDANCE, Global, HDI Group, LC Region and WHO Region with
       Year, Factual AF (percent of deaths attributable to heat), Factual AN (deaths attributable to heat) and Pct
       Climate Change (percent of those deaths attributable to climate change), 2006-2023. No country sheet.
+  - id: heatwave-vulnerable-1-1-1
+    url: https://data.lancetcountdown.org/downloads/2026/1.1.1/52081113e976/lancet-countdown-2026-1.1.1-vulnerable-populations.xlsx
+    format: xlsx
+    description: >-
+      Indicator 1.1.1, exposure of vulnerable populations to heatwaves: sheets Data Guidance, 2026 Report Data_Global
+      (age_band under_1 and over_65, 1980-2025, with population, total heatwave person-days and counts, and days and
+      counts per person), and Country, WHO, HDI and LC Region sheets.
   - id: heatwave-days-1-1-1
     url: https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx
     format: xlsx

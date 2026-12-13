@@ -1,14 +1,14 @@
 {
   "export": "data/v1/indicators/temp.c3s-era5-bulletin.monthly-1850-1900.json",
-  "export_sha256": "a3b6b814e4b7c1bef9247881a49aca169239bc95924e05884e1b6f6401d69b77",
+  "export_sha256": "bb40aeab08c2ca554b037d5b68f75e349566fc205e843c0017e2aa54ed6fa149",
   "indicator_id": "temp.c3s-era5-bulletin.monthly-1850-1900",
-  "key": "71ae6eb11adc358f8396dc90fcb2ca4f72599a33535f0866789c9e9467b8a3d5",
+  "key": "6ff5f08eedb6ca53791a36ce544df9fa1111243723d74d557c97bce8200b7a9d",
   "key_parts": {
     "contract_sha256": "389fd6873d9688f3b3fc868d59cc9d6f678904c85d86d590a508d5291fbf27f8",
     "inputs": {
       "c3s-era5-bulletin/global-allmonths": {
-        "manifest_sha256": "b46e70d53137da676ead4480ffc12db5a128bf464f71e39e12b37db6e87b1fcf",
-        "sha256": "22fbd43d30a700e001d8ebe63fa161083b3efdb8de778b7534fb7453d5b7e7e8"
+        "manifest_sha256": "8db59e0d224c10f43f7a2c77f9280bf4d8ef4fbc1576af2e3fb49f63a3c418d0",
+        "sha256": "fa8a115c7d167bba2d44699880ea00103ca5d00b664a0fe9f277378975cd2024"
       }
     },
     "key_files": {},
@@ -16,9 +16,10 @@
     "sources": {
       "c3s-era5-bulletin": "ec520eb36e29368edf60bd1c64d1e632a45d78cb2b9a32121f73911af599b4bb"
     },
-    "transform_sha256": "68e092127131e1b08758c37cb6e8571cc5fce06e3c9d79574e94121066163081"
+    "transform_sha256": "eb849689aba19ed055b5909b343cb5ed2c4cc65d07b8254a624d4b883ca1dc01"
   },
   "publisher_checks": [
-    {"detail": "check is for vintage 2026-08; built 2026-10", "entity": "WLD", "period": "2026-08", "quote": "August 2026 was 1.65°C above the estimated 1850-1900 pre-industrial average for the month", "source_id": "c3s-era5-bulletin", "stated": "1.65", "status": "not-applicable", "url": "https://climate.copernicus.eu/surface-air-temperature-august-2026", "vintage": "2026-08"}
+    {"detail": "check is for vintage 2026-08; built 2026-11", "entity": "WLD", "period": "2026-08", "quote": "August 2026 was 1.65°C above the estimated 1850-1900 pre-industrial average for the month", "source_id": "c3s-era5-bulletin", "stated": "1.65", "status": "not-applicable", "url": "https://climate.copernicus.eu/surface-air-temperature-august-2026", "vintage": "2026-08"},
+    {"detail": "ours 2.0485 vs stated 2.05 (tolerance ±0.005, difference 0.0015)", "entity": "WLD", "period": "2026-11", "quote": "November 2026 was 2.05°C above the estimated 1850-1900 pre-industrial average for the month", "source_id": "c3s-era5-bulletin", "stated": "2.05", "status": "pass", "url": "https://climate.copernicus.eu/surface-air-temperature-november-2026", "vintage": "2026-11"}
   ]
 }

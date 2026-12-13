@@ -101,7 +101,8 @@ that chapter's published views, or the build stops.
   comes at each level of warming (IPCC AR6 Figure SPM.6 data, modelled), with the hottest day of each year, heavy
   downpours and drought one level down and, below each, the observed series (Lancet Countdown), plus where the IPCC found these extremes increasing
   since the 1950s and its confidence in a human role (SPM.3). Its other views are what the changes mean for people:
-  heatwave days caused by the warming (and for babies and people over 65), deaths from heat of any cause and work lost,
+  heatwave days caused by the warming (and for babies and people over 65), deaths from heat of any cause (one level
+  down, the share of them the Lancet Countdown attributes to the warming) and work lost,
   children's lifetimes (Grant and others, 2025, projected), times people were forced from home by weather disasters
   (IDMC, labelled as movements and not a trend, since monitoring grew), people living below high tide (Kulp and
   Strauss, exposure, not flooding), early deaths from the smoke of burning coal, oil and gas (a harm of the burning

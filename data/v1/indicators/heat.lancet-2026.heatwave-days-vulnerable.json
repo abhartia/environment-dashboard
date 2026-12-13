@@ -1,0 +1,93 @@
+{
+  "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations). Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+  "description": "Heatwave days that adults over 65 and infants under one year old were exposed to on average each year worldwide, 1980–2025, from the Lancet Countdown's 2026 report (indicator 1.1.1, vulnerable populations). These are heatwaves of any cause as observed in ERA5-Land; the days are not attributed to climate change.",
+  "dimensions": [
+    {
+      "id": "group",
+      "label": "Group",
+      "values": [
+        {"id": "over-65", "label": "Adults over 65"},
+        {"id": "infants", "label": "Infants under 1 year old"}
+      ]
+    }
+  ],
+  "display": {
+    "decimals": 1
+  },
+  "geo_coverage": "global-only",
+  "headline_entity": "WLD",
+  "id": "heat.lancet-2026.heatwave-days-vulnerable",
+  "kind": "series",
+  "latest": {
+    "age_bp": null,
+    "dims": {
+      "group": "over-65"
+    },
+    "entity": "WLD",
+    "period": "2025",
+    "status": "final",
+    "value": 12.80097961425781
+  },
+  "licence": {
+    "name": "CC BY-NC-SA 4.0",
+    "spdx": "CC-BY-NC-SA-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "licence_class": "noncommercial",
+  "notes": [],
+  "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5 and 1.1.1 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+  "origins": [
+    {"acquisition": "automatic", "artifact_id": "heatwave-vulnerable-1-1-1", "bytes": 1677075, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-13", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/52081113e976b2d3a7f660eefda189dc18a2cbcd9ab4b33ee0cc645f2197da94.zst", "sha256": "52081113e976b2d3a7f660eefda189dc18a2cbcd9ab4b33ee0cc645f2197da94", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths and heatwave days, including for infants and over-65s", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.1/52081113e976/lancet-countdown-2026-1.1.1-vulnerable-populations.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
+  ],
+  "processing": [
+    {
+      "description": "Read the sheet '2026 Report Data_Global' of the indicator 1.1.1 vulnerable-populations workbook of the Lancet Countdown 2026 report, 1980–2025: heatwave_days_per_person for the age bands over_65 (adults over 65) and under_1 (infants under one year old), published as in the workbook.",
+      "inputs": ["52081113e976b2d3a7f660eefda189dc18a2cbcd9ab4b33ee0cc645f2197da94"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+      "transform_sha256": "d7a7c733f9e094fce153c90c142079567509264aeea6baa47d7977c1bfd02935"
+    },
+    {
+      "description": "Checked that each per-person value is the total heatwave person-days over the population, as the guidance defines it, and that the key finding's four ten-year averages (total person-days over total population across the ten years) round to the printed values. Those averages, the totals, the population, the heatwave counts and the country and regional sheets are not published.",
+      "inputs": ["52081113e976b2d3a7f660eefda189dc18a2cbcd9ab4b33ee0cc645f2197da94"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+      "transform_sha256": "d7a7c733f9e094fce153c90c142079567509264aeea6baa47d7977c1bfd02935"
+    },
+    {
+      "description": "Not joined to the 2025 report's series, which ran 1980–2024 with heatwaves of 2 or more days.",
+      "inputs": ["52081113e976b2d3a7f660eefda189dc18a2cbcd9ab4b33ee0cc645f2197da94"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026.py",
+      "transform_sha256": "d7a7c733f9e094fce153c90c142079567509264aeea6baa47d7977c1bfd02935"
+    }
+  ],
+  "published_value": null,
+  "schema_version": 1,
+  "scope": {
+    "baseline": null,
+    "basis": "A heatwave is at least three consecutive days when both the minimum and the maximum temperature exceed the local 1986–2005 95th percentile. Each value is the group's heatwave person-days over its population, from ERA5-Land temperatures and gridded demographic data (the Lancet Countdown's hybrid data for 1980–2000, WorldPop age structure from 2000). The change of demographic source may make values before and after 2000 less comparable.",
+    "bunkers": null,
+    "geography": "World",
+    "gwp": null,
+    "lulucf": null
+  },
+  "superseded_by": null,
+  "table": {
+    "dims": {
+      "group": ["over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "over-65", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants", "infants"]
+    },
+    "entity": ["WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD"],
+    "period": ["1980", "1981", "1982", "1983", "1984", "1985", "1986", "1987", "1988", "1989", "1990", "1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998", "1999", "2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "1980", "1981", "1982", "1983", "1984", "1985", "1986", "1987", "1988", "1989", "1990", "1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998", "1999", "2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+    "status": ["final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final"],
+    "value": [3.356606006622314, 3.595340490341187, 2.70963191986084, 5.918408393859863, 2.858569383621216, 2.602921485900879, 2.615999460220337, 4.107486248016357, 5.888848781585693, 3.273796319961548, 4.146383285522461, 4.415475368499756, 3.933337450027466, 2.553203582763672, 8.0101318359375, 6.807959079742432, 2.79642915725708, 4.21455192565918, 10.16298675537109, 4.741683006286621, 3.731838464736938, 5.619697570800781, 5.911820411682129, 7.545835018157959, 3.840175628662109, 6.355429649353027, 8.206338882446289, 6.248942852020264, 3.824526071548462, 4.372992515563965, 11.80460834503174, 5.771664619445801, 8.400073051452637, 8.993192672729492, 5.565110206604004, 8.29245376586914, 10.40700721740723, 9.507932662963867, 10.16460704803467, 10.51933479309082, 8.28915023803711, 7.683103084564209, 12.18938446044922, 12.65364456176758, 18.63971519470215, 12.80097961425781, 3.25276780128479, 2.704091787338257, 2.103129625320435, 5.115630149841309, 3.000940561294556, 2.348956823348999, 2.544282913208008, 4.596309661865234, 4.994067668914795, 2.529562473297119, 3.227095127105713, 3.487480163574219, 3.152908086776733, 2.301238775253296, 5.468029499053955, 5.554898738861084, 2.467696666717529, 3.280101776123047, 9.810239791870117, 3.111388206481934, 2.696800947189331, 3.180375814437866, 3.827612400054932, 5.322328567504883, 2.960737705230713, 6.391973495483398, 4.631025791168213, 4.378012180328369, 2.364704847335815, 3.829932928085327, 9.079176902770996, 3.625124931335449, 6.341256618499756, 5.437185287475586, 4.376406669616699, 6.76844596862793, 9.329338073730469, 7.122178077697754, 6.109457969665527, 8.989888191223145, 6.681156635284424, 6.287330150604248, 6.939321517944336, 10.00692749023438, 17.93306159973145, 8.69225025177002]
+  },
+  "time_basis": "calendar",
+  "title": "Heatwave days per person for adults over 65 and infants, world",
+  "unit": {
+    "code": "days",
+    "label": "days per person",
+    "short": "days"
+  },
+  "vintage": "2026 report"
+}

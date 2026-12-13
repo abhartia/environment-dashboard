@@ -3,6 +3,96 @@
 One entry per Sunday run of the data steward routine (newest first): what was refreshed, what failed and why, what
 was fixed, what depth was added, dead ends, and what the next run should do first.
 
+## 2026-12-13
+
+Back on the owner's Mac, with every Keychain key except `idmc-client-id`. The Earthdata token expires 2027-02-06 (55
+days left). Fresh worktree from origin/main (46ac2fe); snapshot cache and private exports cloned from the main
+checkout, and `snapshots pull` found all 680 snapshots cached and verified. CI and deploy were green before the run.
+
+**Refresh (ddf0ad3).** `envdash refresh`, about 75 minutes; validate 0 problems. New vintages:
+- C3S Climate Bulletin for November 2026: 2.0485 °C above 1850–1900, a record month (C3S: "2.05°C"). Before
+  trusting the jump from October's 1.75, checked it against the independent Climate Pulse daily series: its November
+  average is 1.161 °C above 1991–2020, against the bulletin's 1.1585. Now a second publisher check (2026-11), passing.
+- GISTEMP v4 2026-11 (2025 revised 1.4145 → 1.417 °C), Eurostat electricity share of final energy to 2025 (EU27
+  23.65 %), FAO FRA re-download (Cuba and Malaysia revised their official data: world forest 2025 +88 thousand ha,
+  1990–2000 net change −10,695 → −10,728 thousand ha a year), EFFIS 704,606 → 704,756 ha, AVISO of 12 December,
+  Climate Pulse to 11 December, Climate Watch (166, unchanged), Systems Change Lab (198 indicators), HadSST4, NSIDC,
+  OSI SAF. All new periods or producer revisions; no errata.
+- GFW tree cover loss fetched again with the key (values unchanged), so issue #16 closed; CEDA answered again, so the
+  three IPCC issues (#29–#31) closed.
+
+**Failed, fixed at the root.**
+- `c3s-era5-bulletin`: the November file renamed every column (`ano_pi` → `anom_1850_1900`, `month` → `date`, …) and
+  replaced "Last updated" with "Created: 2026-12-03 09:40 UTC". The transform now reads both layouts, each with its
+  own header checks; a fixture cut from the new file (`fa8a115c7d16.csv`) carries two regression tests. Every month
+  both files hold has the same value.
+- `faostat`: the catalogue read today dates the SDG domain **2027-02-28**, for a zip last modified 2026-12-09. A
+  catalogue date later than the day the catalogue was read is now refused (`faostat_bulk.vintage_of`), so food loss
+  keeps its 2026-09-29 vintage (values identical) and faostat shows as failed (new issue). The build did not re-run the
+  indicator after the helper changed (its build key covers only its own module, see BACKLOG notes), so I restored the
+  last validated export and build record from HEAD and rebuilt; the rebuild then failed on the date and kept it.
+
+**Failed, not fixable this run.**
+- `unsd-energy` (**terms check failed**, new issue): unstats.un.org/unsd/energystats/data/ now redirects to a
+  JavaScript app. The quoted clause ("may be copied freely … provided that UNSD is cited … and the use is not for
+  profit") is on neither the page nor its 760 kB script, which links only un.org's general terms of use. Frozen on its
+  last vintage; a person must read the new site's terms (BACKLOG G9).
+- `ember-yearly` by country (Cook Islands 2021: 100.498 %), `stechemesser-2024` (quote awaits the owner),
+  `unep-agr-2025` (manual), as before.
+
+Snapshot tests re-pinned to this week's files: Climate Watch retrieval date, Systems Change Lab (198 indicators of
+491 rows, 21 IEA-sourced), AVISO record of 12 December, FRA's world 1990–2000 (−10,728, with the reason in the test),
+and the FAOSTAT build test now expects the SDG refusal. Remaining snapshot failures are the expected ones: three
+UNEP-annex tests and the golden rebuild (UNEP annex, Ember by country and the SDG refusal).
+
+**Depth shipped (72c2e28): G7 step 2 and G8, both small and complete.**
+- `/people?v=vulnerable` now draws `heat.lancet-2026.heatwave-days-vulnerable` (1980–2025; adults over 65 12.8 days
+  per person in 2025, infants 8.7). Workbook `downloads/2026/1.1.1/52081113e976/…-vulnerable-populations.xlsx`; a
+  heatwave is now 3+ days, so the 2025 id, artifact and transform are retired. Checks: per-person = person-days over
+  population on every row; the key finding's four decade averages rebuilt as person-days over population all round to
+  the printed 5.1, 8.8, 7.2 and 11.5 (the plain mean of yearly values gives 7.1 and 11.3 for over-65s, so the producer
+  weights by population); 2025 is the over-65s' second-highest year, as stated. The country sheet has names but no
+  ISO3 codes and short rows, so it is not read.
+- New node `/people?v=deaths-climate`: `heat.lancet-2026.deaths-climate-share`, the share of heat-related deaths the
+  Lancet Countdown attributes to human-caused climate change, 2006–2023 (71.5 % in 2023; publisher check exact). It
+  answers the deaths view's obvious next question (its sentence says "heat of any cause"), is in `ATTRIBUTED`, and is
+  the deaths view's third card.
+- Chosen because G7 was "next run first" and G8 needs no new file; both use the already-registered source.
+
+**Visual check (built-in browser, static export on :3201).** `deaths-climate`, `deaths` and `vulnerable` at desktop
+draw their charts in one screen; the number links to `/data/heat/lancet-2026/deaths-climate-share#2023`. At 375×812
+all three have scrollHeight 812 (no scroll); the three cards on `deaths` sit at 686–782 px. No console errors.
+Screenshots of a freshly loaded view catch the fade-in while the pane is in the background; waiting a few seconds
+shows the drawn chart.
+
+**Gates.** ruff, ruff format, `pytest -q` (1,129 passed), `pytest -m snapshot` (expected failures only), `envdash
+validate` (0 problems), gen:api clean, typecheck, lint, `npm test` (243), build with check-build (5,491 files, 216
+indicators), before each commit.
+
+**Archive (7112203).** With the R2 keys back, `envdash archive --no-wayback` uploaded 989 objects, giving 199
+snapshots from the five Windows runs their `r2_key`; a rebuild put the mirror URLs in 58 data files (no value
+changed). `private push`: 11 exports. Wayback captures ran after the push: 688 targets, 144 captured, 9 pending, 535 refused
+(almost all Save Page Now 429 "limit of active sessions", as on 2026-10-25); the captures went into the final commit
+with this entry. Pacing the data captures is still worth trying.
+
+**Push.** ddf0ad3, 72c2e28 and 7112203 pushed together; CI (49119026594) and deploy (49119026528) green, and
+`/dash-data/people/deaths-climate.json` and the 2025 vulnerable headline are served live.
+
+**Releases due.** Not re-checked this run beyond what the refresh fetched: Net Zero Tracker (#23), Climate TRACE (#21),
+IUCN Red List (#27) and Living Planet (#6, owner) are still open.
+
+**Owner actions.**
+1. Re-read UNSD's energy statistics terms on the rebuilt site (unstats.un.org/unsd/econstats/energystats) and either
+   update `unsd-energy`'s `licence_quote` and `checked_on`, or record the change in `docs/sources.md` (issue
+   `source:unsd-energy`).
+2. Re-read stechemesser-2024's terms (zenodo.org/records/12773811) and set its `licence_quote` to "Creative Commons
+   Attribution 4.0 International" with `checked_on` (#28).
+3. As before: the Living Planet Report 2026 CSVs, `AGR2025_Online_Annexes.pdf`, the IDMC key. Optionally tell FAO
+   that datasets_E.json dates SDGB 2027-02-28, and Ember about its small-territory shares.
+
+**Next run first.** Re-fetch FAOSTAT (G10) and Ember. Then G7's next workbook, 1.1.3 labour (to 2025), read the same
+way. Consider fixing the build key so it covers imported helper modules (BACKLOG notes).
+
 ## 2026-12-06
 
 Fifth run on the Windows machine. `%USERPROFILE%\.secrets` holds only the Earthdata token, which expires 2027-01-24

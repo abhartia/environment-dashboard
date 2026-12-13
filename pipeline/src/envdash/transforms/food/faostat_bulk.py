@@ -539,6 +539,14 @@ def vintage_of(
     t, c = files[data.key], files[CATALOGUE.key]
     url = str(t.snapshot.url) if t.snapshot.url else ""
     updated, file_rows = catalogue_entry(c.path.read_bytes(), dataset_code, url)
+    # A date the catalogue gives that is later than the day we read the catalogue cannot be when this file was
+    # updated (datasets_E.json of 2026-12-13 dated SDGB 2027-02-28 for a zip last modified 2026-12-09); it is not
+    # used, and no other date is put in its place.
+    if updated > c.snapshot.date_accessed:
+        raise FaostatBulkError(
+            f"datasets_E.json gives {dataset_code} a DateUpdate of {updated.isoformat()}, after the catalogue was read "
+            f"on {c.snapshot.date_accessed.isoformat()}: it cannot be this file's vintage"
+        )
     if data_rows != file_rows:
         raise FaostatBulkError(
             f"datasets_E.json says {dataset_code} has {file_rows} rows but {member} has {data_rows}: the catalogue "
