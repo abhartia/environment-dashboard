@@ -1,0 +1,15 @@
+{
+  "artifact_id": "global-allmonths",
+  "command": "uv run python tests/fixtures/make_fixture.py --source c3s-era5-bulletin --artifact global-allmonths --first 12 --last 20",
+  "data_rows_total": 1043,
+  "date_accessed": "2026-12-13",
+  "fixture_bytes": 2975,
+  "fixture_sha256": "11a01968775285c4ca3e21477b626d7770d640ea430e4933c80a2eb8c93efcf6",
+  "full_bytes": 50282,
+  "full_sha256": "fa8a115c7d167bba2d44699880ea00103ca5d00b664a0fe9f277378975cd2024",
+  "header_lines": 29,
+  "licence": "CC BY 4.0 (ERA5, as licensed on the C3S Climate Data Store)",
+  "rows_kept": "data rows 1-12 and 1024-1043 of 1043",
+  "source_id": "c3s-era5-bulletin",
+  "url": "https://climate.copernicus.eu/sites/default/files/2026-12/C3S_Bulletin_temp_202611_FigSupp2a_timeseries_anomalies_ref1850-1900_global_allmonths_DATA.csv"
+}

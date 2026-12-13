@@ -1,9 +1,16 @@
 """C3S Climate Bulletin: ERA5 monthly global surface air temperature relative to 1850–1900, as C3S publishes it.
 
 Input: the Bulletin's "FigSupp2a ... ref1850-1900_global_allmonths_DATA.csv" ("Fig1b ... ref1991-2020" until the
-August 2026 bulletin) for the latest month (found through `discover`): a "#"
-header ending "Last updated: <dd Mon yyyy>", then columns month, 2t, clim_91-20, ano_91-20, offset_pi, ano_pi, in °C to
-four decimals, one row per month from January 1940.
+August 2026 bulletin) for the latest month (found through `discover`): a "#" header, then one row per month from
+January 1940 in °C. Two layouts are read, each with its own header checks (LAYOUTS):
+
+- to the October 2026 file: header ending "Last updated: <dd Mon yyyy>", columns month, 2t, clim_91-20, ano_91-20,
+  offset_pi, ano_pi;
+- from the November 2026 file (created 3 December 2026): header with "Created: <yyyy-mm-dd hh:mm> UTC", columns date,
+  t2m, clim_1991_2020, anom_1991_2020, offset_1850_1900, anom_1850_1900, the offset now printed to two decimals.
+  Every month both files hold has the same anomaly from 1850–1900.
+
+The column names below (ano_pi, offset_pi) are the first layout's; the second's mean the same.
 
 Baseline. ERA5 starts in 1940, so C3S relates it to 1850–1900 with a fixed offset per calendar month (offset_pi,
 "Monthly offset between 1850-1900 and 1991-2020"), which it estimates from Berkeley Earth, HadCRUT5 and
@@ -22,6 +29,7 @@ is the publication date and fills the {year} of the Copernicus credit line.
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -34,11 +42,38 @@ from envdash.transform import Input, InputFile, PublisherCheck, Result, Spec, Tr
 
 SOURCE = "c3s-era5-bulletin"
 ALLMONTHS = Input(SOURCE, "global-allmonths")
-COLUMNS = ["month", "2t", "clim_91-20", "ano_91-20", "offset_pi", "ano_pi"]
-HEADER_REQUIRED = (
-    "offset_pi: Monthly offset between 1850-1900 and 1991-2020",
-    "ano_pi: Monthly anomaly relative to 1850-1900",
-    "Units: deg. C",
+
+
+@dataclass(frozen=True)
+class Layout:
+    columns: list[str]
+    header_required: tuple[str, ...]
+    published_prefix: str
+    published_format: str
+
+
+LAYOUTS = (
+    Layout(
+        columns=["month", "2t", "clim_91-20", "ano_91-20", "offset_pi", "ano_pi"],
+        header_required=(
+            "offset_pi: Monthly offset between 1850-1900 and 1991-2020",
+            "ano_pi: Monthly anomaly relative to 1850-1900",
+            "Units: deg. C",
+        ),
+        published_prefix="Last updated:",
+        published_format="%d %b %Y",
+    ),
+    Layout(
+        columns=["date", "t2m", "clim_1991_2020", "anom_1991_2020", "offset_1850_1900", "anom_1850_1900"],
+        header_required=(
+            "Reference period: 1991-2020",
+            "offset_1850_1900: offset between 1850-1900 and 1991-2020 (degC)",
+            "anom_1850_1900: anomaly relative to 1850-1900, estimated as anom_1991_2020 + offset_1850_1900 (degC)",
+            "Units: degC",
+        ),
+        published_prefix="Created:",
+        published_format="%Y-%m-%d %H:%M UTC",
+    ),
 )
 # C3S renamed the file with the September 2026 bulletin (Fig1b ... ref1991-2020 became FigSupp2a ... ref1850-1900, the
 # same bytes as two other figures' files); both names are read so earlier snapshots still build.
@@ -56,11 +91,21 @@ def header_lines(raw: str) -> list[str]:
     return [ln[1:].strip() for ln in raw.splitlines() if ln.startswith("#")]
 
 
-def last_updated(raw: str) -> date:
-    found = [ln for ln in header_lines(raw) if ln.startswith("Last updated:")]
+def layout(raw: str) -> Layout:
+    """The layout whose columns the file's first data line has; an unknown header stops the build."""
+    first = next((ln for ln in raw.splitlines() if ln and not ln.startswith("#")), "")
+    found = [lay for lay in LAYOUTS if first.split(",") == lay.columns]
     if len(found) != 1:
-        raise BulletinFormatError("expected one 'Last updated:' header line")
-    return datetime.strptime(found[0].removeprefix("Last updated:").strip(), "%d %b %Y").date()
+        raise BulletinFormatError(f"columns {first!r} match no known layout")
+    return found[0]
+
+
+def last_updated(raw: str) -> date:
+    lay = layout(raw)
+    found = [ln for ln in header_lines(raw) if ln.startswith(lay.published_prefix)]
+    if len(found) != 1:
+        raise BulletinFormatError(f"expected one {lay.published_prefix!r} header line")
+    return datetime.strptime(found[0].removeprefix(lay.published_prefix).strip(), lay.published_format).date()
 
 
 def file_month(url: str | None) -> str:
@@ -72,13 +117,14 @@ def file_month(url: str | None) -> str:
 
 def parse(raw: str) -> tuple[list[Observation], dict[str, list[Decimal]]]:
     """Returns (observations of ano_pi, {calendar month "MM": the distinct offset_pi values C3S used})."""
+    lay = layout(raw)
     header = " ".join(header_lines(raw))
-    for s in HEADER_REQUIRED:
+    for s in lay.header_required:
         if s not in header:
             raise BulletinFormatError(f"header no longer says {s!r}; re-read the file before trusting these rules")
     df = pl.read_csv(raw.encode("utf-8"), comment_prefix="#", infer_schema=False)
-    if df.columns != COLUMNS:
-        raise BulletinFormatError(f"columns {df.columns} != expected {COLUMNS}")
+    if df.columns != lay.columns:
+        raise BulletinFormatError(f"columns {df.columns} != expected {lay.columns}")
     obs: list[Observation] = []
     offsets: dict[str, set[Decimal]] = {}
     for month, _t, _clim, ano, off, ano_pi in df.iter_rows():
@@ -156,6 +202,15 @@ def transforms(paths: Paths) -> list[Transform]:
                     stated="1.65",
                     quote="August 2026 was 1.65°C above the estimated 1850-1900 pre-industrial average for the month",
                     url="https://climate.copernicus.eu/surface-air-temperature-august-2026",
+                ),
+                PublisherCheck(
+                    source_id=SOURCE,
+                    vintage="2026-11",
+                    entity="WLD",
+                    period="2026-11",
+                    stated="2.05",
+                    quote="November 2026 was 2.05°C above the estimated 1850-1900 pre-industrial average for the month",
+                    url="https://climate.copernicus.eu/surface-air-temperature-november-2026",
                 ),
             ),
         )
