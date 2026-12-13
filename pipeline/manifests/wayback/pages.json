@@ -42,10 +42,10 @@
     "url": null
   },
   "https://api2.effis.emergency.copernicus.eu/statistics/v2/effis/estimatesbycountry?country=EU": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213151313",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213151313/https://api2.effis.emergency.copernicus.eu/statistics/v2/effis/estimatesbycountry?country=EU"
   },
   "https://api2.effis.emergency.copernicus.eu/statistics/v2/effis/estimatesbycountry?country=Non_EU": {
     "captured_at": "20261025121404",
@@ -175,8 +175,8 @@
   },
   "https://catalogue.ceda.ac.uk/uuid/dc6c126c95b1445d8e66d6b9f62054d4/": {
     "captured_at": null,
-    "reason": "job spn2-dae2cf457f002f4270147d4a22aebb467949d22a still running after 6 polls",
-    "status": "pending",
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_1995-2014_median_historical_ensemble_all_mean/all_countries_subnationals?_format=json": {
@@ -192,14 +192,14 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_1995-2014_p90_historical_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213151302",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213151302/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_1995-2014_p90_historical_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2020-2039_median_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -228,10 +228,10 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2020-2039_p10_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": "20261018134144",
+    "captured_at": "20261213152201",
     "reason": null,
     "status": "captured",
-    "url": "https://web.archive.org/web/20261018134144/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2020-2039_p10_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json"
+    "url": "https://web.archive.org/web/20261213152201/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2020-2039_p10_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2020-2039_p90_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
@@ -240,10 +240,10 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2020-2039_p90_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213152947",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152947/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2020-2039_p90_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2020-2039_p90_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
@@ -265,7 +265,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2040-2059_median_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -294,10 +294,10 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2040-2059_p90_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": "20261018134820",
+    "captured_at": "20261213152800",
     "reason": null,
     "status": "captured",
-    "url": "https://web.archive.org/web/20261018134820/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2040-2059_p90_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json"
+    "url": "https://web.archive.org/web/20261213152800/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2040-2059_p90_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2040-2059_p90_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
@@ -331,7 +331,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2060-2079_p10_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -373,7 +373,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2080-2099_median_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -385,7 +385,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd_climatology_annual_2080-2099_p10_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -421,7 +421,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_1995-2014_median_historical_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -433,7 +433,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_1995-2014_p10_historical_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -445,7 +445,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_1995-2014_p90_historical_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -463,7 +463,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2020-2039_median_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -516,14 +516,14 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_median_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213151412",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213151412/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_median_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_median_ssp245_ensemble_all_mean/all_countries?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -541,7 +541,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_median_ssp585_ensemble_all_mean/all_countries?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -552,16 +552,16 @@
     "url": "https://web.archive.org/web/20261025123611/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_median_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p10_ssp119_ensemble_all_mean/all_countries?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
-  },
-  "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p10_ssp126_ensemble_all_mean/all_countries?_format=json": {
-    "captured_at": "20261011184643",
+    "captured_at": "20261213151500",
     "reason": null,
     "status": "captured",
-    "url": "https://web.archive.org/web/20261011184643/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p10_ssp126_ensemble_all_mean/all_countries?_format=json"
+    "url": "https://web.archive.org/web/20261213151500/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p10_ssp119_ensemble_all_mean/all_countries?_format=json"
+  },
+  "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p10_ssp126_ensemble_all_mean/all_countries?_format=json": {
+    "captured_at": "20261213152612",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152612/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p10_ssp126_ensemble_all_mean/all_countries?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p10_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": "20261025121758",
@@ -618,10 +618,10 @@
     "url": "https://web.archive.org/web/20261025122018/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p90_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p90_ssp245_ensemble_all_mean/all_countries?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213151803",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213151803/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p90_ssp245_ensemble_all_mean/all_countries?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p90_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
@@ -642,10 +642,10 @@
     "url": "https://web.archive.org/web/20261025122235/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p90_ssp585_ensemble_all_mean/all_countries?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p90_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213152413",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152413/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2040-2059_p90_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2060-2079_median_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
@@ -679,7 +679,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2060-2079_p10_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -691,7 +691,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2060-2079_p90_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -720,10 +720,10 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2080-2099_p10_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213151400",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213151400/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2080-2099_p10_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2080-2099_p10_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
@@ -751,7 +751,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_2080-2099_p90_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -792,10 +792,10 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hi39_climatology_annual_2020-2039_p10_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213152701",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152701/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hi39_climatology_annual_2020-2039_p10_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hi39_climatology_annual_2020-2039_p10_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
@@ -805,7 +805,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hi39_climatology_annual_2020-2039_p10_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -883,8 +883,8 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hi39_climatology_annual_2060-2079_median_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "job spn2-ac2b2adc3f9adf3c798b9d0febb013cadb43ff9b still running after 6 polls",
-    "status": "pending",
+    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "status": "refused",
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hi39_climatology_annual_2060-2079_median_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
@@ -894,10 +894,10 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hi39_climatology_annual_2060-2079_median_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213152401",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152401/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hi39_climatology_annual_2060-2079_median_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hi39_climatology_annual_2060-2079_p10_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
@@ -955,7 +955,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hi39_climatology_annual_2080-2099_p10_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -990,10 +990,10 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_rx1day_climatology_annual_1995-2014_median_historical_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213152602",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152602/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_rx1day_climatology_annual_1995-2014_median_historical_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_rx1day_climatology_annual_1995-2014_p10_historical_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
@@ -1069,7 +1069,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_rx1day_climatology_annual_2040-2059_median_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -1134,10 +1134,10 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_rx1day_climatology_annual_2060-2079_median_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213152113",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152113/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_rx1day_climatology_annual_2060-2079_median_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_rx1day_climatology_annual_2060-2079_p10_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": "20261025122428",
@@ -1165,7 +1165,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_rx1day_climatology_annual_2060-2079_p90_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -1189,7 +1189,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_rx1day_climatology_annual_2080-2099_median_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -1213,7 +1213,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_rx1day_climatology_annual_2080-2099_p90_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -1267,7 +1267,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tas_anomaly_annual_2020-2039_p90_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -1381,7 +1381,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tas_anomaly_annual_2060-2079_p90_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -1440,10 +1440,10 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tas_anomaly_annual_2080-2099_p90_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213151707",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213151707/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tas_anomaly_annual_2080-2099_p90_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_1995-2014_median_historical_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
@@ -1536,10 +1536,10 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2040-2059_p10_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": "20261018134824",
+    "captured_at": "20261213152812",
     "reason": null,
     "status": "captured",
-    "url": "https://web.archive.org/web/20261018134824/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2040-2059_p10_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json"
+    "url": "https://web.archive.org/web/20261213152812/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2040-2059_p10_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2040-2059_p10_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
@@ -1548,20 +1548,20 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2040-2059_p10_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213152107",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152107/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2040-2059_p10_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2040-2059_p90_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2040-2059_p90_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -1603,7 +1603,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2060-2079_p10_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -1621,7 +1621,7 @@
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2060-2079_p90_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -1638,10 +1638,10 @@
     "url": "https://web.archive.org/web/20261025123600/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2080-2099_median_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2080-2099_median_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213152828",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152828/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2080-2099_median_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2080-2099_p10_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
@@ -1650,10 +1650,10 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2080-2099_p10_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213152606",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152606/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2080-2099_p10_ssp245_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_tr26_climatology_annual_2080-2099_p10_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": "20261018131048",
@@ -1800,10 +1800,10 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_txx_climatology_annual_2040-2059_p90_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": "20261018133157",
+    "captured_at": "20261213152003",
     "reason": null,
     "status": "captured",
-    "url": "https://web.archive.org/web/20261018133157/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_txx_climatology_annual_2040-2059_p90_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json"
+    "url": "https://web.archive.org/web/20261213152003/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_txx_climatology_annual_2040-2059_p90_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_txx_climatology_annual_2060-2079_median_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": null,
@@ -1818,10 +1818,10 @@
     "url": null
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_txx_climatology_annual_2060-2079_median_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213152901",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152901/https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_txx_climatology_annual_2060-2079_median_ssp585_ensemble_all_mean/all_countries_subnationals?_format=json"
   },
   "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_txx_climatology_annual_2060-2079_p10_ssp126_ensemble_all_mean/all_countries_subnationals?_format=json": {
     "captured_at": "20261018130629",
@@ -1925,6 +1925,18 @@
     "status": "captured",
     "url": "https://web.archive.org/web/20261018133852/https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_climatology_tas_climatology_annual_1991-2020_mean_historical_era5_x0.25_mean/global?_format=json"
   },
+  "https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_timeseries_hd35_timeseries_annual_1950-2025_mean_historical_era5_x0.25_mean/all_countries?_format=json": {
+    "captured_at": null,
+    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "status": "refused",
+    "url": null
+  },
+  "https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_timeseries_hd35_timeseries_annual_1950-2025_mean_historical_era5_x0.25_mean/global_land?_format=json": {
+    "captured_at": null,
+    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "status": "refused",
+    "url": null
+  },
   "https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_timeseries_tas_timeseries_annual_1950-2025_mean_historical_era5_x0.25_mean/all_countries?_format=json": {
     "captured_at": null,
     "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
@@ -1967,6 +1979,12 @@
     "status": "captured",
     "url": "https://web.archive.org/web/20261018134404/https://climate.copernicus.eu/sites/default/files/2026-10/C3S_Bulletin_temp_202609_FigSupp2a_timeseries_anomalies_ref1850-1900_global_allmonths_DATA.csv"
   },
+  "https://climate.copernicus.eu/sites/default/files/2026-11/C3S_Bulletin_temp_202610_FigSupp2a_timeseries_anomalies_ref1850-1900_global_allmonths_DATA.csv": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
+    "url": null
+  },
   "https://climateactiontracker.org/about/legal/": {
     "captured_at": "20261018105258",
     "reason": null,
@@ -1981,7 +1999,7 @@
   },
   "https://climateknowledgeportal.worldbank.org/": {
     "captured_at": null,
-    "reason": "The target server blocks access to https://climateknowledgeportal.worldbank.org/. (HTTP status=403)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -1990,6 +2008,12 @@
     "reason": null,
     "status": "captured",
     "url": "https://web.archive.org/web/20261011163628/https://climatetrace.org/terms"
+  },
+  "https://commission.europa.eu/legal-notice_en": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
+    "url": null
   },
   "https://coralreefwatch.noaa.gov/": {
     "captured_at": "20261025120127",
@@ -2249,6 +2273,24 @@
     "status": "refused",
     "url": null
   },
+  "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
+    "url": null
+  },
+  "https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
+    "url": null
+  },
+  "https://data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-mortality.xlsx": {
+    "captured_at": null,
+    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "status": "refused",
+    "url": null
+  },
   "https://data.un.org/ws/rest/data/UNSD,DF_UNDATA_ENERGY,1.2/A...GA/ALL/?format=csv": {
     "captured_at": null,
     "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
@@ -2281,139 +2323,139 @@
   },
   "https://doi.org/10.1016/j.enconman.2022.115312": {
     "captured_at": null,
-    "reason": "The target server cannot find https://doi.org/10.1016/j.enconman.2022.115312. (HTTP status=404)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.1016/j.foodres.2024.115213": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.1016/j.isci.2025.111784": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.1016/j.jclepro.2025.145524": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.1038/s41467-019-12808-z": {
     "captured_at": null,
-    "reason": "The target server cannot find https://doi.org/10.1038/s41467-019-12808-z. (HTTP status=404)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.1038/s41467-023-39749-y": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.1038/s41558-024-01925-3": {
-    "captured_at": null,
-    "reason": "The target server cannot find https://doi.org/10.1038/s41558-024-01925-3. (HTTP status=404)",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213140409",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213140409/https://www.nature.com/articles/s41558-024-01925-3"
   },
   "https://doi.org/10.1038/s41586-025-08907-1": {
     "captured_at": null,
-    "reason": "The target server cannot find https://doi.org/10.1038/s41586-025-08907-1. (HTTP status=404)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.1038/s41598-022-14715-8": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.1038/s41598-022-25341-9": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.1038/s43016-023-00795-w": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.1088/1748-9326/aa7541": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.1088/1748-9326/ab8589": {
     "captured_at": null,
-    "reason": "The target server cannot find https://doi.org/10.1088/1748-9326/ab8589. (HTTP status=404)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.1371/journal.pone.0270155": {
     "captured_at": null,
-    "reason": "The target server cannot find https://doi.org/10.1371/journal.pone.0270155. (HTTP status=404)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.17617/3.T7XAXH": {
     "captured_at": null,
-    "reason": "The target server cannot find https://doi.org/10.17617/3.T7XAXH. (HTTP status=404)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.3390/en12030542": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.3390/foods12112211": {
     "captured_at": null,
-    "reason": "The target server cannot find https://doi.org/10.3390/foods12112211. (HTTP status=404)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.5194/essd-18-3211-2026": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.5281/zenodo.12773811": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.5281/zenodo.21494229": {
     "captured_at": null,
-    "reason": "The target server cannot find https://doi.org/10.5281/zenodo.21494229. (HTTP status=404)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.5281/zenodo.6382554": {
     "captured_at": null,
-    "reason": "The target server cannot find https://doi.org/10.5281/zenodo.6382554. (HTTP status=404)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.59117/20.500.11822/48798": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://doi.org/10.59117/20.500.11822/48854": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -2461,7 +2503,7 @@
   },
   "https://edgar.jrc.ec.europa.eu/dataset_ghg2026": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -2509,19 +2551,19 @@
   },
   "https://emissions-inequality.org/": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://emissions-inequality.org/about/": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://essd.copernicus.org/articles/18/3211/2026/": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -2538,10 +2580,10 @@
     "url": "https://web.archive.org/web/20261012142459/https://essd.copernicus.org/articles/18/3889/2026/essd-18-3889-2026.pdf"
   },
   "https://files.ember-energy.org/public-downloads/ember_electricity_data_methodology.pdf": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213151601",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213151601/https://files.ember-energy.org/public-downloads/ember_electricity_data_methodology.pdf"
   },
   "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_monthly_global.csv": {
     "captured_at": "20261018131228",
@@ -2579,6 +2621,12 @@
     "status": "captured",
     "url": "https://web.archive.org/web/20261018111841/https://fra-data.fao.org/assessments/fra/2025/WO/home/overview/"
   },
+  "https://github.com/SantanderMetGroup/ATLAS/tree/devel/reference-regions": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
+    "url": null
+  },
   "https://globalenergymonitor.org/projects/global-coal-plant-tracker/": {
     "captured_at": "20261011171457",
     "reason": null,
@@ -2593,8 +2641,8 @@
   },
   "https://gml.noaa.gov/about/disclaimer.html": {
     "captured_at": null,
-    "reason": "job spn2-19dd21936826e716872121098eaade87c1411a99 still running after 6 polls",
-    "status": "pending",
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
     "url": null
   },
   "https://gml.noaa.gov/aggi/AGGI_Table.csv": {
@@ -2605,31 +2653,31 @@
   },
   "https://gml.noaa.gov/aggi/NOAA_Annual_Mean_MoleFractions.csv": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://gml.noaa.gov/aggi/aggi.html": {
     "captured_at": null,
-    "reason": "The target server blocks access to https://gml.noaa.gov/aggi/aggi.html. (HTTP status=403)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://gml.noaa.gov/ccgg/trends/": {
     "captured_at": null,
-    "reason": "The target server blocks access to https://gml.noaa.gov/ccgg/trends/. (HTTP status=403)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://gml.noaa.gov/ccgg/trends_doi.html": {
     "captured_at": null,
-    "reason": "The target server blocks access to https://gml.noaa.gov/ccgg/trends_doi.html. (HTTP status=403)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_annmean_gl.csv": {
     "captured_at": null,
-    "reason": "The target server blocks access to https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_annmean_gl.csv. (HTTP status=403)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -2659,7 +2707,7 @@
   },
   "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv": {
     "captured_at": null,
-    "reason": "The target server blocks access to https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv. (HTTP status=403)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -2694,10 +2742,10 @@
     "url": "https://web.archive.org/web/20261025123005/https://hahana.soest.hawaii.edu/hot/hotco2/HOT_surface_CO2.txt"
   },
   "https://hahana.soest.hawaii.edu/hot/hotco2/HOT_surface_CO2_readme.pdf": {
-    "captured_at": "20261018132908",
+    "captured_at": "20261213151945",
     "reason": null,
     "status": "captured",
-    "url": "https://web.archive.org/web/20261018132908/https://hahana.soest.hawaii.edu/hot/hotco2/HOT_surface_CO2_readme.pdf"
+    "url": "https://web.archive.org/web/20261213151945/https://hahana.soest.hawaii.edu/hot/hotco2/HOT_surface_CO2_readme.pdf"
   },
   "https://hahana.soest.hawaii.edu/hot/hotco2/hotco2.html": {
     "captured_at": "20261018112424",
@@ -2808,10 +2856,10 @@
     "url": "https://web.archive.org/web/20261012142652/https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.1.1_Vulnerable_Data-Download_2025-Lancet-Countdown-Report-1.xlsx"
   },
   "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.1.3_PWHL_Data-Download_2025-Lancet-Countdown-Report_v2-1.xlsx": {
-    "captured_at": "20261025121459",
+    "captured_at": "20261213151203",
     "reason": null,
     "status": "captured",
-    "url": "https://web.archive.org/web/20261025121459/https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.1.3_PWHL_Data-Download_2025-Lancet-Countdown-Report_v2-1.xlsx"
+    "url": "https://web.archive.org/web/20261213151203/https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.1.3_PWHL_Data-Download_2025-Lancet-Countdown-Report_v2-1.xlsx"
   },
   "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.1.5_Data-Download_2025-Lancet-Countdown-Report-1.xlsx": {
     "captured_at": "20261012143234",
@@ -2833,7 +2881,7 @@
   },
   "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.3_Data-Download_2025-Lancet-Countdown-Report-1.xlsx": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -2965,19 +3013,19 @@
   },
   "https://ora.ox.ac.uk/objects/uuid:b0b53649-5e93-4415-bf07-6b0b1227172f": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://osi-saf.eumetsat.int/products/osi-420-a": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/nh/ice_extent_nh_sii-v3p0_daily.txt": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -2995,25 +3043,25 @@
   },
   "https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/sh/ice_extent_sh_sii-v3p0_monthly.txt": {
     "captured_at": null,
-    "reason": "job spn2-0e622fd24144446345fd1e5c1071ad03c3ba63a2 still running after 6 polls",
-    "status": "pending",
+    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "status": "refused",
     "url": null
   },
   "https://osuva.uwasa.fi/server/api/core/bitstreams/a7579096-fe2c-4c0e-8e3c-0b0626d919df/content": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://ourairports.com/data/": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://ourworldindata.org/environmental-impacts-of-food": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -3097,7 +3145,7 @@
   },
   "https://ramadda.data.bas.ac.uk/repository/entry/get/imbie3_greenland_Gt_partitioned.csv?entryid=synth%3A128c5e33-5224-4197-82f0-19dcc95b80a0%3AL2ltYmllM19ncmVlbmxhbmRfR3RfcGFydGl0aW9uZWQuY3N2": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -3173,15 +3221,33 @@
     "status": "captured",
     "url": "https://web.archive.org/web/20261025123511/https://raw.githubusercontent.com/ClimateIndicator/data/0f2765dc2e96c98aebceb78fb12cd28fcfb9ac6f/data/base/extreme_temperatures/txx_timeseries.csv"
   },
+  "https://raw.githubusercontent.com/ClimateIndicator/data/0f2765dc2e96c98aebceb78fb12cd28fcfb9ac6f/data/base/marine_heatwave_days/MHW_days_per_year_combined.csv": {
+    "captured_at": null,
+    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "status": "refused",
+    "url": null
+  },
   "https://raw.githubusercontent.com/GlobalEnergyMonitor/gem-tracker-metadata-audit/8e04714adfae4edce806f52209bc7c49a14afb11/metadata/global_coal_plant_tracker_january_2026.json": {
     "captured_at": "20261011171520",
     "reason": null,
     "status": "captured",
     "url": "https://web.archive.org/web/20261011171520/https://raw.githubusercontent.com/GlobalEnergyMonitor/gem-tracker-metadata-audit/8e04714adfae4edce806f52209bc7c49a14afb11/metadata/global_coal_plant_tracker_january_2026.json"
   },
-  "https://scrippsco2.ucsd.edu/data/atmospheric-co2-data/sampling-station-records/mauna-loa-observatory-hawaii/": {
+  "https://raw.githubusercontent.com/SantanderMetGroup/ATLAS/578a69b3e5a4ea3f28cee38a6470e3f65c8552e0/reference-regions/WGI-reference-regions-v4/IPCC-WGI-reference-regions-v4_coordinates.csv": {
     "captured_at": null,
     "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "status": "refused",
+    "url": null
+  },
+  "https://raw.githubusercontent.com/SantanderMetGroup/ATLAS/devel/LICENSE.md": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
+    "url": null
+  },
+  "https://scrippsco2.ucsd.edu/data/atmospheric-co2-data/sampling-station-records/mauna-loa-observatory-hawaii/": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -3211,13 +3277,13 @@
   },
   "https://systemschangelab.org/download": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://systemschangelab.org/licensing": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -3241,7 +3307,7 @@
   },
   "https://unstats.un.org/unsd/methodology/m49/": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -3349,19 +3415,19 @@
   },
   "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10326079/fullTextXML": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10365988/fullTextXML": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11803245/fullTextXML": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -3396,10 +3462,10 @@
     "url": "https://web.archive.org/web/20261025112131/https://www.eia.gov/consumption/residential/data/2020/index.php?view=consumption"
   },
   "https://www.eia.gov/consumption/residential/data/2020/pdf/2020%20RECS%20CE%20Methodology%20-%20Monthly%20Appendix%20-%20Final.pdf": {
-    "captured_at": "20261011184611",
+    "captured_at": "20261213152600",
     "reason": null,
     "status": "captured",
-    "url": "https://web.archive.org/web/20261011184611/https://www.eia.gov/consumption/residential/data/2020/pdf/2020%20RECS%20CE%20Methodology%20-%20Monthly%20Appendix%20-%20Final.pdf"
+    "url": "https://web.archive.org/web/20261213152600/https://www.eia.gov/consumption/residential/data/2020/pdf/2020%20RECS%20CE%20Methodology%20-%20Monthly%20Appendix%20-%20Final.pdf"
   },
   "https://www.eia.gov/international/data/world": {
     "captured_at": "20261025112111",
@@ -3421,8 +3487,8 @@
   },
   "https://www.eia.gov/outlooks/aeo/electricity_generation/index.php": {
     "captured_at": null,
-    "reason": "job spn2-76cd5a97ba786cd176d33643d979739772442aa4 still running after 6 polls",
-    "status": "pending",
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
     "url": null
   },
   "https://www.eia.gov/outlooks/aeo/electricity_generation/pdf/LCOE_report.pdf": {
@@ -3445,13 +3511,13 @@
   },
   "https://www.energyinst.org/__data/assets/file/0004/1827616/Statistical-Review-of-World-Energy-PDF-Report.pdf": {
     "captured_at": null,
-    "reason": "The target server blocks access to https://www.energyinst.org/__data/assets/file/0004/1827616/Statistical-Review-of-World-Energy-PDF-Report.pdf. (HTTP status=403)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://www.energyinst.org/statistical-review": {
     "captured_at": null,
-    "reason": "The target server blocks access to https://www.energyinst.org/statistical-review. (HTTP status=403)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -3475,7 +3541,13 @@
   },
   "https://www.gbif.org/dataset/19491596-35ae-4a91-9a98-85cf505f1bd3": {
     "captured_at": null,
-    "reason": "The target server blocks access to https://www.gbif.org/dataset/19491596-35ae-4a91-9a98-85cf505f1bd3. (HTTP status=403)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
+    "url": null
+  },
+  "https://www.gdacs.org/": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -3583,13 +3655,13 @@
   },
   "https://www.irena.org/Publications/2026/Jul/Renewable-Power-Generation-Costs-in-2025": {
     "captured_at": null,
-    "reason": "The target server blocks access to https://www.irena.org/Publications/2026/Jul/Renewable-Power-Generation-Costs-in-2025. (HTTP status=403)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://www.irena.org/Publications/2026/Mar/Renewable-capacity-statistics-2026": {
     "captured_at": null,
-    "reason": "The target server blocks access to https://www.irena.org/Publications/2026/Mar/Renewable-capacity-statistics-2026. (HTTP status=403)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -3618,10 +3690,10 @@
     "url": "https://web.archive.org/web/20261025112933/https://www.metoffice.gov.uk/hadobs/hadcrut5/"
   },
   "https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.annual.csv": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213152712",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152712/https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.annual.csv"
   },
   "https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.monthly.csv": {
     "captured_at": "20261025120722",
@@ -3713,6 +3785,18 @@
     "status": "captured",
     "url": "https://web.archive.org/web/20261025115748/https://www.naturvardsverket.se/om-oss/om-webbplatsen/struktur-och-funktion/"
   },
+  "https://www.ncei.noaa.gov/access/billions/": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
+    "url": null
+  },
+  "https://www.ncei.noaa.gov/access/billions/time-series/US/1980-2024.csv": {
+    "captured_at": null,
+    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "status": "refused",
+    "url": null
+  },
   "https://www.ncei.noaa.gov/access/global-ocean-heat-content/": {
     "captured_at": "20261008163938",
     "reason": null,
@@ -3727,7 +3811,7 @@
   },
   "https://www.ncei.noaa.gov/data/noaa-global-surface-temperature/v6.1/access/timeseries/00_Readme_timeseries.txt": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -3738,6 +3822,12 @@
     "url": null
   },
   "https://www.ncei.noaa.gov/data/noaa-global-surface-temperature/v6.1/access/timeseries/aravg.ann.land_ocean.60N.90N.v6.1.0.202609.asc": {
+    "captured_at": null,
+    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "status": "refused",
+    "url": null
+  },
+  "https://www.ncei.noaa.gov/data/noaa-global-surface-temperature/v6.1/access/timeseries/aravg.ann.land_ocean.60N.90N.v6.1.0.202610.asc": {
     "captured_at": null,
     "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
     "status": "refused",
@@ -3755,6 +3845,12 @@
     "status": "refused",
     "url": null
   },
+  "https://www.ncei.noaa.gov/data/noaa-global-surface-temperature/v6.1/access/timeseries/aravg.ann.land_ocean.90S.90N.v6.1.0.202610.asc": {
+    "captured_at": null,
+    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "status": "refused",
+    "url": null
+  },
   "https://www.ncei.noaa.gov/data/noaa-global-surface-temperature/v6.1/access/timeseries/aravg.mon.land_ocean.90S.90N.v6.1.0.202608.asc": {
     "captured_at": null,
     "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
@@ -3767,15 +3863,21 @@
     "status": "refused",
     "url": null
   },
-  "https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/pentad/pent_h22-w0-2000m.dat": {
+  "https://www.ncei.noaa.gov/data/noaa-global-surface-temperature/v6.1/access/timeseries/aravg.mon.land_ocean.90S.90N.v6.1.0.202610.asc": {
     "captured_at": null,
     "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
     "status": "refused",
     "url": null
   },
+  "https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/pentad/pent_h22-w0-2000m.dat": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
+    "url": null
+  },
   "https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/pentad/pent_h22-w0-700m.dat": {
     "captured_at": null,
-    "reason": "The target server cannot find https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/pentad/pent_h22-w0-700m.dat. (HTTP status=404)",
+    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
     "status": "refused",
     "url": null
   },
@@ -3793,7 +3895,7 @@
   },
   "https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-p0-2000m.dat": {
     "captured_at": null,
-    "reason": "The target server cannot find https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-p0-2000m.dat. (HTTP status=404)",
+    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
     "status": "refused",
     "url": null
   },
@@ -3857,6 +3959,18 @@
     "status": "refused",
     "url": null
   },
+  "https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/202611/oisst-avhrr-v02r01.20261114.nc": {
+    "captured_at": "20261213152726",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152726/https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/202611/oisst-avhrr-v02r01.20261114.nc"
+  },
+  "https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/202612/oisst-avhrr-v02r01.20261204_preliminary.nc": {
+    "captured_at": null,
+    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "status": "refused",
+    "url": null
+  },
   "https://www.ncei.noaa.gov/data/snow-cover-extent/access/nhsce_v01r01_19661004_20260831.nc": {
     "captured_at": null,
     "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
@@ -3869,21 +3983,27 @@
     "status": "refused",
     "url": null
   },
+  "https://www.ncei.noaa.gov/data/snow-cover-extent/access/nhsce_v01r01_19661004_20261130.nc": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
+    "url": null
+  },
   "https://www.ncei.noaa.gov/products/climate-data-records/snow-cover-extent": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://www.ncei.noaa.gov/products/land-based-station/noaa-global-temp": {
     "captured_at": null,
-    "reason": "The target server cannot find https://www.ncei.noaa.gov/products/land-based-station/noaa-global-temp. (HTTP status=404)",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://www.ncei.noaa.gov/products/optimum-interpolation-sst": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -3919,7 +4039,7 @@
   },
   "https://www.oecd.org/en/about/terms-conditions.html": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -3931,15 +4051,15 @@
   },
   "https://www.research-collection.ethz.ch/server/api/core/bitstreams/f05ee96a-2609-4502-8e74-a2e94de5e534/content": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://www.sei-eqtrans-dev.net/api/countryTotals/search.php": {
-    "captured_at": "20261011183546",
+    "captured_at": "20261213152301",
     "reason": null,
     "status": "captured",
-    "url": "https://web.archive.org/web/20261011183546/https://www.sei-eqtrans-dev.net/api/countryTotals/search.php"
+    "url": "https://web.archive.org/web/20261213152301/https://www.sei-eqtrans-dev.net/api/countryTotals/search.php"
   },
   "https://www.sei-eqtrans-dev.net/api/globalDataByYear/search.php": {
     "captured_at": "20261025123202",
@@ -3960,10 +4080,10 @@
     "url": "https://web.archive.org/web/20261008171613/https://www.sei-eqtrans-dev.net/api/historicalDataByCountry/search.php?country=CHE&startyear=1990&endyear=2023"
   },
   "https://www.sei-eqtrans-dev.net/api/historicalDataByCountry/search.php?country=GBR&startyear=1990&endyear=2023": {
-    "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
-    "status": "refused",
-    "url": null
+    "captured_at": "20261213152935",
+    "reason": null,
+    "status": "captured",
+    "url": "https://web.archive.org/web/20261213152935/https://www.sei-eqtrans-dev.net/api/historicalDataByCountry/search.php?country=GBR&startyear=1990&endyear=2023"
   },
   "https://www.sei-eqtrans-dev.net/api/historicalDataByCountry/search.php?country=USA&startyear=1990&endyear=2023": {
     "captured_at": "20261011184452",
@@ -4003,13 +4123,13 @@
   },
   "https://www.stateofcdr.org/asset/SoCDR-Edition-3-Chapter-7.csv": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
   "https://www.stateofcdr.org/data-portal/3rd-edition": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -4030,6 +4150,18 @@
     "reason": null,
     "status": "captured",
     "url": "https://web.archive.org/web/20261018123554/https://www.worldbank.org/ext/en/legal/terms-conditions/datasets"
+  },
+  "https://www.worldweatherattribution.org/about-this-site/": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
+    "url": null
+  },
+  "https://www.worldweatherattribution.org/analyses/": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
+    "url": null
   },
   "https://zenodo.org/api/records/12773811/files/CAPMF_policies_names.csv/content": {
     "captured_at": "20261011181622",
@@ -4099,7 +4231,7 @@
   },
   "https://zenodo.org/api/records/17417124/files/GCB2025v15_MtCO2_flat.csv/content": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -4111,7 +4243,7 @@
   },
   "https://zenodo.org/api/records/17417124/files/GCB2025v15_percapita_flat.csv/content": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -4135,7 +4267,7 @@
   },
   "https://zenodo.org/records/12773811": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
@@ -4159,7 +4291,13 @@
   },
   "https://zenodo.org/records/17417124": {
     "captured_at": null,
-    "reason": "HTTP 429, no job_id: You have already reached the limit of active Save Page Now sessions. Please wait for a minute and then try again.",
+    "reason": "ConnectError: [Errno 61] Connection refused",
+    "status": "refused",
+    "url": null
+  },
+  "https://zenodo.org/records/22876287": {
+    "captured_at": null,
+    "reason": "ConnectError: [Errno 61] Connection refused",
     "status": "refused",
     "url": null
   },
