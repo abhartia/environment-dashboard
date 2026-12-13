@@ -88,7 +88,7 @@ export function EventsBoard({ events, heading, intro }: { events: BoardEvent[]; 
 
   return (
     <>
-      <div className="flex min-h-0 flex-col gap-3 lg:row-span-2">
+      <div className="flex min-h-0 flex-col gap-3 lg:row-span-3">
         <div className="flex flex-col gap-1">
           <h1 className="text-3xl leading-none font-black tracking-tight">{heading}</h1>
           <p className="text-sm text-muted-foreground">{intro}</p>
@@ -170,6 +170,15 @@ function EventsMap({ events, selected, onSelect }: { events: BoardEvent[]; selec
     return {
       projection,
       shapes: land.features.map((f) => ({ id: String(f.id), d: path(f) ?? "" })),
+      // Each country's representative point (a point inside it), where a study with no coordinates of its own is
+      // marked: a ring, not a dot, because it says "somewhere in this country", not where.
+      inside: new Map(
+        fc.features.flatMap((f) => {
+          const rp = f.properties?.rp;
+          const xy = rp ? projection(rp) : null;
+          return xy ? [[String(f.id), xy] as const] : [];
+        }),
+      ),
     };
   }, [world.data, size]);
 
@@ -178,9 +187,9 @@ function EventsMap({ events, selected, onSelect }: { events: BoardEvent[]; selec
   const colour = open ? familyOf(open.hazard).colour : "transparent";
 
   return (
-    <div ref={ref} className="relative min-h-[180px] overflow-hidden rounded-xl bg-paper lg:col-start-2 lg:row-start-1">
+    <div ref={ref} className="relative min-h-[180px] overflow-hidden rounded-xl bg-paper lg:col-start-2 lg:row-start-2">
       {drawn && size ? (
-        <svg width={size.w} height={size.h} className="absolute inset-0" role="img" aria-label="World map of the events in the list: a dot for each alert, the countries of the open event shaded">
+        <svg width={size.w} height={size.h} className="absolute inset-0" role="img" aria-label="World map of the events in the list: a dot where each GDACS alert is centred, a ring in each country of a study with no alert, and the countries of an open study shaded">
           <g>
             {drawn.shapes.map((s) => (
               <path
@@ -216,6 +225,30 @@ function EventsMap({ events, selected, onSelect }: { events: BoardEvent[]; selec
                   </circle>
                 );
               })}
+            {events
+              .filter((e) => !e.point)
+              .flatMap((e) =>
+                e.countries.flatMap((c) => {
+                  const xy = drawn.inside.get(c);
+                  if (!xy) return [];
+                  const on = e.id === selected;
+                  return [
+                    <circle
+                      key={`${e.id}-${c}`}
+                      cx={xy[0]}
+                      cy={xy[1]}
+                      r={on ? 6 : 4}
+                      fill="#ffffff"
+                      stroke={familyOf(e.hazard).colour}
+                      strokeWidth={on ? 3 : 1.75}
+                      className="cursor-pointer"
+                      onClick={() => onSelect(e.id)}
+                    >
+                      <title>{`${e.title} (studied; marked at the country, not the place)`}</title>
+                    </circle>,
+                  ];
+                }),
+              )}
             {open?.point
               ? (() => {
                   const xy = drawn.projection(open.point);

@@ -1,0 +1,30 @@
+{
+  "export": "data/v1/indicators/extremes.igcc-2025.marine-heatwave-days.json",
+  "export_sha256": "f1d85c6260565351d6ee581cff1619bdbd7a1308479e0e3ac44e690ff5365012",
+  "indicator_id": "extremes.igcc-2025.marine-heatwave-days",
+  "key": "0d35158ed662999829d788ec95d579d35bd8b7df254b7cbf2d62d91f2f45e5ad",
+  "key_parts": {
+    "contract_sha256": "389fd6873d9688f3b3fc868d59cc9d6f678904c85d86d590a508d5291fbf27f8",
+    "inputs": {
+      "igcc-2025/data-igcc-2025a": {
+        "manifest_sha256": "00b6dafec016ef321515f4393f7e751a8b0c833ccc9b9c364ab5d3d9296898a9",
+        "sha256": "04658ff91053808aced03f65dc977311668aec1610ec83bec72fff303dcbcbcd"
+      },
+      "igcc-2025/essd-paper-pdf": {
+        "manifest_sha256": "211c667ad674f48f18667b913051c239b1f42a03baad46d4e9d863ac9f9d5371",
+        "sha256": "795eb30a2ed5defdffb78499b0c3eac2314eac3a4ab5d7e9f093bef336acafeb"
+      },
+      "igcc-2025/mhw-days": {
+        "manifest_sha256": "ac7284abe555d9bb54c1d65ce529d74e7d16d98c08d1d92a6a093c25e40a983e",
+        "sha256": "77c166c891c797828dafd7bb7b6a7a73a9033e42d92c349b7cdc41fb725458f2"
+      }
+    },
+    "key_files": {},
+    "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+    "sources": {
+      "igcc-2025": "ba56c978c0a74dc9d7431a9d4ab5a4cdaa7c3dfedb06f4492c4fd1c5d566bec2"
+    },
+    "transform_sha256": "a6b53a1a694ed8606c768922b0494a539bb437f2fae9588c77b366e836b8ed56"
+  },
+  "publisher_checks": []
+}

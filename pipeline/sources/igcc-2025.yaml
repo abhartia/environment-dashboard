@@ -27,6 +27,14 @@
 # 1950-2025 with no gaps, Berkeley 1955-2023, HadEX3 1961-2018. The ESSD paper (Sect. 10.1, printed p. 3911, PDF
 # page 23) gives the anomalies "relative to 1961–1990" and adds "an offset of 0.51 °C" only to express them relative
 # to 1850-1900; the file holds the 1961-1990 anomalies.
+# Marine heatwave file (added 2026-12-13; evidence docs/research/sources-extremes-2026-10-12.json, research[1]
+# candidates[0], verdict "confirmed", and docs/research/sources-events-2026-12-13.json): only the ERA5 column of
+# data/base/marine_heatwave_days/MHW_days_per_year_combined.csv is used, the one series covering 1940-2025; the
+# satellite columns start in 1982-1985 and the mean column mixes whichever exist. ERA5 is under the Copernicus notice
+# below, which now names both ERA5 series. Checked 2026-12-13: raw.githubusercontent.com at the release commit, HTTP
+# 200, 3,415 bytes; byte-identical to the same path in the Zenodo zip (re-checked on every build). The ESSD paper
+# (Sect. 10.2, PDF pages 23-24) gives the definition and Table 10's decade means, which the build checks against the
+# file.
 # Artifact checked 2026-10-04: Zenodo API file URL HTTP 200, 1,495,354 bytes, md5 0ad608c0adb5aed35136d7f1f318c80a
 # (matches the record), no ETag or Last-Modified (so conditional: false). IGCC-2025a (record 21494229, 22 Jul 2026)
 # is the latest version of concept doi:10.5281/zenodo.7883757. The zip unpacks to ClimateIndicator-data-0f2765d/.
@@ -116,9 +124,9 @@ obligations:
     Syst. Sci. Data 18, 3889–3933, doi:10.5194/essd-18-3889-2026; data: Smith et al. (2026), version IGCC-2025a,
     doi:10.5281/zenodo.21494229. CC BY 4.0.
   notice: >-
-    IGCC's hottest day of the year over land (TXx) is computed from ERA5 and contains modified Copernicus Climate
-    Change Service information {year}; neither the European Commission nor ECMWF is responsible for any use that may
-    be made of the Copernicus information or data it contains.
+    IGCC's hottest day of the year over land (TXx) and marine heatwave days are computed from ERA5 and contain
+    modified Copernicus Climate Change Service information {year}; neither the European Commission nor ECMWF is
+    responsible for any use that may be made of the Copernicus information or data it contains.
   mirror_raw: true
 acquisition: automatic
 artifacts:
@@ -192,6 +200,13 @@ artifacts:
       grid cell's highest daily maximum temperature of the year (TXx), as anomalies relative to 1961-1990 in degrees
       C, one column per dataset: ERA5 (1950-2025), Berkeley (1955-2023) and HadEX3 (1961-2018). Only the ERA5 column
       is used.
+  - id: mhw-days
+    url: https://raw.githubusercontent.com/ClimateIndicator/data/0f2765dc2e96c98aebceb78fb12cd28fcfb9ac6f/data/base/marine_heatwave_days/MHW_days_per_year_combined.csv
+    format: csv
+    description: >-
+      data/base/marine_heatwave_days/MHW_days_per_year_combined.csv at IGCC-2025a: the global mean (60S-60N) number of
+      marine heatwave days per year, one column per dataset: OISST (1982-2025), OSTIA (1982-2025), CRW (1985-2025),
+      ERA5 (1940-2025) and their mean. Only the ERA5 column is used.
   - id: essd-paper-pdf
     url: https://essd.copernicus.org/articles/18/3889/2026/essd-18-3889-2026.pdf
     format: pdf

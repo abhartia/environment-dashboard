@@ -1,6 +1,6 @@
 """Indicators of Global Climate Change 2025 (IGCC; Forster et al. 2026, data release IGCC-2025a).
 
-Five indicators, all in this one module so that its sha256 (recorded in every processing step and build key) covers
+Six indicators, all in this one module so that its sha256 (recorded in every processing step and build key) covers
 every line of code that decides them:
 
 - warming.igcc-2025.human-induced-2025: IGCC's headline, human-induced warming in 2025 (1.37 [1.1 to 1.7] °C) by the
@@ -12,7 +12,9 @@ every line of code that decides them:
 - budget.igcc-2025.remaining-1p5: the remaining carbon budget for 1.5 °C (50% likelihood) from the start of 2026,
   quoted from the paper and cross-checked against the data file it was rounded from;
 - extremes.igcc-2025.txx-land: the land average of the hottest day of the year (TXx) relative to 1961–1990, ERA5
-  column only, 1950–2025.
+  column only, 1950–2025;
+- extremes.igcc-2025.marine-heatwave-days: the average number of marine heatwave days a year over the ocean between
+  60° S and 60° N, ERA5 column only, 1940–2025, checked against the paper's table of decade means.
 
 Dates and DOIs per origin. The data files (the zip and the CSVs) carry the release date of IGCC-2025a (22 July 2026)
 and the data DOI; the paper PDF carries the paper's publication date (11 June 2026) and its own DOI
@@ -125,6 +127,7 @@ ERF_P05 = Input(SOURCE, "erf-p05-aggregates")
 ERF_P95 = Input(SOURCE, "erf-p95-aggregates")
 RCB = Input(SOURCE, "rcb-magicc-hdt-1p24")
 TXX = Input(SOURCE, "txx-timeseries")
+MHW = Input(SOURCE, "mhw-days")
 PAPER = Input(SOURCE, "essd-paper-pdf")
 
 PAPER_DOI = "10.5194/essd-18-3889-2026"
@@ -154,6 +157,7 @@ RAW_URL = re.compile(r"^https://raw\.githubusercontent\.com/ClimateIndicator/dat
 DEGC = Unit(code="degC", label="degrees Celsius", short="°C")
 WM2 = Unit(code="W/m2", label="watts per square metre", short="W/m²")
 GTCO2 = Unit(code="GtCO2", label="billion tonnes of carbon dioxide", short="Gt CO₂")
+MHW_DAYS = Unit(code="days", label="marine heatwave days per year, average over the ocean", short="days")
 
 
 class IgccFormatError(ValueError):
@@ -925,6 +929,107 @@ def _txx(files: dict[str, InputFile]) -> Result:
     )
 
 
+# --- marine heatwave days ----------------------------------------------------------------------------------------
+
+MHW_COLUMNS = ["time", "timebound_lower", "timebound_upper", "OISST", "OSTIA", "CRW", "ERA5", "mean"]
+MHW_COLUMN = "ERA5"
+MHW_PAGE = 23
+"""PDF page 23 = printed p. 3911 (ESSD Sect. 10.2); Table 10 and the rest of the section are on page 24."""
+MHW_METHOD_QUOTE = (
+    "MHWs here are defined at each ocean grid cell as days when the deseasonalized SST exceeds the local daily 99th "
+    "percentile within an 11 d moving window relative to a climatological baseline (i.e., 1985–2014)"
+)
+MHW_AREA_QUOTE = "We consider MHWs only between 60° S and 60° N"
+MHW_TABLE_PAGE = 24
+MHW_TABLE_QUOTE = (
+    "OISST OSTIA ERA5 CRW Mean 2000–2009 23 27 33 21 26 2007–2016 34 36 43 34 36 2010–2019 40 43 49 41 43 "
+    "2011–2020∗ 41 44 50 42 44 2012–2021 42 45 51 43 45 2013–2022 45 47 54 45 48 2014–2023 49 51 58 50 52 "
+    "2015–2024 54 55 63 55 57 2016–2025 54 56 65 57 58"
+)
+MHW_TABLE = re.compile(
+    r"(?P<lo>\d{4})–(?P<hi>\d{4})∗? (?P<oisst>\d+) (?P<ostia>\d+) (?P<era5>\d+) (?P<crw>\d+) (?P<mean>\d+)"
+)
+MHW_MISSING = "MHW_days_per_year_combined.csv has no ERA5 value for this year"
+
+
+def mhw_series(raw: bytes) -> dict[str, Decimal | None]:
+    """{year: ERA5 marine heatwave days, or None where the cell is empty}, in file order."""
+    name = "MHW_days_per_year_combined.csv"
+    cols, rows = read_rows(raw, name, tuple(MHW_COLUMNS))
+    if cols != MHW_COLUMNS:
+        raise IgccFormatError(f"{name}: columns {cols} != expected {MHW_COLUMNS}")
+    out: dict[str, Decimal | None] = {}
+    last = ""
+    for r in rows:
+        p = annual_period(r, name)
+        if p <= last:
+            raise IgccFormatError(f"{name}: year {p} does not follow {last}")
+        last = p
+        cell = (r[MHW_COLUMN] or "").strip()
+        out[p] = Decimal(cell) if cell else None
+    return out
+
+
+def mhw_table_check(series: dict[str, Decimal | None], table_quote: str) -> list[tuple[str, str]]:
+    """Each ERA5 decade mean in the paper's Table 10 equals the file's mean over those years, rounded to a whole day.
+    Returns the decades checked as (years, stated days)."""
+    rows = list(MHW_TABLE.finditer(table_quote))
+    if len(rows) < 5:
+        raise IgccFormatError("the Table 10 quote no longer gives the decade means")
+    out = []
+    for m in rows:
+        years = [str(y) for y in range(int(m["lo"]), int(m["hi"]) + 1)]
+        vals = [series.get(y) for y in years]
+        if any(v is None for v in vals):
+            raise IgccFormatError(f"MHW_days_per_year_combined.csv: ERA5 does not cover {m['lo']}–{m['hi']}")
+        mean = sum((v for v in vals if v is not None), Decimal(0)) / Decimal(len(vals))
+        if mean.quantize(Decimal(1), rounding=ROUND_HALF_UP) != Decimal(m["era5"]):
+            stated = f"Table 10 gives {m['era5']} ERA5 days for {m['lo']}–{m['hi']}"
+            raise IgccFormatError(f"{stated}; the file's mean is {mean}")
+        out.append((f"{m['lo']}–{m['hi']}", m["era5"]))
+    return out
+
+
+def _mhw(files: dict[str, InputFile]) -> Result:
+    label, release = verify_against_zip(files, (MHW,))
+    pdf = files[PAPER.key]
+    pdf_bytes = pdf.path.read_bytes()
+    for page, q in ((MHW_PAGE, MHW_METHOD_QUOTE), (MHW_PAGE, MHW_AREA_QUOTE), (MHW_TABLE_PAGE, MHW_TABLE_QUOTE)):
+        verify_quote(pdf_bytes, page, q)
+    series = mhw_series(files[MHW.key].path.read_bytes())
+    checked = mhw_table_check(series, MHW_TABLE_QUOTE)
+    obs = [
+        Observation(
+            entity="WLD",
+            period=p,
+            value=None if v is None else float(v),
+            missing_reason=MHW_MISSING if v is None else None,
+        )
+        for p, v in series.items()
+    ]
+    years = [p for p, v in series.items() if v is not None]
+    decades = ", ".join(f"{y}: {v} days" for y, v in checked)
+    return Result(
+        observations=obs,
+        vintage=label,
+        date_published=release.published.isoformat(),
+        year=str(release.published.year),
+        origin_meta=_origin_meta(),
+        steps=[
+            _zip_step(label, files[ZIP.key], [files[MHW.key]]),
+            f"Read the {MHW_COLUMN} column of MHW_days_per_year_combined.csv: the number of days a year with a "
+            f"marine heatwave, averaged over the ocean between 60° S and 60° N, {years[0]}–{years[-1]}, as printed. "
+            "The OISST, OSTIA and CRW columns start in 1982–1985 and the 'mean' column averages whichever products "
+            "exist in a year, so neither is one consistent series over the whole period; they are not used.",
+            f"Checked against the paper (Forster et al. 2026, Sect. 10.2, pages {MHW_PAGE}–{MHW_TABLE_PAGE} of the "
+            f"PDF snapshot, sha256 {pdf.snapshot.sha256[:12]}…), whose statements were found in its text before "
+            "publishing: the definition (days above the local daily 99th percentile of a 1985–2014 baseline, between "
+            f"60° S and 60° N), and every ERA5 decade mean in its Table 10 ({decades}), each equal to the mean of the "
+            "file's values for those years rounded to a whole day.",
+        ],
+    )
+
+
 # --- transforms --------------------------------------------------------------------------------------------------
 
 
@@ -1109,5 +1214,35 @@ def transforms(paths: Paths) -> list[Transform]:
                     url=TXX_CDS_URL,
                 ),
             ),
+        ),
+        Transform(
+            spec=Spec(
+                id="extremes.igcc-2025.marine-heatwave-days",
+                title="Marine heatwave days a year, average over the ocean (ERA5, IGCC 2025)",
+                description="How many days a year the average patch of ocean between 60° S and 60° N spends in a "
+                "marine heatwave, each year from 1940. A day counts when the sea surface there is warmer than on all "
+                "but the hottest 1% of days for that time of year in 1985–2014. From the ERA5 reanalysis (a weather "
+                "model constrained by observations, not a direct measurement; values before the satellite era, which "
+                "began in the early 1980s, rest on fewer observations), as calculated by Indicators of Global Climate "
+                "Change 2025. It shows the change without attributing it to a cause. IGCC's satellite-based versions "
+                "(OISST, OSTIA, Coral Reef Watch) start in 1982–1985 and give fewer days than ERA5 in every decade of "
+                "its Table 10; they are not included.",
+                kind="series",
+                unit=MHW_DAYS,
+                display=Display(decimals=1),
+                scope=Scope(
+                    geography="Ocean between 60° S and 60° N (average over all ERA5 ocean grid points)",
+                    baseline="Daily 99th percentile of 1985–2014 in each grid cell, as defined by IGCC",
+                    basis="Days a year with a marine heatwave in each grid cell, averaged over the ocean. ERA5 "
+                    "reanalysis (Copernicus Climate Change Service, ECMWF), processed by IGCC (Sect. 10.2 of Forster "
+                    "et al. 2026).",
+                ),
+                geo_coverage="global-only",
+                headline_entity="WLD",
+            ),
+            inputs=(ZIP, PAPER, MHW),
+            run=_mhw,
+            module_file=here,
+            validation=Validation(min_rows=80, value_range=(0.0, 366.0)),
         ),
     ]

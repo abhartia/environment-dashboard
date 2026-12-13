@@ -295,6 +295,39 @@ def test_txx_publisher_check_passes_and_spec_is_intensity_not_frequency():
     assert {i.artifact_id for i in t.inputs} == {igcc.ZIP.artifact_id, igcc.PAPER.artifact_id, "txx-timeseries"}
 
 
+# --- marine heatwave days ------------------------------------------------------------------------------------------
+
+
+def test_mhw_series_is_the_era5_column_as_printed():
+    series = igcc.mhw_series(raw(igcc.MHW.artifact_id))
+    assert list(series) == [str(y) for y in range(1940, 2026)]
+    assert all(v is not None for v in series.values())
+    # MHW_days_per_year_combined.csv rows "1940.5,1940,1941,,,,21.16,21.16" and
+    # "2025.5,2025,2026,60.37,59.48,64.27,75.5,64.9": only the ERA5 cell is read.
+    assert (series["1940"], series["2024"], series["2025"]) == (Decimal("21.16"), Decimal("87.88"), Decimal("75.5"))
+
+
+def test_mhw_columns_are_checked():
+    lines = raw(igcc.MHW.artifact_id).splitlines(keepends=True)
+    swapped = [lines[0].replace(b"CRW,ERA5", b"ERA5,CRW"), *lines[1:]]
+    with pytest.raises(igcc.IgccFormatError, match="columns"):
+        igcc.mhw_series(b"".join(swapped))
+
+
+def test_mhw_decade_means_tie_to_table_10():
+    series = igcc.mhw_series(raw(igcc.MHW.artifact_id))
+    checked = igcc.mhw_table_check(series, igcc.MHW_TABLE_QUOTE)
+    assert checked[0] == ("2000–2009", "33") and checked[-1] == ("2016–2025", "65")
+    with pytest.raises(igcc.IgccFormatError, match=r"Table 10 gives 66 ERA5 days for 2016–2025"):
+        igcc.mhw_table_check(series, igcc.MHW_TABLE_QUOTE.replace("2016–2025 54 56 65", "2016–2025 54 56 66"))
+
+
+def test_mhw_spec_names_the_area_and_inputs():
+    t = transform("extremes.igcc-2025.marine-heatwave-days")
+    assert t.spec.kind == "series" and t.spec.geo_coverage == "global-only"
+    assert {i.artifact_id for i in t.inputs} == {igcc.ZIP.artifact_id, igcc.PAPER.artifact_id, "mhw-days"}
+
+
 # --- release -------------------------------------------------------------------------------------------------------
 
 
@@ -329,8 +362,8 @@ def test_copernicus_notice_names_txx_and_takes_the_release_year():
 
     notice = load_registry(Paths.default()).sources[igcc.SOURCE].obligations.notice or ""
     text = render(notice, version="IGCC-2025a", date_accessed=None, year=str(RELEASE.published.year))
-    assert "(TXx) is computed from ERA5" in text
-    assert "contains modified Copernicus Climate Change Service information 2026;" in text
+    assert "(TXx) and marine heatwave days are computed from ERA5" in text
+    assert "contain modified Copernicus Climate Change Service information 2026;" in text
     assert "neither the European Commission nor ECMWF is responsible" in text
 
 

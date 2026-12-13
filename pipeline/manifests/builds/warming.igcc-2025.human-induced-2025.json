@@ -1,8 +1,8 @@
 {
   "export": "data/v1/indicators/warming.igcc-2025.human-induced-2025.json",
-  "export_sha256": "a10cb2eec35a59db3c316227abc4ccb237e7a31338a29f1dd735090e0a5ccf6a",
+  "export_sha256": "8203d6f6888f96d5af35f894dab821dac0017ccf89dc4bce83262099fe09fa77",
   "indicator_id": "warming.igcc-2025.human-induced-2025",
-  "key": "d66ab9277fe74353dd193af1d4ed65f434539d481ea102c543bcb14409050a6e",
+  "key": "9ddc78e4ce556498dbc1c55dffe65347b7098e94367eff145dbc0cd5868eac08",
   "key_parts": {
     "contract_sha256": "389fd6873d9688f3b3fc868d59cc9d6f678904c85d86d590a508d5291fbf27f8",
     "inputs": {
@@ -22,9 +22,9 @@
     "key_files": {},
     "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
     "sources": {
-      "igcc-2025": "b5096497551ae0704c289fc64b13da3b713b693a20600f50b262289d273ac03b"
+      "igcc-2025": "ba56c978c0a74dc9d7431a9d4ab5a4cdaa7c3dfedb06f4492c4fd1c5d566bec2"
     },
-    "transform_sha256": "bb168888d911761a1e3b5c9ab7f664a7a01df1b09d7b429235c9a924f881eac2"
+    "transform_sha256": "a6b53a1a694ed8606c768922b0494a539bb437f2fae9588c77b366e836b8ed56"
   },
   "publisher_checks": [
     {"detail": "ours 1.37 vs stated 1.37 (tolerance ±0.005, difference 0)", "entity": "WLD", "period": "2025", "quote": "The single year average human-induced warming is assessed to be 1.37 [1.1 to 1.7] °C in 2025 relative to 1850–1900.", "source_id": "igcc-2025", "stated": "1.37", "status": "pass", "url": "https://doi.org/10.5194/essd-18-3889-2026", "vintage": "IGCC-2025a"}

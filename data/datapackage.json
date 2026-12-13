@@ -356,7 +356,7 @@
       "title": "Actual and perceived support for climate action (Andre et al. 2024)"
     },
     {
-      "bytes": 1169,
+      "bytes": 1194,
       "description": "How much more carbon dioxide could be emitted from the start of 2026 while keeping a 50% chance of limiting global warming to 1.5 °C, as estimated by Indicators of Global Climate Change 2025. The likelihood reflects only uncertainty in how much warming each tonne of carbon dioxide causes. The estimate assumes deep cuts in other greenhouse gases and aerosols; IGCC states it could be around 200 billion tonnes higher or lower depending on how far those cuts go.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -364,7 +364,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:4aa307ff833734be34b0686fa8834ece7f74ed8512c270011f7bc8cf46b33e92",
+      "hash": "sha256:255621e2c851246489d8457d823b5c71e17ee853444f656fb43576d1d983fa33",
       "licenses": [
         {"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/", "title": "CC BY 4.0"}
       ],
@@ -1473,6 +1473,84 @@
         {"path": "https://coralreefwatch.noaa.gov/", "title": "NOAA NESDIS Center for Satellite Applications and Research, Coral Reef Watch: NOAA Coral Reef Watch coral bleaching heat stress and global bleaching status"}
       ],
       "title": "Coral reef area hit by bleaching-level heat stress in the fourth global bleaching event"
+    },
+    {
+      "bytes": 27684,
+      "description": "What the US weather and climate disasters that each caused at least US$1 billion in damage cost together, in billions of 2024 dollars (adjusted for inflation), each year from 1980 to 2024, by type, with NOAA's 95% range. The count rises with what is in harm's way (people, buildings, wealth) as well as with the weather, and NOAA does not separate the two; it is the United States only, and NOAA stopped the series after 2024.",
+      "dialect": {
+        "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
+        "commentChar": "#"
+      },
+      "encoding": "utf-8",
+      "format": "csv",
+      "hash": "sha256:209a38fa55616f99598c8d5abdaf1c73704a9d19dd7f816ac4eab8bc04774407",
+      "licenses": [
+        {"path": "https://www.copyright.gov/title17/92chap1.html#105", "title": "Public domain (work of the US federal government)"}
+      ],
+      "mediatype": "text/csv",
+      "name": "disasters.noaa-billions.us-cost",
+      "path": "v1/indicators/disasters.noaa-billions.us-cost.csv",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "fields": [
+          {"name": "indicator_id", "type": "string"},
+          {"name": "entity", "type": "string"},
+          {"description": "ISO 8601 year, year-month or date; empty when the row is dated by age_bp", "name": "period", "type": "string"},
+          {"description": "billion US dollars (2024 dollars, CPI-adjusted) (USD-bn-2024)", "name": "value", "type": "number"},
+          {"name": "lower", "type": "number"},
+          {"name": "upper", "type": "number"},
+          {"name": "interval", "type": "string"},
+          {"name": "status", "type": "string"},
+          {"name": "note", "type": "string"},
+          {"name": "missing_reason", "type": "string"},
+          {"description": "Age in years before 1950 as published (negative after 1950); empty when the row is dated by period", "name": "age_bp", "type": "number"},
+          {"name": "type", "title": "Type of disaster", "type": "string"}
+        ],
+        "missingValues": [""]
+      },
+      "sources": [
+        {"path": "https://www.ncei.noaa.gov/access/billions/", "title": "NOAA National Centers for Environmental Information: U.S. Billion-Dollar Weather and Climate Disasters, 1980–2024 (NOAA NCEI)"}
+      ],
+      "title": "Cost of US billion-dollar weather and climate disasters, each year, 1980–2024 (NOAA)"
+    },
+    {
+      "bytes": 25336,
+      "description": "How many weather and climate disasters in the United States each caused at least US$1 billion in damage, adjusted for inflation to 2024 dollars, each year from 1980 to 2024, by type. The count rises with what is in harm's way (people, buildings, wealth) as well as with the weather, and NOAA does not separate the two; it is the United States only, and NOAA stopped the series after 2024.",
+      "dialect": {
+        "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
+        "commentChar": "#"
+      },
+      "encoding": "utf-8",
+      "format": "csv",
+      "hash": "sha256:a04c36263d2fdc5a71b4368e9b9ebfce0859cb8bc68f99303886ca13c497c82f",
+      "licenses": [
+        {"path": "https://www.copyright.gov/title17/92chap1.html#105", "title": "Public domain (work of the US federal government)"}
+      ],
+      "mediatype": "text/csv",
+      "name": "disasters.noaa-billions.us-count",
+      "path": "v1/indicators/disasters.noaa-billions.us-count.csv",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "fields": [
+          {"name": "indicator_id", "type": "string"},
+          {"name": "entity", "type": "string"},
+          {"description": "ISO 8601 year, year-month or date; empty when the row is dated by age_bp", "name": "period", "type": "string"},
+          {"description": "disasters costing US$1 billion or more (disasters)", "name": "value", "type": "number"},
+          {"name": "lower", "type": "number"},
+          {"name": "upper", "type": "number"},
+          {"name": "interval", "type": "string"},
+          {"name": "status", "type": "string"},
+          {"name": "note", "type": "string"},
+          {"name": "missing_reason", "type": "string"},
+          {"description": "Age in years before 1950 as published (negative after 1950); empty when the row is dated by period", "name": "age_bp", "type": "number"},
+          {"name": "type", "title": "Type of disaster", "type": "string"}
+        ],
+        "missingValues": [""]
+      },
+      "sources": [
+        {"path": "https://www.ncei.noaa.gov/access/billions/", "title": "NOAA National Centers for Environmental Information: U.S. Billion-Dollar Weather and Climate Disasters, 1980–2024 (NOAA NCEI)"}
+      ],
+      "title": "US weather and climate disasters costing US$1 billion or more, each year, 1980–2024 (NOAA)"
     },
     {
       "bytes": 22162,
@@ -2663,7 +2741,45 @@
       "title": "Electric share of new vehicle sales"
     },
     {
-      "bytes": 5206,
+      "bytes": 6913,
+      "description": "How many days a year the average patch of ocean between 60° S and 60° N spends in a marine heatwave, each year from 1940. A day counts when the sea surface there is warmer than on all but the hottest 1% of days for that time of year in 1985–2014. From the ERA5 reanalysis (a weather model constrained by observations, not a direct measurement; values before the satellite era, which began in the early 1980s, rest on fewer observations), as calculated by Indicators of Global Climate Change 2025. It shows the change without attributing it to a cause. IGCC's satellite-based versions (OISST, OSTIA, Coral Reef Watch) start in 1982–1985 and give fewer days than ERA5 in every decade of its Table 10; they are not included.",
+      "dialect": {
+        "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
+        "commentChar": "#"
+      },
+      "encoding": "utf-8",
+      "format": "csv",
+      "hash": "sha256:f514eed3ad5ce651bef77312f60ae548beae183876e80740cffa471bcca4ac64",
+      "licenses": [
+        {"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/", "title": "CC BY 4.0"}
+      ],
+      "mediatype": "text/csv",
+      "name": "extremes.igcc-2025.marine-heatwave-days",
+      "path": "v1/indicators/extremes.igcc-2025.marine-heatwave-days.csv",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "fields": [
+          {"name": "indicator_id", "type": "string"},
+          {"name": "entity", "type": "string"},
+          {"description": "ISO 8601 year, year-month or date; empty when the row is dated by age_bp", "name": "period", "type": "string"},
+          {"description": "marine heatwave days per year, average over the ocean (days)", "name": "value", "type": "number"},
+          {"name": "lower", "type": "number"},
+          {"name": "upper", "type": "number"},
+          {"name": "interval", "type": "string"},
+          {"name": "status", "type": "string"},
+          {"name": "note", "type": "string"},
+          {"name": "missing_reason", "type": "string"},
+          {"description": "Age in years before 1950 as published (negative after 1950); empty when the row is dated by period", "name": "age_bp", "type": "number"}
+        ],
+        "missingValues": [""]
+      },
+      "sources": [
+        {"path": "https://doi.org/10.5281/zenodo.21494229", "title": "Indicators of Global Climate Change (IGCC) consortium, led by the University of Leeds: Indicators of Global Climate Change 2025"}
+      ],
+      "title": "Marine heatwave days a year, average over the ocean (ERA5, IGCC 2025)"
+    },
+    {
+      "bytes": 5231,
       "description": "How hot the hottest day of the year gets over land: each place's highest daily maximum temperature of the year, averaged over all land except Antarctica, as the difference from its 1961–1990 average, each year from 1950. From the ERA5 reanalysis (a weather model constrained by observations, not a direct measurement; values before the satellite era rest on fewer observations), as calculated by Indicators of Global Climate Change 2025. It measures intensity, how hot the hottest day is, not how often extremes happen, and it shows the change without attributing it to a cause. IGCC adds a single 0.51 °C to express it relative to 1850–1900; that is not added here. IGCC's Berkeley Earth and HadEX3 versions are not included: they are not coverage-matched with ERA5, Berkeley Earth's terms are non-commercial, and HadEX3 ends in 2018.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -2671,7 +2787,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:b071beb9a753baba89971e09746ab8384c098d59028a95a6d8c575f7d63521a2",
+      "hash": "sha256:219bb66de1629d99b8a36e9e116145d04ce80e6e87d7717a9b331a76ecfe53b3",
       "licenses": [
         {"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/", "title": "CC BY 4.0"}
       ],
@@ -3594,7 +3710,7 @@
       "title": "Greenhouse gas footprint of an average person in Sweden (Naturvårdsverket)"
     },
     {
-      "bytes": 488141,
+      "bytes": 488166,
       "description": "Effective radiative forcing: the change in the energy balance at the top of the atmosphere caused by each agent, after the atmosphere has adjusted. Positive values warm the planet, negative values (most aerosols) cool it. Best estimate with the 5–95% range for each year from 1750 to 2025, by greenhouse gas, aerosol and other agents, from Indicators of Global Climate Change 2025. Human-caused agents are counted from zero in 1750; solar and volcanic forcing are IGCC's time series, which do not start from zero in 1750.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -3602,7 +3718,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:d924de64dfdaa7adcc2979be5680d616074021473ce3d1c9b241660cd30a8fb7",
+      "hash": "sha256:c16eee0c720394dc038c2f9461c73b8441426a7e3fe1a82ab20e82f4ac7b5530",
       "licenses": [
         {"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/", "title": "CC BY 4.0"}
       ],
@@ -5823,6 +5939,44 @@
       "title": "Days a year at 35 °C or hotter by country, 1995–2014 and 2040–2059 (CMIP6, World Bank CCKP)"
     },
     {
+      "bytes": 975030,
+      "description": "How many days each year reached 35 °C or more, averaged over each country's area and, for World, over all land, every year since 1950, from the ERA5 reanalysis as aggregated by the World Bank's Climate Change Knowledge Portal. ERA5 is a weather model constrained by observations, not a set of weather-station records; values before the satellite era rest on fewer observations. It shows the change without attributing it to a cause.",
+      "dialect": {
+        "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
+        "commentChar": "#"
+      },
+      "encoding": "utf-8",
+      "format": "csv",
+      "hash": "sha256:caebc731fea0521ecf96a728e783bbaf517d18c1f036b75c730ef8f59d7155bb",
+      "licenses": [
+        {"name": "CC-BY-4.0", "path": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets", "title": "CC BY 4.0 with the World Bank Dataset Terms"}
+      ],
+      "mediatype": "text/csv",
+      "name": "hot-days-35c.wb-cckp.era5",
+      "path": "v1/indicators/hot-days-35c.wb-cckp.era5.csv",
+      "schema": {
+        "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+        "fields": [
+          {"name": "indicator_id", "type": "string"},
+          {"name": "entity", "type": "string"},
+          {"description": "ISO 8601 year, year-month or date; empty when the row is dated by age_bp", "name": "period", "type": "string"},
+          {"description": "days per year with a daily maximum of 35 °C or more (days)", "name": "value", "type": "number"},
+          {"name": "lower", "type": "number"},
+          {"name": "upper", "type": "number"},
+          {"name": "interval", "type": "string"},
+          {"name": "status", "type": "string"},
+          {"name": "note", "type": "string"},
+          {"name": "missing_reason", "type": "string"},
+          {"description": "Age in years before 1950 as published (negative after 1950); empty when the row is dated by period", "name": "age_bp", "type": "number"}
+        ],
+        "missingValues": [""]
+      },
+      "sources": [
+        {"path": "https://climateknowledgeportal.worldbank.org/", "title": "World Bank Group: Climate Change Knowledge Portal country climate data"}
+      ],
+      "title": "Days a year at 35 °C or hotter, by country, 1950–2025 (ERA5, World Bank CCKP)"
+    },
+    {
       "bytes": 52767,
       "description": "Cumulative change in the mass of the Antarctic Ice Sheet each month from January 1979 to December 2023, from the IMBIE team's reconciliation of satellite surveys, with the one-sigma uncertainty. Negative values are a loss of ice.",
       "dialect": {
@@ -7793,7 +7947,7 @@
       "title": "Flight emission factors by distance and seat class (UK Government 2026)"
     },
     {
-      "bytes": 13721,
+      "bytes": 13746,
       "description": "How much of the global surface warming in each year since 1850 was caused by human activity, relative to the 1850–1900 average, with the likely range, by the annual-mean definition. Indicators of Global Climate Change combines three attribution methods; this series applies its stated assessment rule to each year's annual-mean estimate. IGCC's headline figure for a single year uses the trend-based definition of the IPCC 1.5 °C report instead (published separately as human-induced warming in 2025) and can differ by a few hundredths of a degree.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -7801,7 +7955,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:d14dddcc138a991c6e2385bec75e1822f47ca043487776302aec1081d17100c0",
+      "hash": "sha256:0e8abb8148d4f05e846c898b35b86e2f1bc43f0acb2f596d1c3590cff5546f46",
       "licenses": [
         {"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/", "title": "CC BY 4.0"}
       ],
@@ -7831,7 +7985,7 @@
       "title": "Human-induced warming since 1850–1900, each year, annual-mean definition (IGCC 2025)"
     },
     {
-      "bytes": 1140,
+      "bytes": 1165,
       "description": "How much of the global surface warming in 2025 was caused by human activity, relative to the 1850–1900 average, with the likely range, as assessed by Indicators of Global Climate Change 2025. IGCC uses the trend-based single-year definition of the IPCC 1.5 °C report (SR1.5), which it prioritises where it differs from the annual mean because it reduces the effect of year-to-year natural variability.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -7839,7 +7993,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:364d6ede0bbfbd9c28d7c948178661248bf4837ca661777367d0fe5a0fa3094b",
+      "hash": "sha256:7d9dfbbee1e2e74300b22e9c3bd90d1b0758b31d704255b7fbc2748f18ddfa8d",
       "licenses": [
         {"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/", "title": "CC BY 4.0"}
       ],

@@ -1,8 +1,8 @@
 {
   "export": "data/v1/indicators/forcing.igcc-2025.erf-by-agent.json",
-  "export_sha256": "6200fce7d9e006d41452946b3a0e5c29a4f29fafcbd96186c334598ff857438d",
+  "export_sha256": "99ebef208a7ae2fd0ba44159131e6a7895d53167f97f1f95eed76aacd3bf0ba2",
   "indicator_id": "forcing.igcc-2025.erf-by-agent",
-  "key": "baa6823f4b8ec0aa240b65825ab02a7cbd66675806dbeef9cb3cdd9538c866ce",
+  "key": "a99a7d81580271a2e196cfec5b65b4d0b48faa27c57b81fc1e71227a4f824a63",
   "key_parts": {
     "contract_sha256": "389fd6873d9688f3b3fc868d59cc9d6f678904c85d86d590a508d5291fbf27f8",
     "inputs": {
@@ -26,9 +26,9 @@
     "key_files": {},
     "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
     "sources": {
-      "igcc-2025": "b5096497551ae0704c289fc64b13da3b713b693a20600f50b262289d273ac03b"
+      "igcc-2025": "ba56c978c0a74dc9d7431a9d4ab5a4cdaa7c3dfedb06f4492c4fd1c5d566bec2"
     },
-    "transform_sha256": "bb168888d911761a1e3b5c9ab7f664a7a01df1b09d7b429235c9a924f881eac2"
+    "transform_sha256": "a6b53a1a694ed8606c768922b0494a539bb437f2fae9588c77b366e836b8ed56"
   },
   "publisher_checks": [
     {"detail": "ours 3.103548614 vs stated 3.10 (tolerance ±0.005, difference 0.00354861)", "entity": "WLD", "period": "2025", "quote": "Total anthropogenic ERF has increased to 3.10 [2.35 to 3.83] W m⁻² in 2025 relative to 1750", "source_id": "igcc-2025", "stated": "3.10", "status": "pass", "url": "https://doi.org/10.5194/essd-18-3889-2026", "vintage": "IGCC-2025a"},

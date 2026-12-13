@@ -588,6 +588,30 @@ Evidence: docs/research/sources-events-2026-12-13.json.
   assessment is for the region since the 1950s, not for the event.
 - **ReliefWeb is deferred.** Its API answers 403 without an approved appname from OCHA.
 
+## Decisions on how often extremes come, over the decades (2026-12-13)
+
+Evidence: docs/research/sources-extremes-2026-10-12.json and docs/research/sources-events-2026-12-13.json.
+
+- **Marine heatwave days, 1940–2025** (artifact `mhw-days` of `igcc-2025`, CC BY 4.0): only the ERA5 column of
+  MHW_days_per_year_combined.csv, the one series covering every year. The satellite columns start in 1982–1985 and
+  the mean column averages whichever products exist in a year, so it is not one series. The definition (days above
+  the local daily 99th percentile of a 1985–2014 baseline, 60° S to 60° N) is read from the paper's Sect. 10.2, and
+  every ERA5 decade mean in its Table 10 must equal the file's mean for those years, rounded to a whole day, or the
+  build stops.
+- **Days of 35 °C or more, observed, 1950–2025** (artifacts `era5-hd35-annual-countries` and
+  `era5-hd35-annual-global-land` of `wb-cckp`): ERA5 as CCKP aggregates it, for every country and for World as
+  CCKP's own `global_land` average over land. It is the observed partner of the CMIP6 projections already published.
+- **US billion-dollar disasters, 1980–2024** (`noaa-billions`, public domain): count and cost by type, as printed.
+  The count rises with what is in harm's way as well as with the weather, NOAA does not separate the two, and it is
+  the United States only; every label says so and no kicker calls it a trend. NOAA stopped the series after 2024.
+  Two cells print a cost outside their own 95% bounds (1990 wildfire, 2000 severe storm); they are published
+  without a range and with a note, and any further such cell stops the build.
+- **GDACS's archive since 2003 is not shown as a trend.** Its orange and red alerts a year follow GDACS's own system,
+  not the weather: floods come from DFO until 2016 (22–44 a year in 2003–2008, falling to 10 by 2016), then JRC
+  (7 in 2017, 4 in 2018), then GloFAS from 2019 (15–28 a year); tropical cyclones start in 2011–12 and stay at
+  about 17–28 a year; droughts start in 2018 and fires in 2021, as those systems were added. The owner chose to
+  keep GDACS to the recent feed.
+
 ## Rejected
 
 Recorded on 2026-10-04 while building the first registry. Each entry gives the clause or the reason, so it can be

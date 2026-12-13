@@ -1,0 +1,77 @@
+# NOAA NCEI U.S. Billion-Dollar Weather and Climate Disasters, 1980-2024 (archived series).
+# Evidence: docs/research/sources-extremes-2026-10-12.json (research[2], the NOAA billion-dollar candidate; verification
+# verdict "corrected": label it United States only, inflation-adjusted, and say the series stopped at 2024) and
+# docs/research/sources-events-2026-12-13.json.
+# Checked 2026-12-13:
+#   - www.ncei.noaa.gov/access/billions/time-series/US/1980-2024.csv -> 200, text/csv, 11,235 bytes. Two comment lines
+#     ("# Title: United States Billion-Dollar Disasters Cost (CPI-Adjusted)", "# Cost values are in billions of
+#     dollars"), a blank line, then a header and one row per year 1980-2024 for State "US": for each of drought,
+#     flooding, freeze, severe storm, tropical cyclone, wildfire, winter storm and all disasters, the count of events
+#     costing at least US$1 billion (CPI-adjusted) and their cost with 75%, 90% and 95% bounds.
+#   - The NCEI ISO record for accession 0209268 (doi:10.25921/stkw-7w73) -> 200: "accessLevel: public", the citation
+#     quoted below, revision 2025-01-21 and "Data Update Frequency Not planned". NOAA stopped updating the series in
+#     2025, so 2024 is its last year; it is never extended with another organisation's numbers.
+#   - The licence is the public-domain status of NOAA-produced data, stated in NCEI's open data policy (the same
+#     quote and PDF as noaaglobaltemp-v6). The author, Adam B. Smith, was NCEI staff.
+id: noaa-billions
+title: U.S. Billion-Dollar Weather and Climate Disasters, 1980–2024 (NOAA NCEI)
+publisher: NOAA National Centers for Environmental Information
+landing_url: https://www.ncei.noaa.gov/access/billions/
+description: >-
+  Weather and climate disasters in the United States that each caused at least US$1 billion in damage, adjusted for
+  inflation to 2024 dollars, counted by year and type from 1980 to 2024. NOAA stopped updating the series in 2025. The
+  count depends on what was there to damage as well as on the weather: more people, buildings and wealth in harm's way
+  mean more events pass the billion-dollar threshold, and NOAA does not separate the two.
+citation:
+  type: dataset
+  title: U.S. Billion-dollar Weather and Climate Disasters, 1980 - present (NCEI Accession 0209268)
+  author:
+    - {family: Smith, given: Adam B.}
+  issued: "2020"
+  publisher: NOAA National Centers for Environmental Information
+  DOI: 10.25921/stkw-7w73
+  URL: https://doi.org/10.25921/stkw-7w73
+  # The NCEI ISO record's "Cite as" text, with its "[indicate subset used]" and "[date]" filled in.
+  text: >-
+    Smith, Adam B. (2020). U.S. Billion-dollar Weather and Climate Disasters, 1980 - present (NCEI Accession 0209268).
+    Time series, United States, 1980-2024. NOAA National Centers for Environmental Information. Dataset.
+    https://doi.org/10.25921/stkw-7w73. Accessed {date_accessed}.
+licence_class: open
+licence:
+  name: Public domain (work of the US federal government)
+  spdx: null
+  url: https://www.copyright.gov/title17/92chap1.html#105
+evidence:
+  terms_url: https://www.ncei.noaa.gov/sites/default/files/2023-12/NCEI%20PD-10-2-02%20-%20Open%20Data%20Policy%20Signed.pdf
+  licence_quote: >-
+    Environmental data and information produced by NOAA or any Federal agency are available fully and openly to data
+    users unless explicitly exempt from release by Federal law, regulation or policy. These data are in the public
+    domain in the United States.
+  checked_on: 2026-12-13
+  terms_check: pdf
+obligations:
+  attribution: >-
+    NOAA National Centers for Environmental Information, U.S. Billion-Dollar Weather and Climate Disasters (Smith
+    2020, accession 0209268), doi:10.25921/stkw-7w73, accessed {date_accessed}.
+  attribution_modified: >-
+    Calculated by Environment Dashboard from NOAA National Centers for Environmental Information, U.S.
+    Billion-Dollar Weather and Climate Disasters (Smith 2020, accession 0209268), doi:10.25921/stkw-7w73, accessed
+    {date_accessed}.
+  mirror_raw: true
+acquisition: automatic
+artifacts:
+  - id: time-series-us
+    url: https://www.ncei.noaa.gov/access/billions/time-series/US/1980-2024.csv
+    format: csv
+    description: >-
+      Per-year counts and CPI-adjusted costs (US$ billion, 2024 dollars) of US billion-dollar disasters by type,
+      1980-2024, with 75/90/95% cost bounds (see header comment).
+    access: {conditional: false}
+status:
+  state: discontinued
+  note: >-
+    NOAA stopped updating the series in 2025 (the NCEI ISO record's update frequency reads "Not planned"); 1980-2024 is
+    the final archive. No other organisation's numbers are added to it.
+  us_federal: true
+update_cadence: None (series ended with 2024)
+research_ref: docs/research/sources-extremes-2026-10-12.json#NOAA NCEI U.S. Billion-Dollar Weather and Climate Disasters

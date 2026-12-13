@@ -149,6 +149,21 @@ artifacts:
       The same ERA5 annual series aggregated by CCKP over the globe (key "GLOBAL"), 1950–2025, for the world line
       beside each country.
     access: {conditional: false}
+  - id: era5-hd35-annual-countries
+    url: https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_timeseries_hd35_timeseries_annual_1950-2025_mean_historical_era5_x0.25_mean/all_countries?_format=json
+    format: json
+    description: >-
+      ERA5 annual number of hot days (hd35, daily maximum of 35 °C or more) for every country and territory,
+      1950–2025, keyed by ISO3 code and "YYYY-07". Added 2026-12-13 (docs/research/sources-extremes-2026-10-12.json,
+      the CCKP ERA5 extremes candidate, verdict "corrected": use the land aggregate for the world).
+    access: {conditional: false}
+  - id: era5-hd35-annual-global-land
+    url: https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_timeseries_hd35_timeseries_annual_1950-2025_mean_historical_era5_x0.25_mean/global_land?_format=json
+    format: json
+    description: >-
+      The same ERA5 hot-day series aggregated by CCKP over land grid cells only (key "GLOBAL_LAND"), 1950–2025. The
+      "global" aggregate includes the ocean, where no cell reaches 35 °C, so it is not used for this variable.
+    access: {conditional: false}
   - id: era5-tas-climatology-1991-2020-countries
     url: https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_climatology_tas_climatology_annual_1991-2020_mean_historical_era5_x0.25_mean/all_countries?_format=json
     format: json

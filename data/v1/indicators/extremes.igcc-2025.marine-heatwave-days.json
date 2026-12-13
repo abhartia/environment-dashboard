@@ -1,0 +1,82 @@
+{
+  "attribution": "Indicators of Global Climate Change 2025: Forster et al. (2026), Earth Syst. Sci. Data 18, 3889–3933, doi:10.5194/essd-18-3889-2026; data: Smith et al. (2026), version IGCC-2025a, doi:10.5281/zenodo.21494229. CC BY 4.0.",
+  "description": "How many days a year the average patch of ocean between 60° S and 60° N spends in a marine heatwave, each year from 1940. A day counts when the sea surface there is warmer than on all but the hottest 1% of days for that time of year in 1985–2014. From the ERA5 reanalysis (a weather model constrained by observations, not a direct measurement; values before the satellite era, which began in the early 1980s, rest on fewer observations), as calculated by Indicators of Global Climate Change 2025. It shows the change without attributing it to a cause. IGCC's satellite-based versions (OISST, OSTIA, Coral Reef Watch) start in 1982–1985 and give fewer days than ERA5 in every decade of its Table 10; they are not included.",
+  "dimensions": [],
+  "display": {
+    "decimals": 1
+  },
+  "geo_coverage": "global-only",
+  "headline_entity": "WLD",
+  "id": "extremes.igcc-2025.marine-heatwave-days",
+  "kind": "series",
+  "latest": {
+    "age_bp": null,
+    "dims": {},
+    "entity": "WLD",
+    "period": "2025",
+    "status": "final",
+    "value": 75.5
+  },
+  "licence": {
+    "name": "CC BY 4.0",
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "licence_class": "open",
+  "notes": [],
+  "notice": "IGCC's hottest day of the year over land (TXx) and marine heatwave days are computed from ERA5 and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+  "origins": [
+    {"acquisition": "automatic", "artifact_id": "data-igcc-2025a", "bytes": 1495354, "citation_full": "Forster, P. M., Walsh, T., Smith, C., Lamb, W. F., Lamboll, R., Cassou, C., Hauser, M., Hausfather, Z., Lee, J.-Y., Palmer, M. D., von Schuckmann, K., Slangen, A. B. A., Szopa, S., Trewin, B., Yun, J., Gillett, N. P., Jenkins, S., Matthews, H. D., Raghavan, K., Ribes, A., Rogelj, J., Rosen, D., Zhang, X., Allen, M., Andrew, R. M., Atkinson, C., Betts, R. A., Bombelli, A., Burgess, S. N., Cheng, L., Claxton, H. E., Friedlingstein, P., Frölicher, T. L., Domingues, C. M., Gasser, T., Gregory, C. H., Hoesly, R. M., Huppmann, D., Ishii, M., Kadow, C., Karwat, A., Kennedy, J., Killick, R. E., Kovilakam, M. V. M., Krummel, P. B., Lan, X., Lamarque, J.-F., Liné, A., Martín-Míguez, B., Monselesan, D. P., Morice, C., Mühle, J., Mussak, P., Peters, G. P., Pirani, A., Pongratz, J., Rigby, M., Rohde, R., Savita, A., Seneviratne, S. I., Smith, S. J., Taha, G., Tassone, C., Thorne, P., Wells, C., Western, L. M., van der Werf, G. R., Wijffels, S. E., Zecchetto, M., Zhong, J., Zhang, X.-Y., Masson-Delmotte, V., and Zhai, P.: Indicators of Global Climate Change 2025: annual update of key indicators of the state of the climate system and human influence, Earth Syst. Sci. Data, 18, 3889–3933, https://doi.org/10.5194/essd-18-3889-2026, 2026. Smith, C., Walsh, T., Gillett, N., Hauser, M., Krummel, P., Lamb, W., Lamboll, R., Mühle, J., Palmer, M., Ribes, A., Schumacher, D., Seneviratne, S., Slangen, A., Trewin, B., von Schuckmann, K., & Forster, P. (2026). Indicators of Global Climate Change 2025 (Version IGCC-2025a) [Computer software]. Zenodo. https://doi.org/10.5281/ZENODO.21494229", "date_accessed": "2026-10-04", "date_published": "2026-07-22", "doi": "10.5281/zenodo.21494229", "etag": null, "last_modified": null, "licence": {"name": "CC BY 4.0", "spdx": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}, "producer": "Indicators of Global Climate Change (IGCC) consortium, led by the University of Leeds", "r2_url": "https://files.environmentdashboard.org/raw/04658ff91053808aced03f65dc977311668aec1610ec83bec72fff303dcbcbcd.zst", "sha256": "04658ff91053808aced03f65dc977311668aec1610ec83bec72fff303dcbcbcd", "source_id": "igcc-2025", "title": "Indicators of Global Climate Change 2025", "url_download": "https://zenodo.org/api/records/21494229/files/ClimateIndicator/data-IGCC-2025a.zip/content", "url_main": "https://doi.org/10.5281/zenodo.21494229", "version_producer": "IGCC-2025a", "wayback_url": "https://web.archive.org/web/20261012141803/https://zenodo.org/api/records/21494229/files/ClimateIndicator/data-IGCC-2025a.zip/content"},
+    {"acquisition": "automatic", "artifact_id": "essd-paper-pdf", "bytes": 9736703, "citation_full": "Forster, P. M., Walsh, T., Smith, C., Lamb, W. F., Lamboll, R., Cassou, C., Hauser, M., Hausfather, Z., Lee, J.-Y., Palmer, M. D., von Schuckmann, K., Slangen, A. B. A., Szopa, S., Trewin, B., Yun, J., Gillett, N. P., Jenkins, S., Matthews, H. D., Raghavan, K., Ribes, A., Rogelj, J., Rosen, D., Zhang, X., Allen, M., Andrew, R. M., Atkinson, C., Betts, R. A., Bombelli, A., Burgess, S. N., Cheng, L., Claxton, H. E., Friedlingstein, P., Frölicher, T. L., Domingues, C. M., Gasser, T., Gregory, C. H., Hoesly, R. M., Huppmann, D., Ishii, M., Kadow, C., Karwat, A., Kennedy, J., Killick, R. E., Kovilakam, M. V. M., Krummel, P. B., Lan, X., Lamarque, J.-F., Liné, A., Martín-Míguez, B., Monselesan, D. P., Morice, C., Mühle, J., Mussak, P., Peters, G. P., Pirani, A., Pongratz, J., Rigby, M., Rohde, R., Savita, A., Seneviratne, S. I., Smith, S. J., Taha, G., Tassone, C., Thorne, P., Wells, C., Western, L. M., van der Werf, G. R., Wijffels, S. E., Zecchetto, M., Zhong, J., Zhang, X.-Y., Masson-Delmotte, V., and Zhai, P.: Indicators of Global Climate Change 2025: annual update of key indicators of the state of the climate system and human influence, Earth Syst. Sci. Data, 18, 3889–3933, https://doi.org/10.5194/essd-18-3889-2026, 2026. Smith, C., Walsh, T., Gillett, N., Hauser, M., Krummel, P., Lamb, W., Lamboll, R., Mühle, J., Palmer, M., Ribes, A., Schumacher, D., Seneviratne, S., Slangen, A., Trewin, B., von Schuckmann, K., & Forster, P. (2026). Indicators of Global Climate Change 2025 (Version IGCC-2025a) [Computer software]. Zenodo. https://doi.org/10.5281/ZENODO.21494229", "date_accessed": "2026-10-04", "date_published": "2026-06-11", "doi": "10.5194/essd-18-3889-2026", "etag": "\"9491ff-653ed6ee5a83f\"", "last_modified": "Wed, 10 Jun 2026 22:04:53 GMT", "licence": {"name": "CC BY 4.0", "spdx": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}, "producer": "Indicators of Global Climate Change (IGCC) consortium, led by the University of Leeds", "r2_url": "https://files.environmentdashboard.org/raw/795eb30a2ed5defdffb78499b0c3eac2314eac3a4ab5d7e9f093bef336acafeb.zst", "sha256": "795eb30a2ed5defdffb78499b0c3eac2314eac3a4ab5d7e9f093bef336acafeb", "source_id": "igcc-2025", "title": "Indicators of Global Climate Change 2025", "url_download": "https://essd.copernicus.org/articles/18/3889/2026/essd-18-3889-2026.pdf", "url_main": "https://doi.org/10.5281/zenodo.21494229", "version_producer": "IGCC-2025a", "wayback_url": "https://web.archive.org/web/20261012142459/https://essd.copernicus.org/articles/18/3889/2026/essd-18-3889-2026.pdf"},
+    {"acquisition": "automatic", "artifact_id": "mhw-days", "bytes": 3415, "citation_full": "Forster, P. M., Walsh, T., Smith, C., Lamb, W. F., Lamboll, R., Cassou, C., Hauser, M., Hausfather, Z., Lee, J.-Y., Palmer, M. D., von Schuckmann, K., Slangen, A. B. A., Szopa, S., Trewin, B., Yun, J., Gillett, N. P., Jenkins, S., Matthews, H. D., Raghavan, K., Ribes, A., Rogelj, J., Rosen, D., Zhang, X., Allen, M., Andrew, R. M., Atkinson, C., Betts, R. A., Bombelli, A., Burgess, S. N., Cheng, L., Claxton, H. E., Friedlingstein, P., Frölicher, T. L., Domingues, C. M., Gasser, T., Gregory, C. H., Hoesly, R. M., Huppmann, D., Ishii, M., Kadow, C., Karwat, A., Kennedy, J., Killick, R. E., Kovilakam, M. V. M., Krummel, P. B., Lan, X., Lamarque, J.-F., Liné, A., Martín-Míguez, B., Monselesan, D. P., Morice, C., Mühle, J., Mussak, P., Peters, G. P., Pirani, A., Pongratz, J., Rigby, M., Rohde, R., Savita, A., Seneviratne, S. I., Smith, S. J., Taha, G., Tassone, C., Thorne, P., Wells, C., Western, L. M., van der Werf, G. R., Wijffels, S. E., Zecchetto, M., Zhong, J., Zhang, X.-Y., Masson-Delmotte, V., and Zhai, P.: Indicators of Global Climate Change 2025: annual update of key indicators of the state of the climate system and human influence, Earth Syst. Sci. Data, 18, 3889–3933, https://doi.org/10.5194/essd-18-3889-2026, 2026. Smith, C., Walsh, T., Gillett, N., Hauser, M., Krummel, P., Lamb, W., Lamboll, R., Mühle, J., Palmer, M., Ribes, A., Schumacher, D., Seneviratne, S., Slangen, A., Trewin, B., von Schuckmann, K., & Forster, P. (2026). Indicators of Global Climate Change 2025 (Version IGCC-2025a) [Computer software]. Zenodo. https://doi.org/10.5281/ZENODO.21494229", "date_accessed": "2026-12-13", "date_published": "2026-07-22", "doi": "10.5281/zenodo.21494229", "etag": "W/\"7a5ac808be1cf916380de1d55fa8dbdbff649a08980d1ed6efedefe763db4c13\"", "last_modified": null, "licence": {"name": "CC BY 4.0", "spdx": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}, "producer": "Indicators of Global Climate Change (IGCC) consortium, led by the University of Leeds", "r2_url": null, "sha256": "77c166c891c797828dafd7bb7b6a7a73a9033e42d92c349b7cdc41fb725458f2", "source_id": "igcc-2025", "title": "Indicators of Global Climate Change 2025", "url_download": "https://raw.githubusercontent.com/ClimateIndicator/data/0f2765dc2e96c98aebceb78fb12cd28fcfb9ac6f/data/base/marine_heatwave_days/MHW_days_per_year_combined.csv", "url_main": "https://doi.org/10.5281/zenodo.21494229", "version_producer": "IGCC-2025a", "wayback_url": null}
+  ],
+  "processing": [
+    {
+      "description": "Checked that each file read (MHW_days_per_year_combined.csv) is byte-identical to the same path inside the IGCC-2025a release zip deposited on Zenodo (doi:10.5281/zenodo.21494229, sha256 04658ff91053…).",
+      "inputs": ["04658ff91053808aced03f65dc977311668aec1610ec83bec72fff303dcbcbcd", "795eb30a2ed5defdffb78499b0c3eac2314eac3a4ab5d7e9f093bef336acafeb", "77c166c891c797828dafd7bb7b6a7a73a9033e42d92c349b7cdc41fb725458f2"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/climate/igcc_2025.py",
+      "transform_sha256": "a6b53a1a694ed8606c768922b0494a539bb437f2fae9588c77b366e836b8ed56"
+    },
+    {
+      "description": "Read the ERA5 column of MHW_days_per_year_combined.csv: the number of days a year with a marine heatwave, averaged over the ocean between 60° S and 60° N, 1940–2025, as printed. The OISST, OSTIA and CRW columns start in 1982–1985 and the 'mean' column averages whichever products exist in a year, so neither is one consistent series over the whole period; they are not used.",
+      "inputs": ["04658ff91053808aced03f65dc977311668aec1610ec83bec72fff303dcbcbcd", "795eb30a2ed5defdffb78499b0c3eac2314eac3a4ab5d7e9f093bef336acafeb", "77c166c891c797828dafd7bb7b6a7a73a9033e42d92c349b7cdc41fb725458f2"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/climate/igcc_2025.py",
+      "transform_sha256": "a6b53a1a694ed8606c768922b0494a539bb437f2fae9588c77b366e836b8ed56"
+    },
+    {
+      "description": "Checked against the paper (Forster et al. 2026, Sect. 10.2, pages 23–24 of the PDF snapshot, sha256 795eb30a2ed5…), whose statements were found in its text before publishing: the definition (days above the local daily 99th percentile of a 1985–2014 baseline, between 60° S and 60° N), and every ERA5 decade mean in its Table 10 (2000–2009: 33 days, 2007–2016: 43 days, 2010–2019: 49 days, 2011–2020: 50 days, 2012–2021: 51 days, 2013–2022: 54 days, 2014–2023: 58 days, 2015–2024: 63 days, 2016–2025: 65 days), each equal to the mean of the file's values for those years rounded to a whole day.",
+      "inputs": ["04658ff91053808aced03f65dc977311668aec1610ec83bec72fff303dcbcbcd", "795eb30a2ed5defdffb78499b0c3eac2314eac3a4ab5d7e9f093bef336acafeb", "77c166c891c797828dafd7bb7b6a7a73a9033e42d92c349b7cdc41fb725458f2"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/climate/igcc_2025.py",
+      "transform_sha256": "a6b53a1a694ed8606c768922b0494a539bb437f2fae9588c77b366e836b8ed56"
+    }
+  ],
+  "published_value": null,
+  "schema_version": 1,
+  "scope": {
+    "baseline": "Daily 99th percentile of 1985–2014 in each grid cell, as defined by IGCC",
+    "basis": "Days a year with a marine heatwave in each grid cell, averaged over the ocean. ERA5 reanalysis (Copernicus Climate Change Service, ECMWF), processed by IGCC (Sect. 10.2 of Forster et al. 2026).",
+    "bunkers": null,
+    "geography": "Ocean between 60° S and 60° N (average over all ERA5 ocean grid points)",
+    "gwp": null,
+    "lulucf": null
+  },
+  "superseded_by": null,
+  "table": {
+    "dims": {},
+    "entity": ["WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD"],
+    "period": ["1940", "1941", "1942", "1943", "1944", "1945", "1946", "1947", "1948", "1949", "1950", "1951", "1952", "1953", "1954", "1955", "1956", "1957", "1958", "1959", "1960", "1961", "1962", "1963", "1964", "1965", "1966", "1967", "1968", "1969", "1970", "1971", "1972", "1973", "1974", "1975", "1976", "1977", "1978", "1979", "1980", "1981", "1982", "1983", "1984", "1985", "1986", "1987", "1988", "1989", "1990", "1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998", "1999", "2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+    "status": ["final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final", "final"],
+    "value": [21.16, 20.48, 12.15, 9.05, 18.82, 19.38, 13.6, 13.1, 11.38, 15.43, 13.95, 16.03, 13.86, 12.26, 8.35, 8.18, 11.32, 11.99, 14.18, 10.68, 13.22, 15.03, 12.26, 19.62, 12.57, 13.93, 14.14, 12.37, 16.75, 24.27, 13.15, 10.71, 22.7, 24.01, 16.76, 11.88, 14.85, 21.96, 18.17, 25.23, 24.91, 22.83, 30.47, 38.49, 28.3, 21.29, 22.61, 36.74, 28.69, 19.22, 24.22, 28.55, 20.65, 21.83, 17.86, 24.88, 22.74, 37.96, 51.94, 30.95, 28.93, 36.16, 34.04, 37.66, 29.64, 31.55, 29.1, 30.37, 30.46, 43.04, 52.06, 44.13, 38.81, 34.57, 40.83, 47.54, 65.9, 53.42, 53.02, 63.39, 60.79, 53.9, 62.87, 77.68, 87.88, 75.5]
+  },
+  "time_basis": "calendar",
+  "title": "Marine heatwave days a year, average over the ocean (ERA5, IGCC 2025)",
+  "unit": {
+    "code": "days",
+    "label": "marine heatwave days per year, average over the ocean",
+    "short": "days"
+  },
+  "vintage": "IGCC-2025a"
+}

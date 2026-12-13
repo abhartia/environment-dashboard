@@ -3539,6 +3539,7 @@
         {"access": {"auth": "none", "auth_env": null, "conditional": true, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "data/base/effective_radiative_forcing/ERF_p95_aggregates.csv at IGCC-2025a: 95th percentile of the same.", "discover": null, "format": "csv", "id": "erf-p95-aggregates", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://raw.githubusercontent.com/ClimateIndicator/data/0f2765dc2e96c98aebceb78fb12cd28fcfb9ac6f/data/base/effective_radiative_forcing/ERF_p95_aggregates.csv", "zip_member": null},
         {"access": {"auth": "none", "auth_env": null, "conditional": true, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "data/base/carbon_budget/budget_normal_magicc_True_fair_False_..._hdT_1.24NonlinNonCO2_all_None_recEm213.csv at IGCC-2025a: remaining carbon budgets (GtCO2) from the start of 2026 for warming levels in 0.1 degree steps and seven likelihoods, using MAGICC for non-CO2 warming, 1.24 degrees of historical human-induced warming (2016-2025) and 213 GtCO2 emitted since the middle of that period: the assumptions of the paper's Table 8.", "discover": null, "format": "csv", "id": "rcb-magicc-hdt-1p24", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://raw.githubusercontent.com/ClimateIndicator/data/0f2765dc2e96c98aebceb78fb12cd28fcfb9ac6f/data/base/carbon_budget/budget_normal_magicc_True_fair_False_esf_7.1pm26.7_likeli_0.6827_nonCO2pc50.0_GtCO2_permaf_False_zecsd_0.0_asym_False_hdT_1.24NonlinNonCO2_all_None_recEm213.csv", "zip_member": null},
         {"access": {"auth": "none", "auth_env": null, "conditional": true, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "data/base/extreme_temperatures/txx_timeseries.csv at IGCC-2025a: the land average (excluding Antarctica) of each grid cell's highest daily maximum temperature of the year (TXx), as anomalies relative to 1961-1990 in degrees C, one column per dataset: ERA5 (1950-2025), Berkeley (1955-2023) and HadEX3 (1961-2018). Only the ERA5 column is used.", "discover": null, "format": "csv", "id": "txx-timeseries", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://raw.githubusercontent.com/ClimateIndicator/data/0f2765dc2e96c98aebceb78fb12cd28fcfb9ac6f/data/base/extreme_temperatures/txx_timeseries.csv", "zip_member": null},
+        {"access": {"auth": "none", "auth_env": null, "conditional": true, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "data/base/marine_heatwave_days/MHW_days_per_year_combined.csv at IGCC-2025a: the global mean (60S-60N) number of marine heatwave days per year, one column per dataset: OISST (1982-2025), OSTIA (1982-2025), CRW (1985-2025), ERA5 (1940-2025) and their mean. Only the ERA5 column is used.", "discover": null, "format": "csv", "id": "mhw-days", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://raw.githubusercontent.com/ClimateIndicator/data/0f2765dc2e96c98aebceb78fb12cd28fcfb9ac6f/data/base/marine_heatwave_days/MHW_days_per_year_combined.csv", "zip_member": null},
         {"access": {"auth": "none", "auth_env": null, "conditional": true, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "The ESSD article (Forster et al. 2026, Earth Syst. Sci. Data 18, 3889-3933, 45 pages, published 11 June 2026), for statements quoted with their page: the remaining carbon budget (Sect. 9 and Table 8, p. 3910), the figures the producers state for effective radiative forcing (Sect. 5, p. 3899) and attributable warming, and the land TXx statements (Sect. 10.1 and Table 9, p. 3911).", "discover": null, "format": "pdf", "id": "essd-paper-pdf", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://essd.copernicus.org/articles/18/3889/2026/essd-18-3889-2026.pdf", "zip_member": null}
       ],
       "citation": {
@@ -3595,7 +3596,7 @@
         "mirror_raw": true,
         "no_endorsement": false,
         "no_logo": false,
-        "notice": "IGCC's hottest day of the year over land (TXx) is computed from ERA5 and contains modified Copernicus Climate Change Service information {year}; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+        "notice": "IGCC's hottest day of the year over land (TXx) and marine heatwave days are computed from ERA5 and contain modified Copernicus Climate Change Service information {year}; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
         "on_motif": null,
         "rounding": null
       },
@@ -5361,6 +5362,65 @@
       "title": "NOAA Annual Greenhouse Gas Index",
       "twins": ["igcc-2025"],
       "update_cadence": "Annual (the 2024 index was posted in fall 2025)"
+    },
+    {
+      "acquisition": "automatic",
+      "artifacts": [
+        {"access": {"auth": "none", "auth_env": null, "conditional": false, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "Per-year counts and CPI-adjusted costs (US$ billion, 2024 dollars) of US billion-dollar disasters by type, 1980-2024, with 75/90/95% cost bounds (see header comment).", "discover": null, "format": "csv", "id": "time-series-us", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://www.ncei.noaa.gov/access/billions/time-series/US/1980-2024.csv", "zip_member": null}
+      ],
+      "citation": {
+        "DOI": "10.25921/stkw-7w73",
+        "URL": "https://doi.org/10.25921/stkw-7w73",
+        "author": [
+          {"family": "Smith", "given": "Adam B.", "literal": null}
+        ],
+        "container-title": null,
+        "issued": "2020",
+        "page": null,
+        "publisher": "NOAA National Centers for Environmental Information",
+        "text": "Smith, Adam B. (2020). U.S. Billion-dollar Weather and Climate Disasters, 1980 - present (NCEI Accession 0209268). Time series, United States, 1980-2024. NOAA National Centers for Environmental Information. Dataset. https://doi.org/10.25921/stkw-7w73. Accessed {date_accessed}.",
+        "title": "U.S. Billion-dollar Weather and Climate Disasters, 1980 - present (NCEI Accession 0209268)",
+        "type": "dataset",
+        "version": null,
+        "volume": null
+      },
+      "description": "Weather and climate disasters in the United States that each caused at least US$1 billion in damage, adjusted for inflation to 2024 dollars, counted by year and type from 1980 to 2024. NOAA stopped updating the series in 2025. The count depends on what was there to damage as well as on the weather: more people, buildings and wealth in harm's way mean more events pass the billion-dollar threshold, and NOAA does not separate the two.",
+      "evidence": {
+        "checked_on": "2026-12-13",
+        "licence_quote": "Environmental data and information produced by NOAA or any Federal agency are available fully and openly to data users unless explicitly exempt from release by Federal law, regulation or policy. These data are in the public domain in the United States.",
+        "terms_check": "pdf",
+        "terms_url": "https://www.ncei.noaa.gov/sites/default/files/2023-12/NCEI%20PD-10-2-02%20-%20Open%20Data%20Policy%20Signed.pdf"
+      },
+      "id": "noaa-billions",
+      "landing_url": "https://www.ncei.noaa.gov/access/billions/",
+      "licence": {
+        "name": "Public domain (work of the US federal government)",
+        "spdx": null,
+        "url": "https://www.copyright.gov/title17/92chap1.html#105"
+      },
+      "licence_class": "open",
+      "next_release": null,
+      "obligations": {
+        "attribution": "NOAA National Centers for Environmental Information, U.S. Billion-Dollar Weather and Climate Disasters (Smith 2020, accession 0209268), doi:10.25921/stkw-7w73, accessed {date_accessed}.",
+        "attribution_modified": "Calculated by Environment Dashboard from NOAA National Centers for Environmental Information, U.S. Billion-Dollar Weather and Climate Disasters (Smith 2020, accession 0209268), doi:10.25921/stkw-7w73, accessed {date_accessed}.",
+        "derived_disclaimer": null,
+        "mirror_raw": true,
+        "no_endorsement": false,
+        "no_logo": false,
+        "notice": null,
+        "on_motif": null,
+        "rounding": null
+      },
+      "publisher": "NOAA National Centers for Environmental Information",
+      "research_ref": "docs/research/sources-extremes-2026-10-12.json#NOAA NCEI U.S. Billion-Dollar Weather and Climate Disasters",
+      "status": {
+        "note": "NOAA stopped updating the series in 2025 (the NCEI ISO record's update frequency reads \"Not planned\"); 1980-2024 is the final archive. No other organisation's numbers are added to it.",
+        "state": "discontinued",
+        "us_federal": true
+      },
+      "title": "U.S. Billion-Dollar Weather and Climate Disasters, 1980–2024 (NOAA NCEI)",
+      "twins": [],
+      "update_cadence": "None (series ended with 2024)"
     },
     {
       "acquisition": "automatic",
@@ -7210,6 +7270,8 @@
       "artifacts": [
         {"access": {"auth": "none", "auth_env": null, "conditional": false, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "ERA5 annual mean near-surface air temperature (°C, absolute) for every country and territory, 1950–2025, keyed by ISO3 code and \"YYYY-07\".", "discover": null, "format": "json", "id": "era5-tas-annual-countries", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_timeseries_tas_timeseries_annual_1950-2025_mean_historical_era5_x0.25_mean/all_countries?_format=json", "zip_member": null},
         {"access": {"auth": "none", "auth_env": null, "conditional": false, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "The same ERA5 annual series aggregated by CCKP over the globe (key \"GLOBAL\"), 1950–2025, for the world line beside each country.", "discover": null, "format": "json", "id": "era5-tas-annual-global", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_timeseries_tas_timeseries_annual_1950-2025_mean_historical_era5_x0.25_mean/global?_format=json", "zip_member": null},
+        {"access": {"auth": "none", "auth_env": null, "conditional": false, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "ERA5 annual number of hot days (hd35, daily maximum of 35 °C or more) for every country and territory, 1950–2025, keyed by ISO3 code and \"YYYY-07\". Added 2026-12-13 (docs/research/sources-extremes-2026-10-12.json, the CCKP ERA5 extremes candidate, verdict \"corrected\": use the land aggregate for the world).", "discover": null, "format": "json", "id": "era5-hd35-annual-countries", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_timeseries_hd35_timeseries_annual_1950-2025_mean_historical_era5_x0.25_mean/all_countries?_format=json", "zip_member": null},
+        {"access": {"auth": "none", "auth_env": null, "conditional": false, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "The same ERA5 hot-day series aggregated by CCKP over land grid cells only (key \"GLOBAL_LAND\"), 1950–2025. The \"global\" aggregate includes the ocean, where no cell reaches 35 °C, so it is not used for this variable.", "discover": null, "format": "json", "id": "era5-hd35-annual-global-land", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_timeseries_hd35_timeseries_annual_1950-2025_mean_historical_era5_x0.25_mean/global_land?_format=json", "zip_member": null},
         {"access": {"auth": "none", "auth_env": null, "conditional": false, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "CCKP's own ERA5 1991–2020 annual mean temperature (°C) for every country and territory, the baseline CCKP publishes for these series.", "discover": null, "format": "json", "id": "era5-tas-climatology-1991-2020-countries", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_climatology_tas_climatology_annual_1991-2020_mean_historical_era5_x0.25_mean/all_countries?_format=json", "zip_member": null},
         {"access": {"auth": "none", "auth_env": null, "conditional": false, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "CCKP's ERA5 1991–2020 annual mean temperature (°C) for the globe.", "discover": null, "format": "json", "id": "era5-tas-climatology-1991-2020-global", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_climatology_tas_climatology_annual_1991-2020_mean_historical_era5_x0.25_mean/global?_format=json", "zip_member": null},
         {"access": {"auth": "none", "auth_env": null, "conditional": false, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "CMIP6 multi-model ensemble median: days per year with daily maximum temperature of 35 °C or more, 1995–2014 reference period (historical runs), every country.", "discover": null, "format": "json", "id": "cmip6-hd35-1995-2014-median", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hd35_climatology_annual_1995-2014_median_historical_ensemble_all_mean/all_countries?_format=json", "zip_member": null},

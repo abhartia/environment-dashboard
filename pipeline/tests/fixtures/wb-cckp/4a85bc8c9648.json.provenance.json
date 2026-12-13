@@ -1,0 +1,13 @@
+{
+  "artifact_id": "era5-hd35-annual-global-land",
+  "command": "uv run python tests/fixtures/make_fixture.py --source wb-cckp --artifact era5-hd35-annual-global-land --whole",
+  "date_accessed": "2026-12-13",
+  "fixture_bytes": 1296,
+  "fixture_sha256": "4a85bc8c964830d6e0b03a29e5588ab394bc92f1e2f0c9a2631d360f7ad6efb6",
+  "full_bytes": 1296,
+  "full_sha256": "4a85bc8c964830d6e0b03a29e5588ab394bc92f1e2f0c9a2631d360f7ad6efb6",
+  "licence": "CC BY 4.0 with the World Bank Dataset Terms",
+  "rows_kept": "the whole file (1,296 bytes)",
+  "source_id": "wb-cckp",
+  "url": "https://cckpapi.worldbank.org/cckp/v1/era5-x0.25_timeseries_hd35_timeseries_annual_1950-2025_mean_historical_era5_x0.25_mean/global_land?_format=json"
+}

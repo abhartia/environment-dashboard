@@ -1,8 +1,8 @@
 {
   "export": "data/v1/indicators/extremes.igcc-2025.txx-land.json",
-  "export_sha256": "c42ce75e3b33d25f6a30cb3d0b4fac295eb5684da0843082fd3db422af1ed11b",
+  "export_sha256": "9c883aaea00a8e504a6e77c4f3b1dc944cccf07c446cd795fca3eb01088ef068",
   "indicator_id": "extremes.igcc-2025.txx-land",
-  "key": "b208925f49e68cda5dfa6c084be90159a49a575678a04694e43d5b38b59426ff",
+  "key": "ba51ab2d7d6017b618c576c538cf8ac1d83f7b2b66927e57044bb752a5622e73",
   "key_parts": {
     "contract_sha256": "389fd6873d9688f3b3fc868d59cc9d6f678904c85d86d590a508d5291fbf27f8",
     "inputs": {
@@ -22,9 +22,9 @@
     "key_files": {},
     "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
     "sources": {
-      "igcc-2025": "b5096497551ae0704c289fc64b13da3b713b693a20600f50b262289d273ac03b"
+      "igcc-2025": "ba56c978c0a74dc9d7431a9d4ab5a4cdaa7c3dfedb06f4492c4fd1c5d566bec2"
     },
-    "transform_sha256": "bb168888d911761a1e3b5c9ab7f664a7a01df1b09d7b429235c9a924f881eac2"
+    "transform_sha256": "a6b53a1a694ed8606c768922b0494a539bb437f2fae9588c77b366e836b8ed56"
   },
   "publisher_checks": [
     {"detail": "ours 1.3 vs stated 1.3 (tolerance ±0.05, difference 0)", "entity": "WLD", "period": "2025", "quote": "ERA5,2025,1.3", "source_id": "igcc-2025", "stated": "1.3", "status": "pass", "url": "https://raw.githubusercontent.com/ClimateIndicator/data/0f2765dc2e96c98aebceb78fb12cd28fcfb9ac6f/data/CDS/csv/temperature-extremes-land_land_input-datasets_datasets-all_annual-mean-timeseries_IGCC-2025a.csv", "vintage": "IGCC-2025a"}

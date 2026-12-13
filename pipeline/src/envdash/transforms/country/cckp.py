@@ -1,5 +1,5 @@
-"""World Bank Climate Change Knowledge Portal (CCKP): country temperature from ERA5, and days of 35 °C or more from
-the CMIP6 ensemble.
+"""World Bank Climate Change Knowledge Portal (CCKP): country temperature and observed days of 35 °C or more from
+ERA5, and days of 35 °C or more from the CMIP6 ensemble.
 
 Inputs (source wb-cckp, the CCKP API's JSON for every country at once, plus the "global" aggregate where one is
 used): the ERA5 0.25° annual mean near-surface air temperature series (absolute °C, keyed "YYYY-07", the mid-year
@@ -72,6 +72,8 @@ TAS_COUNTRIES = Input(SOURCE, "era5-tas-annual-countries")
 TAS_GLOBAL = Input(SOURCE, "era5-tas-annual-global")
 CLIM_COUNTRIES = Input(SOURCE, "era5-tas-climatology-1991-2020-countries")
 CLIM_GLOBAL = Input(SOURCE, "era5-tas-climatology-1991-2020-global")
+HD35_ERA5_COUNTRIES = Input(SOURCE, "era5-hd35-annual-countries")
+HD35_ERA5_GLOBAL = Input(SOURCE, "era5-hd35-annual-global-land")
 
 CLIMATOLOGY = (1991, 2020)
 # Half the last printed digit of the 30 annual values' mean (±0.005) plus that of the printed climatology (±0.005).
@@ -86,6 +88,9 @@ ALIASES: dict[str, str] = {
     "KSV": "KOS",
     # The geocode of the "global" aggregation (the only key of the /global files).
     "GLOBAL": "WLD",
+    # The geocode of the "global_land" aggregation (land grid cells only), used where a world value over the sea
+    # would mean nothing: no ocean cell reaches 35 °C, so the "global" hot-day count is mostly ocean zeros.
+    "GLOBAL_LAND": "WLD",
 }
 
 # The CCKP variables this site reads, by name; anything else in the variable slot does not parse. Count-type products
@@ -102,7 +107,7 @@ COLLECTION_URL = re.compile(
     rf"(?P<variable>{'|'.join(VARIABLES)})_"
     r"(?P<product>timeseries|climatology|anomaly)_annual_(?P<start>\d{4})-(?P<end>\d{4})_"
     r"(?P<statistic>mean|median|p10|p90)_(?P<scenario>historical|ssp\d{3})_(?P<model>era5_x0\.25|ensemble_all)_mean/"
-    r"(?P<geocode>all_countries_subnationals|all_countries|global)\?_format=json"
+    r"(?P<geocode>all_countries_subnationals|all_countries|global_land|global)\?_format=json"
 )
 COUNTRY_KEY = re.compile(r"[A-Z]{3}")
 REGION_KEY = re.compile(r"[A-Z]{3}\.\d{1,12}")
@@ -227,11 +232,13 @@ def read_file(f: InputFile, name: str, **want: object) -> tuple[Collection, dict
         require_stamps(data, range(c.start, c.end + 1), name)
     else:
         require_stamps(data, range(c.start, c.start + 1), name)
-    if c.geocode == "global" and set(data) != {"GLOBAL"}:
-        raise CckpFormatError(f"{name}: a global file should hold only GLOBAL, found {sorted(data)[:5]}")
-    if c.geocode != "global":
-        if "GLOBAL" in data:
-            raise CckpFormatError(f"{name}: the {c.geocode} file holds GLOBAL")
+    whole = {"global": "GLOBAL", "global_land": "GLOBAL_LAND"}
+    if c.geocode in whole and set(data) != {whole[c.geocode]}:
+        found = sorted(data)[:5]
+        raise CckpFormatError(f"{name}: a {c.geocode} file should hold only {whole[c.geocode]}, found {found}")
+    if c.geocode not in whole:
+        if set(whole.values()) & set(data):
+            raise CckpFormatError(f"{name}: the {c.geocode} file holds {sorted(set(whole.values()) & set(data))[0]}")
         regions = c.geocode == "all_countries_subnationals"
         bad = [k for k in data if not (COUNTRY_KEY.fullmatch(k) or (regions and REGION_KEY.fullmatch(k)))]
         if bad:
@@ -443,6 +450,44 @@ def _run_hd35(files: dict[str, InputFile]) -> Result:
     return Result(observations=obs, vintage=vintage, steps=steps)
 
 
+# --- ERA5 hot days, observed --------------------------------------------------------------------------------------
+
+
+def era5_hd35_observations(files: dict[str, InputFile]) -> tuple[list[Observation], int, int]:
+    """Days a year at 35 °C or more in ERA5, for every country and the world, as printed. Returns the observations
+    and the first and last year."""
+    want = {"collection": "era5-x0.25", "type": "timeseries", "product": "timeseries", "variable": "hd35"}
+    want |= {"statistic": "mean", "scenario": "historical", "model": "era5_x0.25"}
+    cc, countries = read_file(files[HD35_ERA5_COUNTRIES.key], HD35_ERA5_COUNTRIES.key, geocode="all_countries", **want)
+    cg, world = read_file(files[HD35_ERA5_GLOBAL.key], HD35_ERA5_GLOBAL.key, geocode="global_land", **want)
+    if (cc.start, cc.end) != (cg.start, cg.end):
+        raise CckpFormatError(f"country series {cc.start}-{cc.end} and global series {cg.start}-{cg.end} differ")
+    data = {**countries, **world}
+    ents = entities_of(set(data), "era5 hd35")
+    obs = [
+        Observation(entity=ents[code], period=stamp[:4], value=float(v))
+        for code in sorted(data, key=lambda c: ents[c])
+        for stamp, v in data[code].items()
+    ]
+    bad = [o for o in obs if o.value is not None and not 0 <= o.value <= 366]
+    if bad:
+        raise CckpFormatError(f"era5 hd35: {len(bad)} values are not a number of days in a year, e.g. {bad[0]}")
+    return obs, cc.start, cc.end
+
+
+def _run_era5_hd35(files: dict[str, InputFile]) -> Result:
+    obs, start, end = era5_hd35_observations(files)
+    steps = [
+        "Read CCKP's ERA5 0.25° annual number of hot days (hd35, days with a daily maximum temperature of 35 °C or "
+        "more) for every country and territory and for the world's land (CCKP's global_land aggregate), "
+        f'{start}–{end}, as printed (CCKP stamps each year\'s value "YYYY-07", read as the year).',
+        "Mapped CCKP's codes to the site's entities: ISO 3166-1 alpha-3 codes as they are, KSV (CCKP's code for "
+        "Kosovo) to KOS and GLOBAL_LAND to WLD, so the world value is the average over land.",
+    ]
+    vintage = f"era5-x0.25 hd35 {start}-{end}, fetched {_fetched(list(files.values()))}"
+    return Result(observations=obs, vintage=vintage, steps=steps)
+
+
 # --- indicators ---------------------------------------------------------------------------------------------------
 
 ERA5_INPUTS = (TAS_COUNTRIES, TAS_GLOBAL, CLIM_COUNTRIES, CLIM_GLOBAL)
@@ -451,6 +496,35 @@ ERA5_INPUTS = (TAS_COUNTRIES, TAS_GLOBAL, CLIM_COUNTRIES, CLIM_GLOBAL)
 def transforms(paths: Paths) -> list[Transform]:
     module = Path(__file__)
     return [
+        Transform(
+            spec=Spec(
+                id="hot-days-35c.wb-cckp.era5",
+                title="Days a year at 35 °C or hotter, by country, 1950–2025 (ERA5, World Bank CCKP)",
+                description="How many days each year reached 35 °C or more, averaged over each country's area and, "
+                "for World, over all land, every year since 1950, from the ERA5 reanalysis as aggregated by the World "
+                "Bank's Climate Change Knowledge Portal. ERA5 is a weather model constrained by observations, not a "
+                "set of weather-station records; values before the satellite era rest on fewer observations. It "
+                "shows the change without attributing it to a cause.",
+                kind="series",
+                unit=HOT_DAYS,
+                display=Display(decimals=1),
+                scope=Scope(
+                    geography="Each country or territory as drawn by the World Bank's official boundaries (an "
+                    "area-weighted mean of the 0.25° grid cells inside it); World is CCKP's global_land aggregate, "
+                    "the average over all land grid cells.",
+                    baseline=None,
+                    basis="Count of days with a daily maximum near-surface air temperature of 35 °C or more (CCKP "
+                    "variable hd35), ERA5 reanalysis (Copernicus Climate Change Service), annual, area-weighted by "
+                    "CCKP.",
+                ),
+                geo_coverage="mixed",
+                headline_entity="WLD",
+            ),
+            inputs=(HD35_ERA5_COUNTRIES, HD35_ERA5_GLOBAL),
+            run=_run_era5_hd35,
+            module_file=module,
+            validation=Validation(min_rows=18_000, value_range=(0.0, 366.0)),
+        ),
         Transform(
             spec=Spec(
                 id="temp.wb-cckp.era5-annual-absolute",

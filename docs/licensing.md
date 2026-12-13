@@ -62,6 +62,7 @@ Generated from `pipeline/sources/*.yaml` by `uv run envdash docs licensing` (run
 | `noaa-gml-trends-ch4-n2o-sf6` | NOAA Global Monitoring Laboratory | Public domain (work of the US federal government) | open | yes | automatic | 2026-10-04 (page) |
 | `bereiter-2015-co2` | NOAA NCEI World Data Service for Paleoclimatology (data by Bereiter et al., University of Bern and partners) | No licence stated; free use with citation (NOAA NCEI World Data Service for Paleoclimatology) | open | yes | automatic | 2026-10-04 (page) |
 | `noaa-crw` | NOAA NESDIS Center for Satellite Applications and Research, Coral Reef Watch | Public domain (NOAA Coral Reef Watch; US federal government work) | open | yes | automatic | 2026-10-04 (page) |
+| `noaa-billions` | NOAA National Centers for Environmental Information | Public domain (work of the US federal government) | open | yes | automatic | 2026-12-13 (pdf) |
 | `noaaglobaltemp-v6` | NOAA National Centers for Environmental Information | Public domain (work of the US federal government) | open | yes | automatic | 2026-10-04 (pdf) |
 | `oisst-v2` | NOAA National Centers for Environmental Information | Public domain (work of the US federal government) | open | yes | automatic | 2026-10-04 (pdf) |
 | `ncei-ocean-heat` | NOAA National Centers for Environmental Information (NCEI) | No restrictions on use (NOAA CDR Program Open Data Policy; US federal government work) | open | yes | automatic | 2026-10-04 (pdf) |
@@ -118,4 +119,4 @@ Generated from `pipeline/sources/*.yaml` by `uv run envdash docs licensing` (run
 | `un-m49` | United Nations Statistics Division | © United Nations; UN website Terms of Use (personal, non-commercial use; no redistribution or derivative works) | display-only | no | automatic | 2026-10-04 (page) |
 | `world-weather-attribution` | World Weather Attribution (Imperial College London, KNMI, Red Cross Red Crescent Climate Centre and partners) | No licence stated (linking permitted) | display-only | no | automatic | 2026-12-13 (page) |
 
-113 sources: 91 open, 2 share-alike, 11 noncommercial, 3 no-derivatives, 6 display-only.
+114 sources: 92 open, 2 share-alike, 11 noncommercial, 3 no-derivatives, 6 display-only.

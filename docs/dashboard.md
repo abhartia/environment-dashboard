@@ -54,6 +54,10 @@ down "one idea/disaggregation at a time", that never need scrolling, with no "bo
   never pass through a client prop. The feed is built by `pipeline/src/envdash/events.py`; how each study is matched
   to an event is a person's decision in `pipeline/events/wwa.yaml` (docs/sources.md, "Decisions on the extreme
   weather feed").
+  Above the map, "Over the decades" (`components/events/trend-strip.tsx`) shows the shape of each measured series of
+  how often extremes come (marine heatwave days, days of 35 °C, the hottest day, extreme rain, drought, US
+  billion-dollar disasters), each opening its view in the people chapter, where the words are checked against the
+  data. GDACS's own history is not one of them: its counts follow its system, not the weather.
 - **Data and sources** (`/data/...`, `/sources/...`) stay as they are: every number links to its data page and the
   Trace panel. The one-line credit under each view names the producers and licences and links to the data pages,
   which carry each licence's full attribution.

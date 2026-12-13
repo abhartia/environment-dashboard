@@ -85,6 +85,7 @@ def test_transforms_read_only_registered_artifacts():
         "temp.wb-cckp.era5-annual-absolute",
         "temp.wb-cckp.era5-annual-1991-2020",
         "hot-days-35c.wb-cckp.cmip6",
+        "hot-days-35c.wb-cckp.era5",
     }
     assert len(projections) == 12  # tests/test_future_cckp.py (the wettest day is withheld)
     for t in ts.values():
@@ -215,6 +216,25 @@ def test_a_failed_api_response_is_refused():
         read_payload(raw.replace(b'"status":"success"', b'"status":"error"'), "global")
 
 
+# --- hot days observed (ERA5) ---------------------------------------------------------------------------------------
+
+
+def test_era5_hd35_world_is_cckp_global_land_as_printed():
+    f = _input("era5-hd35-annual-global-land")
+    c, data = read_file(f, "global_land", geocode="global_land", variable="hd35", type="timeseries", statistic="mean")
+    assert (c.start, c.end) == (1950, 2025)
+    assert list(data) == ["GLOBAL_LAND"]
+    # The file's first and last cells: "1950-07":26.66 and "2025-07":42.12.
+    assert (data["GLOBAL_LAND"]["1950-07"], data["GLOBAL_LAND"]["2025-07"]) == (Decimal("26.66"), Decimal("42.12"))
+    assert entities_of({"GLOBAL_LAND"}, "era5 hd35") == {"GLOBAL_LAND": "WLD"}
+
+
+def test_era5_hd35_world_must_be_the_global_land_collection():
+    f = _input("era5-hd35-annual-global-land")
+    with pytest.raises(CckpFormatError, match="geocode"):
+        read_file(f, "global_land", geocode="all_countries", variable="hd35")
+
+
 # --- full snapshots -----------------------------------------------------------------------------------------------
 
 
@@ -224,6 +244,16 @@ def _current(key: str) -> InputFile:
     snap = snapshots.read_manifest(p, sha)
     assert snap is not None
     return InputFile(snapshots.cache_path(p, sha), snap)
+
+
+@pytest.mark.snapshot
+def test_full_era5_hd35_indicator():
+    t = _transforms()["hot-days-35c.wb-cckp.era5"]
+    res = t.run({i.key: _current(i.key) for i in t.inputs})
+    validate(t, res.observations)
+    by = {(o.entity, o.period): o.value for o in res.observations}
+    assert by[("WLD", "1950")] == 26.66 and by[("WLD", "2025")] == 42.12
+    assert not {e for e, _ in by} & {"KSV", "GLOBAL_LAND"}
 
 
 @pytest.mark.snapshot

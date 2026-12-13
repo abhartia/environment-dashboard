@@ -1,0 +1,26 @@
+{
+  "export": "data/v1/indicators/hot-days-35c.wb-cckp.era5.json",
+  "export_sha256": "da1122c910a00894139bfcb462a1d59c1883b0f41df2936343d13689b58bc2b4",
+  "indicator_id": "hot-days-35c.wb-cckp.era5",
+  "key": "7245f37a12b42402c9761ca09e3a3605605fee5024f9cff959c5dd7c1b9de525",
+  "key_parts": {
+    "contract_sha256": "389fd6873d9688f3b3fc868d59cc9d6f678904c85d86d590a508d5291fbf27f8",
+    "inputs": {
+      "wb-cckp/era5-hd35-annual-countries": {
+        "manifest_sha256": "40a5958bdb72c1af0e7a1903b2ee59ee94accbb97835c54e3318072dec4c0c09",
+        "sha256": "5543a8874aa3e5936812db97a7fcd5635d804457139cf0ea4bf3fb99e3865934"
+      },
+      "wb-cckp/era5-hd35-annual-global-land": {
+        "manifest_sha256": "8fba3a8031a58c463976d9e5723595791acdb47bba495eee6a2647c661d3629e",
+        "sha256": "4a85bc8c964830d6e0b03a29e5588ab394bc92f1e2f0c9a2631d360f7ad6efb6"
+      }
+    },
+    "key_files": {},
+    "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+    "sources": {
+      "wb-cckp": "442764a3e49c3dbca2702c595b8e375a9ad4f92619a1379b052503644cd82493"
+    },
+    "transform_sha256": "8f7a3729338e9e00ffef4c0d1332fd26e2940a0e530c6c47bd565d9d52d528b0"
+  },
+  "publisher_checks": []
+}

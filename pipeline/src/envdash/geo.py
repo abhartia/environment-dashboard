@@ -218,10 +218,10 @@ SOURCE_SCHEMES: dict[str, SourceScheme] = {
     ),
     "wb-cckp": SourceScheme(
         base="iso3",
-        # The same two codes as envdash/transforms/country/cckp.py ALIASES (tests/test_geo.py checks they agree): KSV,
+        # The same codes as envdash/transforms/country/cckp.py ALIASES (tests/test_geo.py checks they agree): KSV,
         # CCKP's code for Kosovo, is the prefix of Kosovo's regions too (KSV.750081 …); GLOBAL is the key of its
-        # /global files.
-        aliases={"KSV": "KOS", "GLOBAL": "WLD"},
+        # /global files and GLOBAL_LAND of its /global_land files (the average over land).
+        aliases={"KSV": "KOS", "GLOBAL": "WLD", "GLOBAL_LAND": "WLD"},
         note="all_countries and all_countries_subnationals files, keys; subnational-names column code",
     ),
     "kulp-strauss-2019": SourceScheme(

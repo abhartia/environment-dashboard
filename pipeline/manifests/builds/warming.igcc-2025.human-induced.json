@@ -1,8 +1,8 @@
 {
   "export": "data/v1/indicators/warming.igcc-2025.human-induced.json",
-  "export_sha256": "2ca4e8961784a25c27297656e309343a7ab2bc02f4c64890922c531adb2ab36e",
+  "export_sha256": "34ed70d84d47704c573383a6019fa0c73da754d468a1cffd421c30bbe2c00e39",
   "indicator_id": "warming.igcc-2025.human-induced",
-  "key": "18f2fe809f72f72f7d0b55c15f79ce74b373c93b9317fee043d5ce13f8f42097",
+  "key": "28e1a9b9df95482c15537e1190f796000440b117d9edaf8aa270a04aa995b8bf",
   "key_parts": {
     "contract_sha256": "389fd6873d9688f3b3fc868d59cc9d6f678904c85d86d590a508d5291fbf27f8",
     "inputs": {
@@ -30,9 +30,9 @@
     "key_files": {},
     "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
     "sources": {
-      "igcc-2025": "b5096497551ae0704c289fc64b13da3b713b693a20600f50b262289d273ac03b"
+      "igcc-2025": "ba56c978c0a74dc9d7431a9d4ab5a4cdaa7c3dfedb06f4492c4fd1c5d566bec2"
     },
-    "transform_sha256": "bb168888d911761a1e3b5c9ab7f664a7a01df1b09d7b429235c9a924f881eac2"
+    "transform_sha256": "a6b53a1a694ed8606c768922b0494a539bb437f2fae9588c77b366e836b8ed56"
   },
   "publisher_checks": [
     {"detail": "ours 1.38 vs stated 1.38 (tolerance ±0.005, difference 0)", "entity": "WLD", "period": "2025", "quote": "2025.5,2025,2026,1.1,1.38,1.7,1.1,1.63,2.1,-0.8,-0.26,0.2,-0.1,0.04,0.2,", "source_id": "igcc-2025", "stated": "1.38", "status": "pass", "url": "https://raw.githubusercontent.com/ClimateIndicator/data/0f2765dc2e96c98aebceb78fb12cd28fcfb9ac6f/data/base/anthropogenic_warming/Assessment-Update-2025_GMST_headlines.csv", "vintage": "IGCC-2025a"}

@@ -45,6 +45,10 @@ const FOSSIL_DEATHS_LELIEVELD = "air-pollution.lelieveld-2023.fossil-deaths";
 const FIRE_SMOKE = "smoke.lancet-2025.wildfire-deaths";
 const BURNED = "burned-area.gwis.annual-by-land-cover";
 const EFFIS = "burned-area.effis.europe-annual";
+const MARINE = "extremes.igcc-2025.marine-heatwave-days";
+const HOT_DAYS = "hot-days-35c.wb-cckp.era5";
+const BILLION_COUNT = "disasters.noaa-billions.us-count";
+const BILLION_COST = "disasters.noaa-billions.us-cost";
 
 /**
  * Values their producers attribute to human-caused warming: only these may sit under "Caused by the warming" (checked
@@ -145,6 +149,7 @@ function extremeView(id: string, extreme: string, parent: string | null, crumb: 
 function root(): Built {
   return extremeView("root", "hot-10yr", null, "Extremes", "Hot extremes, more often", "a hottest day over land that came once a decade then", WARM, [
     { label: "The hottest day of the year", to: "hottest-day" },
+    { label: "Marine heatwaves", to: "marine-heatwaves" },
     { label: "Seen since the 1950s", to: "observed" },
     { label: "Downpours", to: "downpours" },
     { label: "Drought", to: "drought" },
@@ -174,7 +179,7 @@ function hottestDay(): Built {
     headline: h,
     sentence: `above its 1961–1990 average for the hottest day of ${h.period}, averaged over land outside Antarctica, in the ERA5 reanalysis (Indicators of Global Climate Change). How hot the hottest day gets, not how often heat comes.`,
     chart: line([{ key: "txx", label: "Hottest day of the year over land (ERA5)", colour: WARM, points: points(HOTTEST, "WLD") }], short, decimals),
-    drills: [{ label: "Seen since the 1950s", to: "observed" }, crossTo("How much warmer the world is", "heat:root")],
+    drills: [{ label: "Days of 35 °C or more", to: "hot-days" }, { label: "Seen since the 1950s", to: "observed" }, crossTo("How much warmer the world is", "heat:root")],
     credit: credit(HOTTEST),
     indicators: [HOTTEST],
   };
@@ -411,7 +416,7 @@ function displaced(): Built {
       decimals,
       true,
     ),
-    drills: [{ label: "People below high tide", to: "coasts" }],
+    drills: [{ label: "Billion-dollar disasters, United States", to: "billion-dollar" }, { label: "People below high tide", to: "coasts" }],
     credit: credit(DISPLACED),
     indicators: [DISPLACED],
   };
@@ -768,9 +773,101 @@ function coastHere(iso: string): Built {
   };
 }
 
+/**
+ * A kicker that says something is becoming more common must hold in the data: the series' latest ten values must
+ * average above its first ten. Throws otherwise, so a refresh that falsifies the words fails the build.
+ */
+function risingOrThrow(id: string, node: string, pts: SeriesPoint[]): void {
+  const vals = pts.flatMap((p) => (p[1] === null ? [] : [p[1]]));
+  const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  if (vals.length < 20 || mean(vals.slice(-10)) <= mean(vals.slice(0, 10))) throw new Error(`people/${node}: ${id}'s latest ten years are not above its first ten, so the kicker no longer holds`);
+}
+
+function marineHeatwaves(): Built {
+  const { short, decimals } = u(MARINE);
+  const h = headline(MARINE, "WLD");
+  const pts = points(MARINE, "WLD");
+  risingOrThrow(MARINE, "marine-heatwaves", pts);
+  return {
+    id: "marine-heatwaves",
+    parent: "root",
+    crumb: "Marine heatwaves",
+    kicker: "Marine heatwaves are becoming more common",
+    headline: h,
+    sentence: `in ${h.period} for the average patch of ocean between 60° S and 60° N, in the ERA5 reanalysis (Indicators of Global Climate Change). A day counts when the sea there is warmer than on 99 in 100 days at that time of year in 1985–2014.`,
+    chart: line([{ key: "mhw", label: "Marine heatwave days a year, average over the ocean (ERA5)", colour: WARM, points: pts }], short, decimals),
+    drills: [crossTo("Coral reefs hit by heat", "oceans:coral"), crossTo("Heat piling up in the ocean", "oceans:heat")],
+    credit: credit(MARINE),
+    indicators: [MARINE],
+  };
+}
+
+function hotDays(): Built {
+  const { short, decimals } = u(HOT_DAYS);
+  const h = headline(HOT_DAYS, "WLD");
+  const pts = points(HOT_DAYS, "WLD");
+  risingOrThrow(HOT_DAYS, "hot-days", pts);
+  return {
+    id: "hot-days",
+    parent: "hottest-day",
+    crumb: "Days of 35 °C",
+    kicker: "Days of 35 °C or more are becoming more common on land",
+    headline: h,
+    sentence: `reached 35 °C or more in ${h.period} at the average place on land, in the ERA5 reanalysis as aggregated by the World Bank's Climate Change Knowledge Portal. How often heat comes, beside how hot the hottest day gets.`,
+    chart: line([{ key: "hd35", label: "Days of 35 °C or more, average over land (ERA5)", colour: WARM, points: pts }], short, decimals),
+    drills: [{ label: "The hottest day of the year", to: "hottest-day" }],
+    credit: credit(HOT_DAYS),
+    indicators: [HOT_DAYS],
+  };
+}
+
+function billionDollar(): Built {
+  const { short, decimals } = u(BILLION_COUNT);
+  const h = headline(BILLION_COUNT, "USA", { type: "all" });
+  return {
+    id: "billion-dollar",
+    parent: "displaced",
+    crumb: "Billion-dollar disasters",
+    kicker: "Weather disasters in the United States costing a billion dollars or more",
+    headline: h,
+    sentence: `in the United States in ${h.period}, each causing at least a billion dollars of damage after adjusting for inflation, by NOAA. More people and property in harm's way push more events over the line as well as the weather, and NOAA does not separate the two; it stopped the series after ${h.period}.`,
+    chart: line([{ key: "all", label: dimLabel(BILLION_COUNT, "type", "all"), colour: WARM, points: points(BILLION_COUNT, "USA", { type: "all" }) }], short, decimals),
+    drills: [{ label: "What they cost, by type", to: "billion-dollar-cost" }],
+    credit: credit(BILLION_COUNT),
+    indicators: [BILLION_COUNT],
+  };
+}
+
+function billionDollarCost(): Built {
+  const { short, decimals } = u(BILLION_COST);
+  const types = dimValues(BILLION_COST, "type").filter((t) => t.id !== "all");
+  const h = headline(BILLION_COST, "USA", { type: "all" });
+  return {
+    id: "billion-dollar-cost",
+    parent: "billion-dollar",
+    crumb: "Cost",
+    kicker: "What those disasters cost",
+    headline: h,
+    sentence: `of damage in ${h.period} from the United States' billion-dollar weather disasters, adjusted for inflation, by NOAA (${indicator(BILLION_COST).unit.label}). Damage only; deaths and lost lives are not in it. The bands are the types.`,
+    chart: area(
+      types.map((t, i) => ({ key: t.id, label: t.label, colour: HAZARD_COLOURS[i % HAZARD_COLOURS.length], points: points(BILLION_COST, "USA", { type: t.id }) })),
+      short,
+      decimals,
+      true,
+    ),
+    drills: [{ label: "How many there were", to: "billion-dollar" }],
+    credit: credit(BILLION_COST),
+    indicators: [BILLION_COST],
+  };
+}
+
 const NODES: Record<string, () => Built> = {
   root,
   "hottest-day": hottestDay,
+  "hot-days": hotDays,
+  "marine-heatwaves": marineHeatwaves,
+  "billion-dollar": billionDollar,
+  "billion-dollar-cost": billionDollarCost,
   observed,
   downpours,
   "rain-observed": rainObserved,
