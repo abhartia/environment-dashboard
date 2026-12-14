@@ -172,6 +172,8 @@ def page_type(url_or_path: str) -> str:
         return "download"
     if path in ("/data", "/sources"):
         return "hub"
+    if path == "/events":
+        return "feed"
     if first == "data":
         return "dataset"
     if first == "sources":

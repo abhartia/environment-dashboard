@@ -146,7 +146,7 @@ in this worktree.
 ### 4. Read the signals
 
 Start with **index coverage**, not impressions: impressions only describe pages Google already took. Read it per
-page type (home, chapter, dataset, source, hub, reference):
+page type (home, chapter, dataset, source, hub, feed, reference):
 
 | Coverage state | Means | Work |
 |---|---|---|

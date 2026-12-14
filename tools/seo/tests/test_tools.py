@@ -33,6 +33,8 @@ def test_page_types():
     assert page_type("/energy?v=ev-NOR") == "chapter-view"
     assert page_type("/data/co2/noaa-gml/monthly-mlo") == "dataset"
     assert page_type("/data") == "hub"
+    assert page_type("/events") == "feed"
+    assert page_type("/events?e=x") == "feed"
     assert page_type("/data/v1/indicators/x.json") == "download"
     assert page_type("/sources/ember") == "source"
     assert page_type("/methods") == "reference"
