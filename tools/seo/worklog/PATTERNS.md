@@ -68,3 +68,8 @@ routine. They are here because they cost those routines weeks. Confirm each one 
   a new page linked only from freshly indexed pages may wait. The inherited simmerlist pattern (a crawl, not an entry) was about thin pages on a demoted domain. Keep
   requests to pages that are new, changed or newly linked, at most 10 a day, and never while a bet measures the same
   pages' discovery.
+- **A link from an indexed page is found only when that page is recrawled, and Google recrawls slowly here** (seen
+  2026-12-10 for `/sources/lancet-countdown-2026`, 2026-12-14 for the header-links bet: 1 of 25 data pages linked from
+  the indexed `/data` hub was indexed in 14 days, and `/data` was recrawled once, on 2026-12-13). Server-rendered links
+  are still required (they are what makes a request stick and what other crawlers follow), but for Google, a new page
+  needs a Request indexing to arrive within days.
