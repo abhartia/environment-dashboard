@@ -42,14 +42,93 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 
 | Shipped | Change | Expected effect | Review after |
 |---|---|---|---|
+| 2026-12-15 | **Request indexing for `/data/ghg/faostat/by-sector`** (no site change; Discovered, the most-fetched unindexed page: 44 verified crawler fetches in 7 days). Google refused a second request with "Quota Exceeded". | Indexed within one to three days, as the 10 of 10 requested on 2026-12-14 were. Not again before 2026-12-29. | 2026-12-18 |
 | 2026-12-14 | **Request indexing for 10 unindexed pages** (no site change): `/events`, `/data/electricity/ember/mix-world`, `/data/electricity/ember/mix-by-country`, `/data/co2/noaa-gml/monthly-mlo`, `/data/species/iucn-red-list/threatened-count`, `/sources/iucn-red-list-gbif`, `/data/disasters/noaa-billions/us-count`, `/data/heat/lancet-2026/heatwave-days-vulnerable`, `/data/heat/lancet-2026/deaths-climate-share`, `/data/hot-days-35c/wb-cckp/era5`; sitemap resubmitted. | Per PATTERNS.md, most are indexed within one to three days: a fourth to thirteenth case for "Request indexing buys an index entry here", or the first counter-cases. Not again before 2026-12-28 unless they change. | 2026-12-17 |
 | 2026-12-04 | **`/zero`'s description cut to 158 characters** (`c366eb4`) from 250, the only one over 165; indexing requested. | Google and Bing show the whole description, ending "Every number links to its source". Read which snippet Google shows for `/zero` and its impressions; no CTR claim on its numbers. | 2026-12-18 |
 | 2026-12-03 | **robots.txt disallows `/*__next.`** (RSC payloads) in every group (`4ab5289`); check-build requires the rule and fails any HTML page that references a payload file. | OAI-SearchBot's `__next.` fetches (16,044 of its 24,840 verified in 7 days, 65%) fall to near 0 once it re-reads robots.txt (it fetched robots.txt 29 times that week). Its HTML fetches of dataset and source pages (3,078 and 3,150) hold or rise. Googlebot and bingbot unchanged (they fetched no payloads). ChatGPT referrals (GA4) do not fall. If ChatGPT referrals or ChatGPT-User fetches drop sharply, revert. | 2026-12-17 |
 | 2026-12-02 | **Data page descriptions from the dataset's own plain-words description** (`f75a3aa`), cut at a word boundary within 160 characters, replacing "<title>: the data, where it comes from (<producer>)…" sliced mid-word. Indexing requested for 4 of them. | Clicks start on the data pages that rank at positions 1–5 and get none: on 2026-12-02, 10 data pages with 20–82 impressions each over 28 days, 0 clicks. Read Google's and Bing's CTR for those pages, and whether Google shows our description or rewrites it. Small numbers: a handful of clicks is the signal, not a rate. | 2026-12-23 |
-| 2026-12-01 | **Favicon** (`20ebdec`): `app/favicon.ico` and `app/icon.svg` from the header's stripes Mark. | `/favicon.ico` 404s in the crawl log (838 a week) go to 0; Google and DuckDuckGo results show the icon instead of a placeholder. No CTR claim: clicks are too few to read. | 2026-12-15 |
 | 2026-11-29 | **Source pages titled "…: source and licence"**, and the build fails on any duplicate `<title>` among sitemap pages. | The 111 source pages stop competing with their data pages for the same title: `/sources/andre-2024` and `/data/attitudes/andre-2024/climate-support` are both indexed under distinct titles. | The first index_coverage snapshot, then 2026-12-20 |
 
 ---
+
+## 2026-12-15 — All ten pages requested yesterday were indexed within a day; today's batch stopped at one on Google's quota
+
+**Growth.** Fifteen snapshots. Google (Search Console's clock, about two days behind): 104 impressions in the last 7
+days against 143 (−27%), 1 click against 2. Per day, 2026-12-11 to 2026-12-13 read 16, 11 and 13 against 20–29 a
+day the week before: those days are past the usual lag, so this is a soft week on small numbers, not yet a drop. No
+site change shipped since 2026-12-04 to attribute it to. Bing: 691 impressions against 1,138 (−39%), 9 clicks against
+12; its last two days are blank, so the window is short. Every visitor (Web Analytics): 866 visits against 721
+(+20%). Readers who allow analytics (GA4): 421 sessions against 410 (+3%), 107 engaged against 146 (−27%), 12 engaged
+from organic search (11); ChatGPT referred 327 sessions in 28 days (163 engaged), and Web Analytics counts 186
+chatgpt.com and 10 gemini.google.com referrals. Dashboard views opened beyond a chapter's first screen: 35 of 1,386
+page views in 28 days, 0.04 per session.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics.
+- **Index coverage:** chapter 9/9, home 1/1, hub 2/2, feed 1/1 (`/events`), source 109/114, reference 3/6, dataset
+  190/220 (unknown 21, Discovered 5, crawled-not-indexed 4). Dataset +8 and source +1 since 2026-12-14, all of them
+  the requested pages. `/sources/gdacs`, `/sources/noaa-billions`, `/sources/iturbide-2020-ar6-regions`,
+  `/data/extremes/igcc-2025/marine-heatwave-days` and `/privacy` moved from unknown to Discovered;
+  `/data/gmsl/aviso/rate` from Discovered back to unknown (it flips between reads).
+- **Sitemap:** Google read it 2026-12-14 22:12 UTC, after our newest `<lastmod>` (2026-12-13), so no resubmission.
+- **Search Console:** the UK footprint cluster still lands on `/sources/defra-uk-carbon-footprint` (101 impressions,
+  position 54.8). Ranked and ignored: `/sources/natural-earth` (24 at 29.8), `/sources/unep-food-waste-index-2024` (23
+  at 60.7).
+- **Bing:** 536 pages in its index on 2026-12-14 (514 on 2026-12-13), 1 crawl error.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 11,041 (−19%), ChatGPT-User 543 (flat), bingbot 540 (+156%),
+  Googlebot 405 (+18%), PerplexityBot 296, Applebot 131, GPTBot 60. Amazonbot (175), meta-externalagent (73),
+  DuckDuckBot (69), YandexBot (10), Claude-User (8), ClaudeBot (5) unverifiable, so not counted as crawling.
+
+**Audit.** 17 pass, 2 warnings, 0 fail, unchanged: no local `web/out` (no site change, so no build), and the retired
+`/data/heat/lancet-2025/heatwave-days-global` (404).
+
+**Bets reviewed.**
+- **Favicon (2026-12-01, `20ebdec`).** Predicted: `/favicon.ico` 404s (838 a week: OAI-SearchBot 819, DuckDuckBot
+  19) go to 0. Happened: 0 404s in the 7 days to today; DuckDuckBot fetched it 23 times with 200. **Keep.** Whether
+  Google's results show the icon was not checked (no results page read).
+- **Request indexing for 10 pages (2026-12-14), due 2026-12-17: read early, not closed.** URL Inspection does not lag:
+  all 10 are "Submitted and indexed", each crawled 2026-12-14 22:15 to 2026-12-15 01:37 UTC, within about three
+  hours of the request. Fourth to thirteenth cases for "Request indexing buys an index entry here". Close it on
+  2026-12-17 if they hold.
+
+**Read.**
+- **Requests are the fastest lever Google offers this site, and the quota is the constraint.** The remaining
+  unindexed pages ranked by verified crawler fetches (7 days): `/data/ghg/faostat/by-sector` 44,
+  `/data/gmsl/aviso/rate` 39, `/data/species/iucn-red-list/threatened-share` 25,
+  `/data/electricity/ember/clean-share-by-country` 16, `/data/emissions/gcp-2025/fossil-co2-per-capita` 11,
+  `/data/heat/lancet-2026/deaths-global` 11, `/data/ghg/climate-trace/by-activity-share` 10,
+  `/data/electricity/ember/lifecycle-intensity-by-country` 9, `/data/emissions/gcp-2025/fossil-co2-cumulative` 9,
+  `/data/emissions/gcp-2025/fossil-co2-cumulative-share` 8. That is the next batch, in that order (the Lancet 2025 pages
+  are left out while their successors may retire them).
+- **Nothing qualified for a site change.** Every page a signal points at is under an open bet (descriptions to
+  2026-12-23, source titles to 2026-12-20, `/zero` to 2026-12-18, robots to 2026-12-17).
+
+**Changes.** None to the site. Snapshot, crawl ledger and this entry only.
+
+**Search Console actions (Claude in Chrome).**
+- "Browser 2" showed the simmerlist account ("you don't have access to this property") today; "Browser 1" had access.
+  The names swap between runs: check the page, not the label.
+- URL Inspection and Request indexing, "added to a priority crawl queue", about 22:05 UTC: `/data/ghg/faostat/by-sector`
+  (Discovered, referred by `/emissions` and `/emissions?v=ghg-per-person`).
+- `/data/gmsl/aviso/rate` (unknown, no referring page or sitemap detected): Request indexing answered "Quota
+  Exceeded". Stopped there, about 24 hours after yesterday's 10. The daily cap behaves as a rolling window: run the
+  requests early, and stop at the first refusal. Not requested, so it is not on the 14-day clock.
+- No sitemap resubmission (Google read it after our newest `<lastmod>`). Tab closed.
+
+**Considered and not done.**
+- **Retrying requests later today:** the quota said no; the next run takes the batch above.
+- **Retitling `/data/footprint/defra/per-capita` for the UK cluster:** still after the source-title (2026-12-20) and
+  description (2026-12-23) bets.
+- **Crawled-not-indexed pages** (`/sources/wb-cckp`, `/data/ghg/climate-trace/by-subsector`,
+  `/data/farms/faostat-wcad/holdings`, `/data/co2/bereiter-2015/800k`, `/data/lcoe/desnz-2025/new-plants-uk`): Google
+  read and declined them; a request does not answer that.
+
+**Asks for the owner.** Unchanged: redirect retired vintages to their successors (the 2026-12-06 proposal; the
+retired heatwave URL 404s to everyone), and Bing Webmaster Tools' Search Performance by page for 2026-11-30 to
+2026-12-03.
+
+**Next.** On 2026-12-16, request the next nine pages from the Read list, first thing in the run. On 2026-12-17 close
+the 2026-12-14 request bet and review the robots `__next.` bet, and read Google's per-day impressions for
+2026-12-11 onward again. On 2026-12-18 review `/zero`'s description and today's one request.
 
 ## 2026-12-14 — The header links got Google to the hubs but not past them: 1 of 25 unknown data pages indexed in 14 days, so ten pages were requested instead
 

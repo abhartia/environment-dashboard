@@ -62,7 +62,8 @@ routine. They are here because they cost those routines weeks. Confirm each one 
   crawled-not-indexed). It also updates about weekly. For our pages, read URL Inspection per sitemap URL
   (`index_coverage`), never this total.
 - **Here, Request indexing has bought an index entry, not just a crawl** (seen 2026-12-01 for `/data` and
-  `/sources`, 2026-12-07 for both `/data/heat/lancet-2026/*` pages, 2026-12-11 for `/sources/lancet-countdown-2026`):
+  `/sources`, 2026-12-07 for both `/data/heat/lancet-2026/*` pages, 2026-12-11 for `/sources/lancet-countdown-2026`, 2026-12-15 for all 10 of the 2026-12-14 batch, each crawled and indexed
+  within about three hours):
   "URL is unknown" or "Discovered" to indexed within a day of the request. The last one had sat four days linked from
   two indexed pages with "Referring page: None detected": a link is found only when the linking page is recrawled, so
   a new page linked only from freshly indexed pages may wait. The inherited simmerlist pattern (a crawl, not an entry) was about thin pages on a demoted domain. Keep
