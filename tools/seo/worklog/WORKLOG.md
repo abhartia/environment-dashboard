@@ -42,6 +42,7 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 
 | Shipped | Change | Expected effect | Review after |
 |---|---|---|---|
+| 2026-12-16 | **Request indexing for 3 unindexed data pages** (no site change): `/data/gmsl/aviso/rate` (Discovered, 36 verified crawler fetches in 7 days), `/data/species/iucn-red-list/threatened-share` (unknown, 25), `/data/electricity/ember/clean-share-by-country` (unknown in the API, Discovered in the tool, 14). The fourth answered "Quota Exceeded". | Indexed within a day, as the 11 requested on 2026-12-14 and 2026-12-15 were. Not again before 2026-12-30. | 2026-12-18 |
 | 2026-12-15 | **Request indexing for `/data/ghg/faostat/by-sector`** (no site change; Discovered, the most-fetched unindexed page: 44 verified crawler fetches in 7 days). Google refused a second request with "Quota Exceeded". | Indexed within one to three days, as the 10 of 10 requested on 2026-12-14 were. Not again before 2026-12-29. | 2026-12-18 |
 | 2026-12-14 | **Request indexing for 10 unindexed pages** (no site change): `/events`, `/data/electricity/ember/mix-world`, `/data/electricity/ember/mix-by-country`, `/data/co2/noaa-gml/monthly-mlo`, `/data/species/iucn-red-list/threatened-count`, `/sources/iucn-red-list-gbif`, `/data/disasters/noaa-billions/us-count`, `/data/heat/lancet-2026/heatwave-days-vulnerable`, `/data/heat/lancet-2026/deaths-climate-share`, `/data/hot-days-35c/wb-cckp/era5`; sitemap resubmitted. | Per PATTERNS.md, most are indexed within one to three days: a fourth to thirteenth case for "Request indexing buys an index entry here", or the first counter-cases. Not again before 2026-12-28 unless they change. | 2026-12-17 |
 | 2026-12-04 | **`/zero`'s description cut to 158 characters** (`c366eb4`) from 250, the only one over 165; indexing requested. | Google and Bing show the whole description, ending "Every number links to its source". Read which snippet Google shows for `/zero` and its impressions; no CTR claim on its numbers. | 2026-12-18 |
@@ -50,6 +51,87 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 | 2026-11-29 | **Source pages titled "…: source and licence"**, and the build fails on any duplicate `<title>` among sitemap pages. | The 111 source pages stop competing with their data pages for the same title: `/sources/andre-2024` and `/data/attitudes/andre-2024/climate-support` are both indexed under distinct titles. | The first index_coverage snapshot, then 2026-12-20 |
 
 ---
+
+## 2026-12-16 — Google's quota allowed three requests today, not ten; all eleven pages requested since 2026-12-14 are indexed
+
+**Growth.** Sixteen snapshots. Google (Search Console's clock, about two days behind): 94 impressions in the last 7
+days against 150 (−37%), 1 click against 2. Per day, 2026-12-11 to 2026-12-15 read 16, 11, 13, 8 and 13 against
+10–29 the week before, and the average position moved from about 36–43 to 42–53: a second soft week on small
+numbers, past the lag, with no site change since 2026-12-04 to attribute it to. Bing: 662 impressions against 1,154
+(−43%), 10 clicks against 7; its last two days are blank, so the window is short. Every visitor (Web Analytics): 590
+visits against 819 (−28%), but Cloudflare reports 0 for 2026-12-11 (and for 2026-12-07 in the window before), and
+yesterday's run counted 866 for an overlapping window: this source's days are revised and gapped, so no fall is
+claimed on it. Readers who allow analytics (GA4): 367 sessions against 443 (−17%), 109 engaged against 138 (−21%), 12
+engaged from organic search (9); ChatGPT referred 341 sessions in 28 days (171 engaged). Dashboard views opened beyond
+a chapter's first screen: 35 of 1,469 page views in 28 days, 0.03 per session.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics.
+- **Index coverage:** chapter 9/9, home 1/1, hub 2/2, feed 1/1, source 109/114, reference 3/6, dataset 191/220
+  (unknown 22, Discovered 3, crawled-not-indexed 4). Dataset +1: `/data/ghg/faostat/by-sector`, requested yesterday,
+  crawled 2026-12-15 22:10 UTC and indexed. All ten requested on 2026-12-14 are still indexed.
+- **Sitemap:** Google read it 2026-12-14 22:12 UTC, after our newest `<lastmod>` (2026-12-13), so no resubmission.
+- **Search Console:** the UK footprint cluster ("average carbon footprint uk" 28 impressions at 96.2, "uk ghg
+  emissions" 9 at 22.4) still lands on `/sources/defra-uk-carbon-footprint` (96 impressions, position 55.8). Ranked and
+  ignored: `/sources/natural-earth` (24 at 29.8), `/sources/unep-food-waste-index-2024` (23 at 57.8).
+- **Bing:** 571 pages in its index on 2026-12-15 (536 on 2026-12-14), 1 crawl error.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 10,908 (−13%), bingbot 565 (+137%), ChatGPT-User 529 (−10%),
+  Googlebot 412 (+19%), PerplexityBot 285, Applebot 125, GPTBot 58. Amazonbot (175), meta-externalagent (69),
+  DuckDuckBot (65), Claude-User (11), YandexBot (9), ClaudeBot (6) unverifiable, so not counted as crawling.
+  Unindexed pages by verified fetches: `/data/ghg/climate-trace/by-subsector` 86 (crawled-not-indexed),
+  `/data/gmsl/aviso/rate` 36, `/data/species/iucn-red-list/threatened-share` 25, `/sources/wb-cckp` 25
+  (crawled-not-indexed), `/data/lcoe/desnz-2025/new-plants-uk` 15 (crawled-not-indexed),
+  `/data/electricity/ember/clean-share-by-country` 14, `/data/ghg/climate-trace/by-activity-share` 11,
+  `/sources/gdacs` 10.
+
+**Audit.** 17 pass, 2 warnings, 0 fail, unchanged: no local `web/out` (no site change, so no build), and the retired
+`/data/heat/lancet-2025/heatwave-days-global` (404).
+
+**Bets reviewed.**
+- **Request indexing for `/data/ghg/faostat/by-sector` (2026-12-15), due 2026-12-18: read early, not closed.**
+  Requested about 22:05 UTC, crawled 22:10 UTC, indexed: the fourteenth case. Close on 2026-12-18 if it holds.
+- **The 2026-12-14 batch, due 2026-12-17:** all ten still indexed; close tomorrow.
+
+**Read.**
+- **The Request indexing quota is not ten a day here.** 10 were accepted on 2026-12-14 (about 22:00 UTC), 1 on
+  2026-12-15 (22:05, the second refused), and 3 today (from about 22:05; the fourth refused). That fits a budget of
+  roughly 14 over a window longer than a day, not 10 every 24 hours. Plan for about three a day after a full batch,
+  most valuable first. A second refused request in the same run (`/sources/gdacs`, after the first refusal) was
+  wasted: stop at the first "Quota Exceeded".
+- **Google's impressions are soft for a second week while its index grows.** 191 data pages indexed against 183 a
+  week ago, and the newly indexed pages have not yet shown impressions. The fall is in the UK footprint cluster's
+  position (52 → 56) and in source pages, all under open bets. Read again after the source-title review (2026-12-20).
+- **Nothing qualified for a site change.** Every page a signal points at is under an open bet (descriptions to
+  2026-12-23, source titles to 2026-12-20, `/zero` to 2026-12-18, robots to 2026-12-17).
+
+**Changes.** None to the site. Snapshot, crawl ledger and this entry only.
+
+**Search Console actions (Claude in Chrome).**
+- "Browser 1" had access today (as on 2026-12-15); "Browser 2" was not tried.
+- URL Inspection and Request indexing, each "added to a priority crawl queue", 22:06 to 22:10 UTC:
+  `/data/gmsl/aviso/rate` (Discovered, referred by `/sources/aviso-gmsl`),
+  `/data/species/iucn-red-list/threatened-share` (unknown, no referring page or sitemap detected),
+  `/data/electricity/ember/clean-share-by-country` (Discovered, referred by `/energy?v=countries`). Not again before
+  2026-12-30.
+- `/data/ghg/climate-trace/by-activity-share` and `/sources/gdacs`: "Quota Exceeded". Not requested, so not on the
+  14-day clock.
+- No sitemap resubmission (Google read it after our newest `<lastmod>`). Tab closed.
+
+**Considered and not done.**
+- **Requests for the crawled-not-indexed pages** (`/data/ghg/climate-trace/by-subsector` with 86 verified fetches,
+  `/sources/wb-cckp`, `/data/lcoe/desnz-2025/new-plants-uk`): Google read and declined them; a request does not answer
+  that. What distinguishes them from their indexed siblings is the next question, after the open bets close.
+- **Retitling `/data/footprint/defra/per-capita` for the UK cluster:** still after the source-title (2026-12-20) and
+  description (2026-12-23) bets.
+
+**Asks for the owner.** Unchanged: redirect retired vintages to their successors (the 2026-12-06 proposal; the
+retired heatwave URL 404s to everyone), and Bing Webmaster Tools' Search Performance by page for 2026-11-30 to
+2026-12-03.
+
+**Next.** On 2026-12-17: close the 2026-12-14 request bet, review the robots `__next.` bet, then request (stopping at
+the first refusal) `/data/ghg/climate-trace/by-activity-share`, `/sources/gdacs`,
+`/data/emissions/gcp-2025/fossil-co2-cumulative`, `/data/electricity/ember/lifecycle-intensity-by-country`,
+`/data/heat/lancet-2026/deaths-global`, `/sources/noaa-billions`, `/data/emissions/gcp-2025/fossil-co2-per-capita`.
+On 2026-12-18 review `/zero`'s description and the 2026-12-15 and 2026-12-16 requests.
 
 ## 2026-12-15 — All ten pages requested yesterday were indexed within a day; today's batch stopped at one on Google's quota
 

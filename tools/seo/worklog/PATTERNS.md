@@ -74,3 +74,6 @@ routine. They are here because they cost those routines weeks. Confirm each one 
   the indexed `/data` hub was indexed in 14 days, and `/data` was recrawled once, on 2026-12-13). Server-rendered links
   are still required (they are what makes a request stick and what other crawlers follow), but for Google, a new page
   needs a Request indexing to arrive within days.
+- **Google's Request indexing quota is about 14 over a few days here, not 10 every day** (seen 2026-12-15 and
+  2026-12-16): after 10 accepted on 2026-12-14, it accepted 1 the next day and 3 the day after, each run refused from
+  the next request on. Run requests early, most valuable first, and stop at the first "Quota Exceeded".
