@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download, ExternalLink } from "lucide-react";
+import { ArrowRight, Download, ExternalLink } from "lucide-react";
 
 import { JsonLd } from "@/components/site/json-ld";
 import { Container } from "@/components/site/container";
@@ -9,6 +9,7 @@ import { Figure } from "@/components/viz/figure";
 import { SeriesChart, type Series } from "@/components/viz/series-chart";
 import type { Indicator, Observation } from "@/gen/hey-api/types.gen";
 import { catalog, catalogEntry, indicator, source } from "@/lib/data";
+import { viewsShowing } from "@/lib/dash/views";
 import { formatValue, formatWhen } from "@/lib/format";
 import { citeAs, licenceSentence } from "@/lib/provenance";
 import { dataPath, downloadPath, idFromSegments, sourcePath, timeAnchor } from "@/lib/routes";
@@ -107,6 +108,7 @@ export default async function Page({ params }: PageProps<"/data/[...id]">) {
   const dimCols = ind.dimensions.map((d) => d.label);
   const hasRange = rows.some((o) => o.lower !== null);
   const sourcesUsed = [...new Set(p.origins.map((o) => o.source_id))].map((s) => source(s));
+  const views = viewsShowing(id);
 
   return (
     <>
@@ -126,6 +128,32 @@ export default async function Page({ params }: PageProps<"/data/[...id]">) {
               {latest.status !== "final" ? ` (${latest.status})` : ""}. Version {ind.vintage}.
             </p>
           </section>
+
+          {views.length ? (
+            <section aria-labelledby="dashboard" className="grid gap-2">
+              <h2 id="dashboard" className="eyebrow font-sans">
+                On the dashboard
+              </h2>
+              <ul className="grid gap-1.5">
+                {views.map((v) => (
+                  <li key={v.href}>
+                    <Link href={v.href} className="inline-flex flex-wrap items-center gap-x-1.5 text-sm text-link underline">
+                      <span className="font-medium">{v.chapter}</span>
+                      {v.path.map((c, i) => (
+                        <span key={i} className="inline-flex items-center gap-1.5">
+                          <span aria-hidden="true" className="text-muted-foreground">
+                            ›
+                          </span>
+                          {c}
+                        </span>
+                      ))}
+                      <ArrowRight aria-hidden="true" className="size-3.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           {/* The quote is read from the indicator itself (server-side; for no-derivatives and display-only values the
               public catalogue carries only where it is). */}
