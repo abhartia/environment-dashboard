@@ -3,6 +3,94 @@
 One entry per Sunday run of the data steward routine (newest first): what was refreshed, what failed and why, what
 was fixed, what depth was added, dead ends, and what the next run should do first.
 
+## 2026-12-20
+
+On the owner's Mac, with every Keychain key except `idmc-client-id`. The Earthdata token expires 2027-02-06 (47
+days left). Fresh worktree from origin/main (82f38c4); snapshot cache and private exports cloned from the main
+checkout, and `snapshots pull` found all 695 snapshots cached and verified. CI was green before the run.
+
+**Refresh (1ef193a).** `envdash refresh`, about 85 minutes; validate 0 problems. Every changed value was compared with
+HEAD: all are new periods or small producer revisions (AVISO of 19 December, at most 0.33 mm; NOAAGlobalTemp
+6.1.0.202611; WDI 2026-12-16, world electricity access 2024 91.93 %; EFFIS 704,968 ha; Climate Pulse to 18 December).
+EIA international (Dec 2026), FAOSTAT and HadCRUT5 rebuilt with unchanged values. No errata.
+
+**Failed, fixed at the root.**
+- `desnz-subnational-electricity`: DESNZ published the 2025 tables on 17 December 2026 and GOV.UK now answers the old
+  asset URL with a 301 to the new workbook, so the refresh fetched it and the transform stopped on the cover sheet's
+  new year. Adopted as a new vintage: YEAR 2025, registry pinned to the new asset URL, cover sentences and
+  publication date updated, fixtures re-cut from the new file (sheet22). Great Britain's mean household 3,449.6 kWh
+  (0.394 kW), London 34,976 GWh (3.99 GW). DESNZ revised 2024 (3,463.4 -> 3,462.6 kWh) with new household projections.
+- Events feed: a new World Weather Attribution study (post 12484, Southern California rainfall of 1-2 December 2026)
+  had no decision. GDACS has no alert for it, so it is a `study` item (heavy-rain, USA, "Coastal Southern
+  California, around Los Angeles"). 72 events.
+- `lelieveld-2023`: edmond.mpg.de now puts an Anubis bot check (HTTP 403) in front of the files and the dataset
+  API. Made `acquisition: manual` and `terms_check: manual` (rule 7). The deposit is a fixed version, already
+  snapshotted, so nothing is lost.
+
+**Failed, not fixable this run.**
+- `noaa-gml-trends`, `noaa-gml-trends-ch4-n2o-sf6` (**terms check failed**, new issues): the trend files' "USE OF
+  NOAA GML DATA" header now reads "To ensure that GML and partner labs (INSTAAR) receive fair credit for their work
+  please include relevant citation text in publications. We encourage users to contact the data providers, …
+  coauthorship for data providers may be appropriate." My reading is that this is not against us: the data are
+  still "made freely available", the credit now names INSTAAR, and GML's site-wide public-domain disclaimer
+  (gml.noaa.gov/about/disclaimer.html) is unchanged. But a changed quote is a stop, so both sources are frozen on
+  their last vintage (CO2 to October 2026; November's 429.18 ppm is not published). Owner action 1.
+- `climate-watch-ndc` (new issue): the API codes Jordan, Lesotho and St Vincent for `2025_compare_6` ("No, no
+  quantified non-CO2 target") with no `2025_status` entry, and dropped GNQ, GTM, NER, PNG and TCD from that question;
+  Mali was added everywhere. The transform refuses Parties coded without a status, as it should. Re-fetch weekly.
+- `hot-aloha` (new issue): hahana.soest.hawaii.edu's TLS certificate has expired. Not worked around.
+- Europe PMC answered 500/503 all morning: `furch-2022`, `grant-2025`, `rosenow-2025` still failed after three
+  retries over three hours (new issues); `sacchi-2023` recovered.
+- As before: `ember-yearly` by country (Cook Islands 2021: 100.498 %), `faostat` SDG date (catalogue still says
+  2027-02-28), `unsd-energy` and `stechemesser-2024` terms, `unep-agr-2025` (manual).
+
+Snapshot tests re-pinned to this week's files: AVISO record of 19 December (118.1 mm since February 1993), WDI
+vintage 2026-12-16, EIA "Dec 2026", the FAOSTAT refusal date. Expected snapshot failures: four Climate Watch tests
+(the refused file), three UNEP-annex tests and the golden rebuild.
+
+**Depth shipped (7e6427c): G7 step 3, the 1.1.3 labour workbook.** `/people?v=labour` and `/people?v=work-<ISO>` now
+draw `heat.lancet-2026.labour-hours-global` and `…labour-hours-per-worker` (1990–2025; 573.5 billion potential work
+hours lost in 2025, 159.3 hours per worker). File `downloads/2026/1.1.3/1f88e382720d/…-working-hours-lost.xlsx`.
+The years from 2020 are revised (world 2024: 650.7 against 639.9 billion), so the 2025 ids, artifact and transform
+are retired. Checks: sectors add up to the total and per-worker equals total over employed in every row; employment
+adds up to within rounding (FSM 2020 differs by one person); every country has every year (the sheet runs year by
+year); the key finding's 573 billion (publisher check), "second highest" (after 2024) and "35 %" (35.5) all hold. The
+country sheet has 194 countries (2025: 219), so 26 heatwave country views now say "No data for … in the Lancet
+Countdown's work hours". Chosen because G7 was "next run first" and nothing the site admits outranked it.
+
+**Visual check: not possible.** The preview server (`web-static`) needs a person's approval, which an unattended run
+cannot give. I read the built node files instead: `labour` (573.48, 2025, one area chart, no new cards),
+`work-IND` (352.4 hours), `work-GBR` (0.23), `hw-AND` (the "No data" sentence) and 194 `work-` files. No layout
+changed (same nodes, same chart kinds), so the one-screen risk is low; next run should look.
+
+**Gates.** ruff, ruff format, `pytest -q` (1,160 passed), `pytest -m snapshot` (expected failures only), `envdash
+validate` (0 problems), gen:api clean, typecheck, lint, `npm test` (247), build with check-build (5,552 files, 220
+indicators), before the push.
+
+**Archive (8b411b5).** `envdash archive --no-wayback` uploaded the new snapshots to R2, and a rebuild put the mirror
+URLs in the data files (no value changed). `private push`: 12 exports. Wayback captures (`envdash archive --no-r2`) ran after
+the push for 3.5 hours without finishing, and I stopped them. Each snapshot's capture is written as it lands, so 152
+snapshot manifests carry one (82 new, 70 renewed) and went into the final commit; the landing and terms pages'
+record (`wayback_all`) is written only at the end, so none of those was recorded this week. R2 holds every snapshot,
+which is what a rebuild needs. Worth changing: write the page record as it goes, and pace the requests.
+
+**Releases due.** Not re-checked beyond the refresh: Net Zero Tracker (#23), Climate TRACE (#21), IUCN (#27), Lancet
+2025 (#22) and Living Planet (#6, owner) are open.
+
+**Owner actions.**
+1. Re-read NOAA GML's trend-file header (gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv and
+   ch4_annmean_gl.csv) and, if you agree it is not against us, set both `noaa-gml-trends*` `licence_quote`s to the
+   new sentence ("These data are made freely available … To ensure that GML and partner labs (INSTAAR) receive fair
+   credit for their work please include relevant citation text in publications.") with `checked_on`, and add INSTAAR
+   to the attribution. The home page's carbon dioxide row is frozen at October 2026 until then.
+2. Re-read lelieveld-2023's terms on edmond.mpg.de in a browser (the CC0 grant) and update `checked_on`.
+3. As before: UNSD energy terms (#33), stechemesser-2024's quote (#28), the Living Planet Report 2026 CSVs,
+   `AGR2025_Online_Annexes.pdf`, the IDMC key.
+
+**Next run first.** Re-fetch NOAA GML (if the owner has updated the quote), Climate Watch, HOT ALOHA, Europe PMC,
+FAOSTAT and Ember. Look at `/people?v=labour` and a `work-<ISO>` view at desktop and 375×812. Then G7's next
+workbook (1.2.1 wildfire smoke, to 2025), read the same way.
+
 ## 2026-12-13
 
 Back on the owner's Mac, with every Keychain key except `idmc-client-id`. The Earthdata token expires 2027-02-06 (55
