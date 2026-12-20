@@ -1,8 +1,8 @@
 {
   "export": "data/v1/indicators/heat.lancet-2026.deaths-global.json",
-  "export_sha256": "b73e9951aa99122104ae0582934892d6ab7942e87e6bbecd0e2d91ae952007f4",
+  "export_sha256": "62852d950981ac1197ded43a86f59ee3870e7996bf20cfdcf8dc6e6e9960ac41",
   "indicator_id": "heat.lancet-2026.deaths-global",
-  "key": "039d6a85ec3b543d6bbc47d1d7795765a17fd85516c1338badb028f76e2ddfac",
+  "key": "75fbd730c0cc96d7c453f84b4845dd77fe9ac7935d07f65ad4c5d5ac4c139edf",
   "key_parts": {
     "contract_sha256": "389fd6873d9688f3b3fc868d59cc9d6f678904c85d86d590a508d5291fbf27f8",
     "inputs": {
@@ -14,9 +14,9 @@
     "key_files": {},
     "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
     "sources": {
-      "lancet-countdown-2026": "297b39b6190dd9a76b75a6be01a31b8ad984b8295e3409255d7ec0e1521d0f42"
+      "lancet-countdown-2026": "1222b95c504611a6179e54cbfaee57b975aff7e7d988de49fbc17081d0c8a249"
     },
-    "transform_sha256": "d7a7c733f9e094fce153c90c142079567509264aeea6baa47d7977c1bfd02935"
+    "transform_sha256": "422a1d3d10b3d0f048a31a95d0807a15b5501a34c3ece13b9082628ebfd2ff99"
   },
   "publisher_checks": [
     {"detail": "ours 708665.0 vs stated 71E4 (tolerance ±5000, difference 1335)", "entity": "WLD", "period": "2023", "quote": "In 2023, heat was associated with a record-high 710,000 estimated deaths globally, with 71.5% attributed to climate change", "source_id": "lancet-countdown-2026", "stated": "71E4", "status": "pass", "url": "https://data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-mortality.xlsx", "vintage": "2026 report"}

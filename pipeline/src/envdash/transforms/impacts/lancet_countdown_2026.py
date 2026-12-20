@@ -1,5 +1,6 @@
-"""Lancet Countdown 2026 report: heat-related deaths, world (indicator 1.1.5), and heatwave days per person observed,
-expected without climate change and attributable to it, world and by country (indicator 1.1.1).
+"""Lancet Countdown 2026 report: heat-related deaths, world (indicator 1.1.5), heatwave days per person observed,
+expected without climate change and attributable to it, world and by country (indicator 1.1.1), and potential work
+hours lost to heat, world by sector and per worker by country (indicator 1.1.3).
 
 Input: the 1.1.5 workbook of source lancet-countdown-2026. Like the 2025 workbooks it has a DATA GUIDANCE sheet
 (report, indicator, the report's key finding, column units, licence and suggested citation) and one sheet per
@@ -573,6 +574,295 @@ def _mortality_share(files: dict[str, InputFile]) -> Result:
     )
 
 
+# --- 1.1.3 potential work hours lost (world by sector; per worker, world and by country) ---------------------------
+#
+# The 2026 workbook keeps the 2025 columns but renames some ("Empl Popn" and "EmplPopn" for "EmplPop15+" and
+# "EmplPop 15+", "TotalSunAgConWHLpp" in the Global sheet), reorders the country sheet's keys (HDI level, WHO region,
+# LC group, Year), names its guidance sheet "Data Guidance", and covers 1990–2025 and 194 countries (2025: 1990–2024
+# and 219). Its guidance gives no unit for the employment total, so instead of a unit the employment total is checked
+# to be the sum of the four sectors' employment, to within the rounding of five whole numbers (2.5 people). Every
+# value cell must be a number: the file is pinned by its URL, and it holds no blank or "#DIV/0!" cell, so any such
+# cell stops the build until a person reads it. The rows run year by year, not country by country; each country must
+# have every year of the Global sheet once. The years from 2020 differ from the 2025 workbook's (2024: 650.7 billion
+# hours here, 639.9 there), so the two are never spliced.
+
+WORK = Input(SOURCE, "work-hours-lost-1-1-3")
+WORK_URL = (
+    "https://data.lancetcountdown.org/downloads/2026/1.1.3/1f88e382720d/"
+    "lancet-countdown-2026-1.1.3-working-hours-lost.xlsx"
+)
+WORK_REPORT = re.compile(r"The (\d{4}) global report of the Lancet Countdown on health and climate change")
+WORK_INDICATOR = "Indicator 1.1.3: Change in Labour Capacity"
+# Verbatim from the workbook, which ends the sentence without a full stop.
+WORK_KEY_FINDING = (
+    "In 2025, heat exposure led to the loss of 573 billion potential work hours, the second highest level on record, "
+    "and a 35% increase from the 2006-15 annual average"
+)
+WORK_GLOBAL_SHEET = "2026 Report Data_Global"
+WORK_GLOBAL_COLUMNS = (
+    "Year",
+    "WHL200Serv",
+    "WHL300Manuf",
+    "WHL400sunAgr",
+    "WHL400sunConstr",
+    "TotalSunAgCon",
+    "Empl Popn",
+    "TotalSunAgConWHLpp",
+)
+WORK_COUNTRY_SHEET = "2026 Report Data_Country"
+WORK_COUNTRY_KEYS = ("Country", "ISO3", "HDI Level (2025)", "WHO Region", "LC Group", "Year")
+WORK_EMPLOYED = ("EmplServ", " EmplManuf", " EmplAgr", " EmplConstr")
+WORK_COUNTRY_COLUMNS = (
+    *WORK_COUNTRY_KEYS,
+    "TotPopn",
+    "Pop 15+",
+    *WORK_EMPLOYED,
+    "EmplPopn",
+    "WHLpp200",
+    "WHLpp300",
+    "WHLpp400shade",
+    "WHLpp400sun",
+    "WHL200Serv",
+    "WHL300Manuf",
+    "WHL400sunAgr",
+    "WHL400sunConstr",
+    "TotalsunAgCon",
+    "TotalSunWHLpp",
+)
+# (dimension value, label, Global-sheet column, country-sheet column); the guidance table spells the total
+# "TotalsunAgCon", as the country sheet does.
+WORK_SECTORS = (
+    ("total", "All four sectors", "TotalSunAgCon", "TotalsunAgCon"),
+    ("services", "Services (indoors or in shade)", "WHL200Serv", "WHL200Serv"),
+    ("manufacturing", "Manufacturing (indoors or in shade)", "WHL300Manuf", "WHL300Manuf"),
+    ("agriculture", "Agriculture (in the sun)", "WHL400sunAgr", "WHL400sunAgr"),
+    ("construction", "Construction (in the sun)", "WHL400sunConstr", "WHL400sunConstr"),
+)
+WORK_UNITS = {
+    **{country: "Hours in 1000s" for *_, country in WORK_SECTORS},
+    "TotalSunWHLpp": "Hours",
+    **{c.strip(): "Persons" for c in WORK_EMPLOYED},
+}
+WORK_FINDING_YEAR = 2025
+WORK_FINDING_BASE = (2006, 2015)
+WORK_FINDING_RISE = "35"
+THOUSANDS_PER_BILLION = Decimal(1_000_000)
+EMPLOYED_ROUNDING = Decimal("2.5")
+"""Five whole numbers of people (four sectors and their total), each rounded by at most half a person."""
+WORK_BASIS = (
+    "Potential hours lost: wet bulb globe temperature (temperature, humidity and solar radiation) from hourly ERA5 "
+    "linked to the metabolic rate of typical work (services 200 W and manufacturing 300 W in shade, agriculture and "
+    "construction 400 W in the sun), applied to the people over 15 employed in each sector (ILO modelled estimates). "
+    "Each country's split between sectors is applied evenly to every grid cell, so differences within a country are "
+    "not captured."
+)
+
+
+def _dec(x: int | float) -> Decimal:
+    return Decimal(repr(x)) if isinstance(x, float) else Decimal(x)
+
+
+def read_work_guidance(wb: openpyxl.Workbook) -> None:
+    """Check the report year, indicator, key finding, citation and the units of the columns read."""
+    if HW_GUIDANCE not in wb.sheetnames:
+        raise LancetFormatError(f"1.1.3: no {HW_GUIDANCE!r} sheet in {wb.sheetnames}")
+    rows = [_cells(r) for r in wb[HW_GUIDANCE].iter_rows(values_only=True)]
+    fields = {r[0].strip(): r[1] for r in rows if len(r) == 2 and isinstance(r[0], str)}
+    m = WORK_REPORT.fullmatch(str(fields.get("Report", "")).strip())
+    if not m:
+        raise LancetFormatError(f"1.1.3: {HW_GUIDANCE} Report is {fields.get('Report')!r}")
+    if int(m.group(1)) != REPORT_YEAR:
+        raise LancetFormatError(
+            f"1.1.3: workbook is from the {m.group(1)} report; {SOURCE} holds the {REPORT_YEAR} report. A new report "
+            "is a new registry entry."
+        )
+    if str(fields.get("Indicator", "")).strip() != WORK_INDICATOR:
+        raise LancetFormatError(f"1.1.3: workbook is {fields.get('Indicator')!r}, expected {WORK_INDICATOR!r}")
+    finding = _after(rows, "1. Report Key Findings")
+    citation = _after(rows, "3. Suggested Citation")
+    if [str(c).strip() for c in finding] != [WORK_KEY_FINDING]:
+        raise LancetFormatError(f"1.1.3: key finding changed to {finding!r}")
+    if [str(c).strip() for c in citation] != [CITATION]:
+        raise LancetFormatError(f"1.1.3: suggested citation changed to {citation!r}")
+    units: dict[str, str] = {}
+    for r in rows:
+        if len(r) == 4 and isinstance(r[0], str) and re.fullmatch(r"[A-Z]", r[0].strip()):
+            units[str(r[1]).strip()] = str(r[2]).strip()
+    for col, unit in WORK_UNITS.items():
+        if units.get(col) != unit:
+            raise LancetFormatError(f"1.1.3: guidance gives column {col!r} units {units.get(col)!r}, not {unit!r}")
+
+
+def _work_sheet(wb: openpyxl.Workbook, sheet: str, columns: tuple[str, ...]) -> list[tuple]:
+    """The rows of `sheet` under `columns` (extra header cells must be empty, and so must the same cells of every
+    row), trailing blank rows dropped; every other cell of `columns` must be a number, except the text keys."""
+    if sheet not in wb.sheetnames:
+        raise LancetFormatError(f"1.1.3: no sheet {sheet!r} in {wb.sheetnames}")
+    rows = list(wb[sheet].iter_rows(values_only=True))
+    n = len(columns)
+    if not rows or tuple(rows[0][:n]) != columns or any(c is not None for c in rows[0][n:]):
+        raise LancetFormatError(f"1.1.3: {sheet!r} columns {rows[0] if rows else None} != expected {columns}")
+    body = list(rows[1:])
+    while body and all(c is None for c in body[-1]):
+        body.pop()
+    out = []
+    for r in body:
+        if any(c is not None for c in r[n:]):
+            raise LancetFormatError(f"1.1.3: {sheet!r} row {r} has a value outside the named columns")
+        out.append(tuple(r[:n]))
+    return out
+
+
+def _numbers(r: tuple, start: int, sheet: str) -> list[Decimal]:
+    vals = []
+    for c in r[start:]:
+        if not isinstance(c, int | float) or isinstance(c, bool) or c < 0:
+            raise LancetFormatError(f"1.1.3: {sheet!r} row {r} has {c!r}, not a number of 0 or more")
+        vals.append(_dec(c))
+    return vals
+
+
+def _same(a: Decimal, b: Decimal) -> bool:
+    return abs(a - b) <= abs(b) * Decimal("1e-9")
+
+
+def _check_work_row(where: str, hours: dict[str, Decimal], employed: Decimal, per: Decimal) -> None:
+    """The total is the sum of the four sectors, and the value per worker is the total over the people employed."""
+    parts = sum((v for k, v in hours.items() if k != "total"), Decimal())
+    if not _same(parts, hours["total"]):
+        raise LancetFormatError(f"1.1.3: {where} total {hours['total']} thousand hours is not the sum {parts}")
+    if employed <= 0:
+        raise LancetFormatError(f"1.1.3: {where} has {employed} people employed")
+    if not _same(hours["total"] * 1000 / employed, per):
+        raise LancetFormatError(
+            f"1.1.3: {where} hours per worker {per} != {hours['total']} thousand / {employed} employed"
+        )
+
+
+def _work_world(wb: openpyxl.Workbook) -> dict[int, tuple[dict[str, Decimal], Decimal]]:
+    """{year: ({sector: thousand hours}, hours per worker)} from the Global sheet, checked."""
+    out: dict[int, tuple[dict[str, Decimal], Decimal]] = {}
+    i = {c: k - 1 for k, c in enumerate(WORK_GLOBAL_COLUMNS)}
+    for r in _work_sheet(wb, WORK_GLOBAL_SHEET, WORK_GLOBAL_COLUMNS):
+        year = r[0]
+        if not isinstance(year, int) or isinstance(year, bool) or (out and year != max(out) + 1):
+            raise LancetFormatError(f"1.1.3: {WORK_GLOBAL_SHEET!r} Year {year!r} is not the next whole year")
+        v = _numbers(r, 1, WORK_GLOBAL_SHEET)
+        hours = {s: v[i[col]] for s, _, col, _ in WORK_SECTORS}
+        per = v[i["TotalSunAgConWHLpp"]]
+        _check_work_row(f"WLD {year}", hours, v[i["Empl Popn"]], per)
+        out[year] = (hours, per)
+    if not out:
+        raise LancetFormatError(f"1.1.3: {WORK_GLOBAL_SHEET!r} has no rows")
+    return out
+
+
+def _check_work_finding(world: dict[int, tuple[dict[str, Decimal], Decimal]]) -> None:
+    """The key finding's ranking and rise hold in the Global sheet (its 573 billion is a publisher check)."""
+    total = {y: h["total"] for y, (h, _) in world.items()}
+    second = sorted(total, key=lambda y: total[y], reverse=True)[1]
+    if second != WORK_FINDING_YEAR:
+        raise LancetFormatError(f"1.1.3: the second-highest year is {second}, not {WORK_FINDING_YEAR}")
+    first, last = WORK_FINDING_BASE
+    base = sum(total[y] for y in range(first, last + 1)) / (last - first + 1)
+    rise = ((total[WORK_FINDING_YEAR] / base - 1) * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP)
+    if rise != Decimal(WORK_FINDING_RISE):
+        raise LancetFormatError(f"1.1.3: {WORK_FINDING_YEAR} is {rise}% above the {first}–{last} average, not 35%")
+
+
+def parse_work(raw: bytes) -> tuple[dict[int, tuple[dict[str, Decimal], Decimal]], list[Observation]]:
+    """(the world's checked rows by year, each country's hours lost per worker). Every country has every year of
+    the Global sheet."""
+    wb = _open(raw)
+    read_work_guidance(wb)
+    world = _work_world(wb)
+    _check_work_finding(world)
+    n = len(WORK_COUNTRY_KEYS)
+    i = {c: k - n for k, c in enumerate(WORK_COUNTRY_COLUMNS)}
+    seen: dict[str, str] = {}
+    years: dict[str, set[int]] = {}
+    obs: list[Observation] = []
+    for r in _work_sheet(wb, WORK_COUNTRY_SHEET, WORK_COUNTRY_COLUMNS):
+        iso, year = r[1], r[5]
+        if not isinstance(iso, str) or not isinstance(year, int) or isinstance(year, bool):
+            raise LancetFormatError(f"1.1.3: {WORK_COUNTRY_SHEET!r} row {r} has no ISO3 code or whole-number Year")
+        if iso not in seen:
+            seen[iso] = geo.resolve(iso, "iso3")
+            years[iso] = set()
+        if year in years[iso]:
+            raise LancetFormatError(f"1.1.3: {WORK_COUNTRY_SHEET!r} has two rows for {iso} {year}")
+        years[iso].add(year)
+        v = _numbers(r, n, WORK_COUNTRY_SHEET)
+        employed, parts = v[i["EmplPopn"]], sum((v[i[c]] for c in WORK_EMPLOYED), Decimal())
+        # Each of the five counts is a whole number of people, so the sum may differ by their rounding (2.5 at most).
+        if abs(parts - employed) > EMPLOYED_ROUNDING:
+            raise LancetFormatError(f"1.1.3: {iso} {year} EmplPopn {employed} is not the sum of the sectors {parts}")
+        per = v[i["TotalSunWHLpp"]]
+        _check_work_row(f"{iso} {year}", {s: v[i[col]] for s, *_, col in WORK_SECTORS}, employed, per)
+        obs.append(Observation(entity=seen[iso], period=f"{year:04d}", value=float(per)))
+    if len(set(seen.values())) != len(seen):
+        raise LancetFormatError(f"1.1.3: two ISO3 codes of {WORK_COUNTRY_SHEET!r} name the same entity")
+    for iso, ys in years.items():
+        if ys != set(world):
+            raise LancetFormatError(
+                f"1.1.3: {iso} has {len(ys)} years, not the Global sheet's {min(world)}–{max(world)}"
+            )
+    obs.sort(key=lambda o: (o.entity, o.period))
+    return world, obs
+
+
+def _work_hours(files: dict[str, InputFile]) -> Result:
+    world, _ = parse_work(files[WORK.key].path.read_bytes())
+    obs = [
+        Observation(entity="WLD", period=f"{y:04d}", value=float(h[s] / THOUSANDS_PER_BILLION), dims={"sector": s})
+        for s, *_ in WORK_SECTORS
+        for y, (h, _per) in sorted(world.items())
+    ]
+    return Result(
+        observations=obs,
+        vintage=VINTAGE,
+        year=str(REPORT_YEAR),
+        date_published=PUBLISHED,
+        steps=[
+            f"Read the sheet {WORK_GLOBAL_SHEET!r} of the indicator 1.1.3 workbook of the Lancet Countdown "
+            f"{REPORT_YEAR} report, {min(world)}–{max(world)}: potential work hours lost in services (WHL200Serv), "
+            "manufacturing (WHL300Manuf), agriculture (WHL400sunAgr), construction (WHL400sunConstr) and in total "
+            "(TotalSunAgCon), in thousands of hours as the guidance sheet states.",
+            "Checked that the total equals the sum of the four sectors and that hours per worker equal the total over "
+            "the people employed, in every year (to one part in a billion), and that the key finding's ranking (2025 "
+            "the second-highest year) and rise (35% above the 2006–15 average) hold in the sheet.",
+            "Divided every value by one million to give billions of hours (exact decimal arithmetic on the values as "
+            "stored in the workbook).",
+            "Not joined to the 2025 report's series (1990–2024), whose values from 2020 differ (2024: 639.9 billion "
+            "hours there, 650.7 here).",
+        ],
+        changes="work hours lost converted from thousands of hours to billions of hours.",
+    )
+
+
+def _work_per_worker(files: dict[str, InputFile]) -> Result:
+    world, countries = parse_work(files[WORK.key].path.read_bytes())
+    obs = [Observation(entity="WLD", period=f"{y:04d}", value=float(per)) for y, (_h, per) in sorted(world.items())]
+    n = len({o.entity for o in countries})
+    return Result(
+        observations=obs + countries,
+        vintage=VINTAGE,
+        year=str(REPORT_YEAR),
+        date_published=PUBLISHED,
+        steps=[
+            f"Read mean potential work hours lost per worker (in hours, as the guidance sheet states) from the sheets "
+            f"{WORK_GLOBAL_SHEET!r} (TotalSunAgConWHLpp, the world) and {WORK_COUNTRY_SHEET!r} (TotalSunWHLpp, {n} "
+            f"countries and territories by ISO3 code) of the indicator 1.1.3 workbook of the Lancet Countdown "
+            f"{REPORT_YEAR} report, {min(world)}–{max(world)}, published as in the workbook.",
+            "Mapped each ISO3 code to the site's entity of that code (pipeline/geo/entities.csv); every code is in it.",
+            "Checked in every row that the people employed (EmplPopn) are the sum of the four sectors' employment, "
+            "that total hours lost are the sum of the four sectors, and that the value per worker is the total over "
+            "the people employed; every country has every year.",
+            "Not joined to the 2025 report's series (219 countries, 1990–2024).",
+        ],
+    )
+
+
 def transforms(paths: Paths) -> list[Transform]:
     here = Path(__file__)
     return [
@@ -756,5 +1046,67 @@ def transforms(paths: Paths) -> list[Transform]:
                     url=MORTALITY_URL,
                 ),
             ),
+        ),
+        Transform(
+            spec=Spec(
+                id="heat.lancet-2026.labour-hours-global",
+                title="Potential work hours lost to heat, world",
+                description="Working hours that heat stress could have cost each year worldwide, 1990–2025, in "
+                "services, manufacturing, agriculture and construction, as estimated by the Lancet Countdown's 2026 "
+                "report (indicator 1.1.3). Heat of any cause: the hours are not attributed to climate change.",
+                kind="series",
+                unit=Unit(code="bn-hours", label="billion hours", short="bn hours"),
+                display=Display(decimals=1),
+                dimensions=(
+                    Dimension(
+                        id="sector",
+                        label="Sector",
+                        values=[DimensionValue(id=s, label=label) for s, label, *_ in WORK_SECTORS],
+                    ),
+                ),
+                scope=Scope(geography="World", basis=WORK_BASIS),
+                geo_coverage="global-only",
+                headline_entity="WLD",
+                headline_dims=(("sector", "total"),),
+            ),
+            inputs=(WORK,),
+            run=_work_hours,
+            module_file=here,
+            validation=Validation(min_rows=5 * 36, value_range=(0.0, 5000.0)),
+            checks=(
+                PublisherCheck(
+                    source_id=SOURCE,
+                    vintage=VINTAGE,
+                    entity="WLD",
+                    period="2025",
+                    stated="573",
+                    quote=WORK_KEY_FINDING,
+                    url=WORK_URL,
+                    dims=(("sector", "total"),),
+                ),
+            ),
+        ),
+        Transform(
+            spec=Spec(
+                id="heat.lancet-2026.labour-hours-per-worker",
+                title="Potential work hours lost to heat per worker, world and by country",
+                description="Working hours that heat stress could have cost each worker on average each year, "
+                "1990–2025, in the world and in each of 194 countries and territories, across services, "
+                "manufacturing, agriculture and construction, as estimated by the Lancet Countdown's 2026 report "
+                "(indicator 1.1.3). Heat of any cause: the hours are not attributed to climate change.",
+                kind="series",
+                unit=Unit(code="hours", label="hours per worker", short="hours"),
+                display=Display(decimals=1),
+                scope=Scope(
+                    geography="World, and countries and territories as the producer draws them (UN territories)",
+                    basis=WORK_BASIS + " Divided by the people employed in the four sectors.",
+                ),
+                geo_coverage="mixed",
+                headline_entity="WLD",
+            ),
+            inputs=(WORK,),
+            run=_work_per_worker,
+            module_file=here,
+            validation=Validation(min_rows=36 * 190, value_range=(0.0, 3000.0)),
         ),
     ]

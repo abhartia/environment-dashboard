@@ -400,6 +400,13 @@ downloaded, so no new source and no new licence. Evidence: docs/research/sources
   `#DIV/0!` cells (no one employed in the four sectors in the producer's sheet: every year of Andorra, French Guiana,
   Liechtenstein, Monaco, San Marino and the Seychelles) and one blank (Zimbabwe 2022) are published as missing with
   that reason, never filled. Every ISO3 code is in the entity crosswalk.
+  Superseded on 2026-12-20 by the 2026 report's 1.1.3 workbook (`lancet-countdown-2026`, same licence and authors):
+  `heat.lancet-2026.labour-hours-global` and `…labour-hours-per-worker`, 1990–2025 for the world and 194 countries.
+  Its country sheet holds no `#DIV/0!` or blank cell (the six countries with no one employed are gone, and so are some
+  others), so every value must be a number and the countries it lacks say "No data for … in the Lancet Countdown's
+  work hours". The years from 2020 are revised (world 2024: 650.7 billion hours against 639.9), so the 2025 series is
+  retired, not spliced. The key finding's three claims (573 billion hours in 2025, the second highest after 2024, 35 %
+  above the 2006–15 average) are checked in the build.
 - **Kulp & Strauss country rows** (`kulp-strauss-2019`, CC BY 4.0). The 134 country and territory rows of
   Supplementary Data 1 are published with the World rows as `coastal.kulp-strauss-2019.below-high-tide-by-country`
   and `…annual-flood-by-country`, in people (the printed millions times one million, exact; two significant figures

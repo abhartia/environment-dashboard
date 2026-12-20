@@ -26,8 +26,6 @@ pytestmark = pytest.mark.filterwarnings("ignore:DrawingML support is incomplete:
 
 SOURCE = "lancet-countdown-2025"
 IDS = {
-    "heat.lancet-2025.labour-hours-global",
-    "heat.lancet-2025.labour-hours-per-worker",
     "smoke.lancet-2025.wildfire-deaths",
     "drought.lancet-2025.land-share",
     "rain.lancet-2025.extreme-events",
@@ -90,9 +88,6 @@ def test_transforms_declare_registered_inputs():
         assert {i.artifact_id for i in t.inputs} <= artifacts
     # The registry notice carries the Copernicus (ERA5) acknowledgement every one of these indicators needs.
     assert src.obligations.notice and "Copernicus Climate Change Service information {year}" in src.obligations.notice
-    check = ts["heat.lancet-2025.labour-hours-global"].checks[0]
-    assert check.vintage == lc.VINTAGE and check.stated == "640" and check.tolerance == 0.5
-    assert check.url == str(next(a.url for a in src.artifacts if a.id == lc.WORK_HOURS.artifact_id))
 
 
 def test_publisher_checks_of_the_new_workbooks():
@@ -103,7 +98,6 @@ def test_publisher_checks_of_the_new_workbooks():
         (i, c.period, c.stated, c.tolerance, dict(c.dims).get("months") or dict(c.dims).get("fuel"))
         for i, t in ts.items()
         for c in t.checks
-        if i != "heat.lancet-2025.labour-hours-global"
     }
     # Each stated value is written with exactly the digits the producer printed ("154,000", "2.68 million",
     # "60.7%", "five"), so each tolerance is half its last printed digit.
@@ -163,74 +157,11 @@ def test_declared_constants_of_the_new_workbooks():
         assert "modelled" in d[i]
     # The notice names ERA5 only for the indicators computed from it, and credits SPEI for 1.2.2.
     notice = load_registry(Paths.default()).sources[SOURCE].obligations.notice or ""
-    assert "Indicators 1.1.3 and 1.2.3 are computed from ERA5 or ERA5-Land" in notice
+    assert "Indicator 1.2.3 is computed from ERA5" in notice
     assert "Indicator 1.2.2 is computed from the Standardised Precipitation-Evapotranspiration Index" in notice
 
 
 # --- full real workbooks (snapshot cache) -------------------------------------------------------------------------
-
-
-@pytest.mark.snapshot
-def test_work_hours_and_the_key_finding():
-    raw = _current_bytes(SOURCE, lc.WORK_HOURS.artifact_id)
-    obs, g = lc.parse_work_hours(raw)
-    assert len(obs) == 5 * 35
-    total = {o.period: Decimal(repr(o.value)) for o in obs if o.dims == {"sector": "total"}}
-    assert g.key_finding == (
-        "A record-high 640 billion potential work hours were lost in 2024, a 98% increase compared to the 1990–99 "
-        "annual average."
-    )
-    assert _round(total["2024"], "1") == Decimal("640")
-    assert total["2024"] == max(total.values())  # "record-high"
-    base = sum(total[str(y)] for y in range(1990, 2000)) / 10
-    assert _round((total["2024"] / base - 1) * 100, "1") == Decimal("98")
-    # TotalSunAgCon 639855005.6499999 thousand hours in the Global sheet.
-    assert total["2024"] == Decimal("639.85500565")
-    sectors = {o.dims["sector"]: o.value for o in obs if o.period == "2024"}
-    assert sum(v for k, v in sectors.items() if k != "total") == pytest.approx(sectors["total"], rel=1e-12)
-
-
-def test_country_sheets_are_declared():
-    ts = {t.spec.id: t for t in lc.transforms(Paths.default())}
-    work = ts["heat.lancet-2025.labour-hours-per-worker"]
-    assert work.inputs == (lc.WORK_HOURS,)
-    assert work.spec.geo_coverage == "mixed" and work.spec.headline_entity == "WLD"
-    assert "not attributed to climate change" in work.spec.description
-    assert (
-        lc.WORK_COUNTRY_COLUMNS[: len(lc.COUNTRY_KEYS)] == lc.COUNTRY_KEYS and lc.PER_WORKER in lc.WORK_COUNTRY_COLUMNS
-    )
-    assert set(lc.MISSING) == {None, "#DIV/0!"}
-
-
-@pytest.mark.snapshot
-def test_work_hours_per_worker_by_country():
-    raw = _current_bytes(SOURCE, lc.WORK_HOURS.artifact_id)
-    obs, _, left_out = lc.parse_work_per_worker(raw)
-    by = {(o.entity, o.period): o for o in obs}
-    # The Global sheet's TotalSunWHLpp for 2024, and the United Kingdom's.
-    assert Decimal(repr(by[("WLD", "2024")].value)) == Decimal("178.05728508386184")
-    assert by[("GBR", "2024")].value == pytest.approx(0.15226597195484218, rel=1e-15)
-    assert len({o.entity for o in obs}) == 220
-    # No one employed in the four sectors: a division by zero in the sheet, published as missing with that reason.
-    assert {k for k, v in left_out.items()} == {"#DIV/0!", "None"} and len(left_out["#DIV/0!"]) == 204
-    andorra = [o for o in obs if o.entity == "AND"]
-    assert andorra and all(o.value is None and "division by zero" in (o.missing_reason or "") for o in andorra)
-    assert by[("ZWE", "2022")].value is None and "blank" in (by[("ZWE", "2022")].missing_reason or "")
-    assert by[("ZWE", "2021")].value is not None
-
-
-@pytest.mark.snapshot
-def test_a_per_worker_value_that_is_not_the_total_over_the_employed_is_refused():
-    raw = _current_bytes(SOURCE, lc.WORK_HOURS.artifact_id)
-    zw = ("Zimbabwe", "ZWE", "Africa", "Medium", 2024)
-    with pytest.raises(lc.LancetFormatError, match="ZWE 2024 hours per worker"):
-        lc.parse_work_per_worker(
-            _with_cell(raw, lc.WORK_COUNTRY_SHEET, zw, lc.WORK_COUNTRY_COLUMNS.index(lc.PER_WORKER), 70.0)
-        )
-    with pytest.raises(lc.LancetFormatError, match="divides by zero with 5781000"):
-        lc.parse_work_per_worker(
-            _with_cell(raw, lc.WORK_COUNTRY_SHEET, zw, lc.WORK_COUNTRY_COLUMNS.index(lc.PER_WORKER), "#DIV/0!")
-        )
 
 
 @pytest.mark.snapshot
@@ -240,14 +171,6 @@ def test_a_different_report_year_is_refused():
     edited = _replaced(raw, "DATA GUIDANCE", report, report, report.replace("2025", "2026"))
     with pytest.raises(lc.LancetFormatError, match="2026 report"):
         lc.parse_smoke(edited)
-
-
-@pytest.mark.snapshot
-def test_a_changed_unit_is_refused():
-    raw = _current_bytes(SOURCE, lc.WORK_HOURS.artifact_id)
-    edited = _replaced(raw, "DATA GUIDANCE", "TotalsunAgCon", "Hours in 1000s", "Hours")
-    with pytest.raises(lc.LancetFormatError, match="TotalsunAgCon"):
-        lc.parse_work_hours(edited)
 
 
 @pytest.mark.snapshot

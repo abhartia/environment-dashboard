@@ -1,8 +1,8 @@
 {
   "export": "data/v1/indicators/rain.lancet-2025.extreme-events.json",
-  "export_sha256": "1e706bc440fa5c8b10ecb731a84ec9bee925d3acc373b1756a65f9422ced7821",
+  "export_sha256": "5f6b4a8470456b80d992d9894601e252bcd7424044dc5f78b148bf5aaf3e63c9",
   "indicator_id": "rain.lancet-2025.extreme-events",
-  "key": "3081e09f08cf088f7f83ac6ec0db75126c05422a5159c74eaed1a73bcd7fd0f0",
+  "key": "f99b26c0a242f17def2537debc1edd033f45ab515d5a9137b7e64785d5311f8c",
   "key_parts": {
     "contract_sha256": "389fd6873d9688f3b3fc868d59cc9d6f678904c85d86d590a508d5291fbf27f8",
     "inputs": {
@@ -14,9 +14,9 @@
     "key_files": {},
     "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
     "sources": {
-      "lancet-countdown-2025": "a17c502b8eee24c56adeb894f170d595bd61ca0e87fc3963dcbdcd6c414704f3"
+      "lancet-countdown-2025": "0d96f9e668cc2a5ee80b47a1ce8c5ce67c3a76b28d8fd2fcb9d37b8dc7518e9c"
     },
-    "transform_sha256": "e348e68b470629b82a3ecfc17595f28feee0418f2f4b3259faa6a0d326983a23"
+    "transform_sha256": "21be01f81a41d2383acc8da57fbee1333c4646840b27ad3ca38ceb7649ccd5fe"
   },
   "publisher_checks": [
     {"detail": "ours 4.96840408088483 vs stated 5 (tolerance ±0.5, difference 0.0315959)", "entity": "WLD", "period": "2024", "quote": "in 2024 the average annual number of >99th-percentile events per 79 km² reached a record high of five", "source_id": "lancet-countdown-2025", "stated": "5", "status": "pass", "url": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.3_Data-Download_2025-Lancet-Countdown-Report-1.xlsx", "vintage": "2025 report"}

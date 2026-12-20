@@ -1,8 +1,8 @@
 {
   "export": "data/v1/indicators/heat.lancet-2026.heatwave-days-global.json",
-  "export_sha256": "84c89c4271cfedc8e615012e81666edd552eb56ea9126d0badc09b136800d930",
+  "export_sha256": "0dcf5e5839958e3b4739aa8b103b7752f9e09c5c4e904eec9616db180acb9fea",
   "indicator_id": "heat.lancet-2026.heatwave-days-global",
-  "key": "004a335746ac63f732d6b455f748662b04138d0a6d8dd3c8dcb645660cb73ba2",
+  "key": "57ca1a6026fe2b13fd3c197d7457a702a4b3aef30baf3662a7bb112b80c4c62b",
   "key_parts": {
     "contract_sha256": "389fd6873d9688f3b3fc868d59cc9d6f678904c85d86d590a508d5291fbf27f8",
     "inputs": {
@@ -14,9 +14,9 @@
     "key_files": {},
     "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
     "sources": {
-      "lancet-countdown-2026": "297b39b6190dd9a76b75a6be01a31b8ad984b8295e3409255d7ec0e1521d0f42"
+      "lancet-countdown-2026": "1222b95c504611a6179e54cbfaee57b975aff7e7d988de49fbc17081d0c8a249"
     },
-    "transform_sha256": "d7a7c733f9e094fce153c90c142079567509264aeea6baa47d7977c1bfd02935"
+    "transform_sha256": "422a1d3d10b3d0f048a31a95d0807a15b5501a34c3ece13b9082628ebfd2ff99"
   },
   "publisher_checks": [
     {"detail": "ours 11.2930583776306 vs stated 11.3 (tolerance ±0.05, difference 0.00694162)", "entity": "WLD", "period": "2025", "quote": "Globally, 83% (11.3 of 13.5) of the heatwave days to which people were exposed on average in 2025 would not have been expected to occur without climate change. It defines as a period of 3 or more days where both the minimum and maximum temperatures are above the 95th percentile of 1986–2005", "source_id": "lancet-countdown-2026", "stated": "11.3", "status": "pass", "url": "https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx", "vintage": "2026 report"},

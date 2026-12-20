@@ -1,6 +1,20 @@
 # Lancet Countdown on Health and Climate Change, 2026 global report: indicator workbooks 1.1.5 (heat-related
-# mortality), 1.1.1 (attributable heatwave days) and 1.1.1 (vulnerable populations). The other 2026 indicator workbooks are not registered yet; until
+# mortality), 1.1.1 (attributable heatwave days), 1.1.1 (vulnerable populations) and 1.1.3 (work hours lost). The other 2026 indicator workbooks are not registered yet; until
 # each is, its 2025 values stay in lancet-countdown-2025 (vintages are never spliced: a 2026 indicator gets its own id).
+# Checked 2026-12-20, adding the 1.1.3 work-hours workbook:
+#   - The weekly refresh re-read lancetcountdown.org/use-our-data/ today: quote unchanged. The workbook's "Data
+#     Guidance" sheet (indicator "1.1.3: Change in Labour Capacity", authors C. Freyberg, B. Lemke and M. Otto, as in
+#     2025) repeats CC BY-NC-SA 4.0 and the 2.3 clause on third-party data. Inputs: hourly ERA5 (Copernicus notice),
+#     GHS-POP R2023A gridded population, UN World Population Prospects 2024, ILO modelled employment estimates (2025
+#     and 2026) and World Bank boundaries; the producer aggregates with them and no input values are published here.
+#   - File: data.lancetcountdown.org/downloads/2026/1.1.3/1f88e382720d/lancet-countdown-2026-1.1.3-working-hours-
+#     lost.xlsx -> 200, 1,267,580 bytes, sha256 1f88e382...53b2, linked from the data explorer page
+#     1.1.3-change-in-labour-capacity (which also links an outdoor-workers workbook, not registered).
+#   - Changes from the 2025 workbook: years 1990-2025 (2025: to 2024), 194 countries (2025: 219; the six with no one
+#     employed in the four sectors are gone, among others), renamed employment columns, and values from 2020 revised
+#     (world 2024: 650.7 billion hours here, 639.9 in 2025), so the two are never spliced.
+#   - Key finding: "In 2025, heat exposure led to the loss of 573 billion potential work hours, the second highest
+#     level on record, and a 35% increase from the 2006-15 annual average"; all three claims hold in the Global sheet.
 # Checked 2026-12-13, adding the 1.1.1 vulnerable-populations workbook and 1.1.5's Pct Climate Change column:
 #   - The weekly refresh re-read lancetcountdown.org/use-our-data/ today: quote unchanged. The workbook's "Data
 #     Guidance" sheet (indicator "1.1.1.2 exposure of vulnerable populations to heatwaves", authors F. Tartarini and
@@ -51,7 +65,7 @@
 #     citation says "published online October 2026" without a day.
 #   - /use-of-our-logo/ and the CC licence text: no logo, no endorsement (as for lancet-countdown-2025).
 id: lancet-countdown-2026
-title: "Lancet Countdown 2026: heat-related deaths and heatwave days, including for infants and over-65s"
+title: "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s) and work lost to heat"
 publisher: Lancet Countdown on Health and Climate Change (led by University College London)
 landing_url: https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality
 description: >-
@@ -61,7 +75,9 @@ description: >-
   country values. Indicator 1.1.1: heatwave days per person observed, expected without human-caused climate change and
   attributable to it, 2006 to 2025, for the world and 220 countries and territories. Deaths are modelled, not
   counted. Indicator 1.1.1 (vulnerable populations): heatwave days per person for infants under one and adults over
-  65, 1980 to 2025, for the world.
+  65, 1980 to 2025, for the world. Indicator 1.1.3: potential work hours lost to heat, in total and for services,
+  manufacturing, agriculture and construction, 1990 to 2025, for the world, and hours lost per worker for the world and
+  194 countries.
 citation:
   type: article-journal
   title: >-
@@ -92,23 +108,23 @@ evidence:
   licence_quote: >-
     Lancet Countdown data, and associated data visualisations, are provided at no-cost under a Creative Commons
     Attribution-Non Commercial-Share Alike Licence (CC BY-NC-SA 4.0).
-  checked_on: 2026-12-13
+  checked_on: 2026-12-20
   terms_check: page
 obligations:
   attribution: >-
     Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña,
     J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay
-    (vulnerable populations). Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4.
-    CC BY-NC-SA 4.0.
+    (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto. Romanello et al., The Lancet,
+    2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.
   attribution_modified: >-
     Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2026 report data:
     indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing
-    and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations). Romanello
-    et al., The Lancet,
+    and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator
+    1.1.3 by C. Freyberg, B. Lemke and M. Otto. Romanello et al., The Lancet,
     2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.
   notice: >-
     Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and
-    anything built from these figures must be shared under the same licence. Indicators 1.1.5 and 1.1.1 are computed
+    anything built from these figures must be shared under the same licence. Indicators 1.1.5, 1.1.1 and 1.1.3 are computed
     from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information {year}; neither the European Commission nor
     ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
   mirror_raw: true
@@ -137,6 +153,14 @@ artifacts:
       Indicator 1.1.1, attributable heatwave days: sheets Data Guidance, 2026 Report Data_Country (220 countries and
       territories) and 2026 Report Data_Global, one row per place with population and modern_YYYY (observed),
       counterfactual_YYYY and attributable_YYYY heatwave days per person for 2006-2025, plus ten-year averages.
+  - id: work-hours-lost-1-1-3
+    url: https://data.lancetcountdown.org/downloads/2026/1.1.3/1f88e382720d/lancet-countdown-2026-1.1.3-working-hours-lost.xlsx
+    format: xlsx
+    description: >-
+      Indicator 1.1.3, change in labour capacity: sheets Data Guidance, 2026 Report Data_Country (194 countries and
+      territories by ISO3), 2026 Report Data_Global, Data_HDI and Data_WHO, 1990-2025. Hours lost by sector
+      (WHL200Serv, WHL300Manuf, WHL400sunAgr, WHL400sunConstr) and in total (TotalSunAgCon), in thousands of hours,
+      with employment and hours lost per worker (TotalSunWHLpp; TotalSunAgConWHLpp in the Global sheet).
 status:
   state: active
   note: >-

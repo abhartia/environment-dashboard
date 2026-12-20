@@ -8,6 +8,7 @@ the same workbook's own Global sheet.
 from __future__ import annotations
 
 import io
+from decimal import Decimal
 
 import openpyxl
 import pytest
@@ -237,3 +238,84 @@ def test_share_of_deaths_attributed_to_climate_change():
     obs = lc.parse_mortality_share(_current_bytes(lc.SOURCE, lc.MORTALITY.artifact_id))
     by = {o.period: o.value for o in obs}
     assert len(obs) == 18 and by["2006"] == 58.6 and by["2023"] == 71.5
+
+
+# --- 1.1.3 potential work hours lost ------------------------------------------------------------------------------
+
+
+def test_work_transforms_declare_their_registered_input_and_check():
+    paths = Paths.default()
+    ts = {t.spec.id: t for t in lc.transforms(paths)}
+    src = load_registry(paths).sources[lc.SOURCE]
+    url = {a.id: str(a.url) for a in src.artifacts}
+    world, per = ts["heat.lancet-2026.labour-hours-global"], ts["heat.lancet-2026.labour-hours-per-worker"]
+    assert world.inputs == per.inputs == (lc.WORK,) and url[lc.WORK.artifact_id] == lc.WORK_URL
+    (check,) = world.checks
+    assert (check.period, check.stated, check.tolerance, dict(check.dims)) == ("2025", "573", 0.5, {"sector": "total"})
+    assert check.quote == lc.WORK_KEY_FINDING and "573 billion" in lc.WORK_KEY_FINDING
+    assert per.spec.geo_coverage == "mixed" and not per.checks
+    # Heat of any cause: the hours are not attributed to climate change, and both descriptions say so.
+    assert all("not attributed to climate change" in t.spec.description for t in (world, per))
+    assert "Indicators 1.1.5, 1.1.1 and 1.1.3 are computed from ERA5" in (src.obligations.notice or "")
+    assert "C. Freyberg, B. Lemke and M. Otto" in (src.obligations.attribution or "")
+
+
+def test_the_2025_workbook_no_longer_publishes_work_hours():
+    ids = {t.spec.id for t in lc25.transforms(Paths.default())}
+    assert not {i for i in ids if "labour" in i}
+    assert "work-hours-lost-1-1-3" not in {a.id for a in load_registry(Paths.default()).sources[lc25.SOURCE].artifacts}
+
+
+@pytest.mark.snapshot
+def test_work_hours_world_by_sector_and_the_key_finding():
+    raw = _current_bytes(lc.SOURCE, lc.WORK.artifact_id)
+    world, countries = lc.parse_work(raw)
+    assert sorted(world) == list(range(1990, 2026))
+    total = {y: h["total"] for y, (h, _) in world.items()}
+    # "573 billion potential work hours" in 2025 (573,481,627.17 thousand hours), "the second highest level on
+    # record" (2024 is the highest), "a 35% increase from the 2006-15 annual average".
+    assert round(total[2025] / 10**6) == 573
+    assert sorted(total, key=total.__getitem__, reverse=True)[:2] == [2024, 2025]
+    base = sum(total[y] for y in range(2006, 2016)) / 10
+    assert round((total[2025] / base - 1) * 100) == 35
+    # Revised from 2020 against the 2025 workbook (639.855 billion hours for 2024), so never spliced.
+    assert round(total[2024] / 10**6, 2) == Decimal("650.66")
+    assert round(world[2025][1], 2) == Decimal("159.31")
+    assert len({o.entity for o in countries}) == 194 and len(countries) == 194 * 36
+    gbr = {o.period: o.value for o in countries if o.entity == "GBR"}
+    assert gbr["2025"] == pytest.approx(0.23012664526237037, rel=1e-15)
+
+
+@pytest.mark.snapshot
+def test_work_hours_a_changed_key_finding_claim_is_refused(monkeypatch):
+    raw = _current_bytes(lc.SOURCE, lc.WORK.artifact_id)
+    monkeypatch.setattr(lc, "WORK_FINDING_RISE", "36")
+    with pytest.raises(lc25.LancetFormatError, match="above the 2006–2015 average"):
+        lc.parse_work(raw)
+
+
+@pytest.mark.snapshot
+def test_work_hours_a_total_that_is_not_the_sum_of_the_sectors_is_refused():
+    raw = _current_bytes(lc.SOURCE, lc.WORK.artifact_id)
+    wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
+    row = next(r for r in wb[lc.WORK_GLOBAL_SHEET].iter_rows(values_only=True) if r[0] == 2010)
+    with pytest.raises(lc25.LancetFormatError, match="WLD 2010 total"):
+        lc.parse_work(_edited(raw, lc.WORK_GLOBAL_SHEET, row[5], row[5] + 1000, row_with=2010))
+
+
+@pytest.mark.snapshot
+def test_work_hours_a_changed_unit_is_refused():
+    raw = _current_bytes(lc.SOURCE, lc.WORK.artifact_id)
+    edited = _edited(raw, lc.HW_GUIDANCE, "Hours in 1000s", "Hours", row_with="TotalsunAgCon")
+    with pytest.raises(lc25.LancetFormatError, match="TotalsunAgCon"):
+        lc.parse_work(edited)
+
+
+@pytest.mark.snapshot
+def test_work_hours_an_empty_country_value_is_refused_not_filled():
+    raw = _current_bytes(lc.SOURCE, lc.WORK.artifact_id)
+    wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
+    i = lc.WORK_COUNTRY_COLUMNS.index("TotalSunWHLpp")
+    row = next(r for r in wb[lc.WORK_COUNTRY_SHEET].iter_rows(values_only=True) if r[1] == "ZWE" and r[5] == 2025)
+    with pytest.raises(lc25.LancetFormatError, match="not a number of 0 or more"):
+        lc.parse_work(_edited(raw, lc.WORK_COUNTRY_SHEET, row[i], None, row_with="ZWE"))

@@ -31,13 +31,13 @@ const VULNERABLE = "heat.lancet-2026.heatwave-days-vulnerable";
 const DEATHS = "heat.lancet-2026.deaths-global";
 /** The share of DEATHS the Lancet Countdown attributes to human-caused climate change (its model against a climate without it). */
 const DEATHS_CLIMATE = "heat.lancet-2026.deaths-climate-share";
-const LABOUR = "heat.lancet-2025.labour-hours-global";
+const LABOUR = "heat.lancet-2026.labour-hours-global";
 const CHILDREN = "lifetime.grant-2025.unprecedented-heatwaves";
 const DISPLACED = "displacement.idmc-gidd.weather-by-hazard";
 const BELOW_TIDE = "coastal.kulp-strauss-2019.below-high-tide";
 const BELOW_FLOOD = "coastal.kulp-strauss-2019.annual-flood";
 const HEATWAVE_HERE = "heat.lancet-2026.heatwave-days-countries";
-const WORK_HERE = "heat.lancet-2025.labour-hours-per-worker";
+const WORK_HERE = "heat.lancet-2026.labour-hours-per-worker";
 const BELOW_TIDE_HERE = "coastal.kulp-strauss-2019.below-high-tide-by-country";
 const BELOW_FLOOD_HERE = "coastal.kulp-strauss-2019.annual-flood-by-country";
 const FOSSIL_DEATHS = "air-pollution.lancet-2025.fossil-deaths";

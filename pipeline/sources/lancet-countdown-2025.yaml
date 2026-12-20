@@ -69,14 +69,15 @@
 # Changed 2026-12-13: the 1.1.1 vulnerable-populations workbook (1980-2024) is no longer registered here. Those days
 # now come from the 2026 report's vulnerable-populations workbook (1980-2025, heatwaves of 3 or more days), never
 # spliced onto this one. Its snapshot stays in pipeline/manifests/snapshots.
+# Changed 2026-12-20: the 1.1.3 work-hours workbook (1990-2024, 219 countries) is no longer registered here. Work
+# lost to heat now comes from the 2026 report's 1.1.3 workbook (1990-2025, 194 countries; values from 2020 revised),
+# never spliced onto this one. Its snapshot (sha256 36d16d2b...13cb) stays in pipeline/manifests/snapshots.
 id: lancet-countdown-2025
-title: "Lancet Countdown 2025: work lost to heat, wildfire smoke, drought, extreme rain and deaths from air pollution"
+title: "Lancet Countdown 2025: wildfire smoke, drought, extreme rain and deaths from air pollution"
 publisher: Lancet Countdown on Health and Climate Change (led by University College London)
 landing_url: https://lancetcountdown.org/explore-our-data/
 description: >-
-  Indicator data behind the 2025 report of the Lancet Countdown on health and climate change. Indicator 1.1.3: potential work hours
-  lost to heat, in total and for services, manufacturing, agriculture and construction, 1990 to 2024, for the world,
-  regions, HDI groups and 219 countries. Indicator 1.2.1: deaths from wildfire-smoke fine particles, 2003 to 2024. Indicator 1.2.2: share of land with extreme meteorological drought, 1951 to 2024.
+  Indicator data behind the 2025 report of the Lancet Countdown on health and climate change. Indicator 1.2.1: deaths from wildfire-smoke fine particles, 2003 to 2024. Indicator 1.2.2: share of land with extreme meteorological drought, 1951 to 2024.
   Indicator 1.2.3: extreme daily precipitation events over land, 1961 to 1990 and 1995 to 2024. Indicator 3.2.1:
   deaths from outdoor fine-particle air pollution by emitting sector and fuel, 2007 to 2022. Deaths are modelled, not
   counted.
@@ -111,19 +112,19 @@ evidence:
   terms_check: page
 obligations:
   attribution: >-
-    Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M.
+    Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M.
     Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S.
     Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.
   attribution_modified: >-
     Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2025 report data: indicator
-    1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 1.2.1 by R. Hänninen, M. Sofiev and R.
+    1.2.1 by R. Hänninen, M. Sofiev and R.
     Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich;
     indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025,
     doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.
   notice: >-
     Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and
-    anything built from these figures must be shared under the same licence. Indicators 1.1.3 and 1.2.3 are
-    computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information {year};
+    anything built from these figures must be shared under the same licence. Indicator 1.2.3 is
+    computed from ERA5 and contain modified Copernicus Climate Change Service information {year};
     neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus
     information or data it contains. Indicator 1.2.2 is computed from the Standardised Precipitation-Evapotranspiration
     Index (SPEI, Consejo Superior de Investigaciones Científicas).
@@ -132,13 +133,6 @@ obligations:
   no_endorsement: true
 acquisition: automatic
 artifacts:
-  - id: work-hours-lost-1-1-3
-    url: https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.1.3_PWHL_Data-Download_2025-Lancet-Countdown-Report_v2-1.xlsx
-    format: xlsx
-    description: >-
-      Indicator 1.1.3, potential work hours lost: sheets Country, Global, WHO and HDI, 1990-2024. Hours lost by sector
-      (WHL200Serv, WHL300Manuf, WHL400sunAgr, WHL400sunConstr) and in total (TotalSunAgCon), in thousands of hours,
-      plus hours lost per worker (TotalSunWHLpp).
   - id: air-pollution-deaths-3-2-1
     url: https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-3.2.1_Data-Download_2025-Lancet-Countdown-Report-1.xlsx
     format: xlsx
