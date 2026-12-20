@@ -911,7 +911,7 @@
     {
       "acquisition": "automatic",
       "artifacts": [
-        {"access": {"auth": "none", "auth_env": null, "conditional": true, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "'Cover sheet' (electricity years, methodology, units, publication dates) and one sheet per year, 2005 to 2024. On sheet '2024', row 'K03000001 Great Britain (inc unallocated), All local authorities' gives 'Mean domestic consumption (kWh per household)', and row 'E12000007 London, All local authorities' gives 'Total consumption (GWh): All meters'. 2,103,254 bytes.", "discover": null, "format": "xlsx", "id": "workbook", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://assets.publishing.service.gov.uk/media/69426e905431f4f94d7f0b5e/Subnational_electricity_consumption_statistics_2005-2024.xlsx", "zip_member": null}
+        {"access": {"auth": "none", "auth_env": null, "conditional": true, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "'Cover sheet' (electricity years, methodology, units, publication dates) and one sheet per year, 2005 to 2025. On sheet '2025', row 'K03000001 Great Britain (inc unallocated), All local authorities' gives 'Mean domestic consumption (kWh per household)', and row 'E12000007 London, All local authorities' gives 'Total consumption (GWh): All meters'. 2,224,473 bytes.", "discover": null, "format": "xlsx", "id": "workbook", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://assets.publishing.service.gov.uk/media/6b223eb9e5a4867a05ed26e2/Subnational_electricity_consumption_statistics_2005-2025.xlsx", "zip_member": null}
       ],
       "citation": {
         "DOI": null,
@@ -920,18 +920,18 @@
           {"family": null, "given": null, "literal": "Department for Energy Security and Net Zero"}
         ],
         "container-title": null,
-        "issued": "2025-12-18",
+        "issued": "2026-12-17",
         "page": null,
         "publisher": "GOV.UK",
-        "text": "Department for Energy Security and Net Zero (2025). Subnational electricity consumption statistics, Great Britain, 2005 to 2024. GOV.UK. https://www.gov.uk/government/statistics/regional-and-local-authority-electricity-consumption-statistics",
-        "title": "Subnational electricity consumption statistics, Great Britain, 2005 to 2024",
+        "text": "Department for Energy Security and Net Zero (2026). Subnational electricity consumption statistics, Great Britain, 2005 to 2025. GOV.UK. https://www.gov.uk/government/statistics/regional-and-local-authority-electricity-consumption-statistics",
+        "title": "Subnational electricity consumption statistics, Great Britain, 2005 to 2025",
         "type": "dataset",
         "version": null,
         "volume": null
       },
-      "description": "Metered electricity consumption in Great Britain (England, Scotland and Wales) by country, region and local authority, one sheet per year from 2005 to 2024: numbers of meters, total consumption in gigawatt-hours, mean and median consumption per meter in kilowatt-hours for domestic and non-domestic meters, and, from 2012, mean domestic consumption per household. Built from meter-level consumption data supplied by electricity data aggregators. Domestic and most non-domestic meters are counted over February to January, half-hourly meters over the calendar year.",
+      "description": "Metered electricity consumption in Great Britain (England, Scotland and Wales) by country, region and local authority, one sheet per year from 2005 to 2025: numbers of meters, total consumption in gigawatt-hours, mean and median consumption per meter in kilowatt-hours for domestic and non-domestic meters, and, from 2012, mean domestic consumption per household. Built from meter-level consumption data supplied by electricity data aggregators. Domestic and most non-domestic meters are counted over February to January, half-hourly meters over the calendar year.",
       "evidence": {
-        "checked_on": "2026-10-08",
+        "checked_on": "2026-12-20",
         "licence_quote": "All content is available under the Open Government Licence v3.0, except where otherwise stated",
         "terms_check": "page",
         "terms_url": "https://www.gov.uk/government/statistics/regional-and-local-authority-electricity-consumption-statistics"
@@ -945,13 +945,13 @@
       },
       "licence_class": "open",
       "next_release": {
-        "expected": "2026-12-31",
-        "note": "The cover sheet says \"Next update: December 2026\" without a day; 31 December 2026 is the check-by date, not an announced date. The new workbook will have a new GOV.UK asset URL.",
+        "expected": "2027-12-31",
+        "note": "The cover sheet says \"Next update: December 2027\" without a day; 31 December 2027 is the check-by date, not an announced date. The new workbook will have a new GOV.UK asset URL.",
         "url": "https://www.gov.uk/government/statistics/regional-and-local-authority-electricity-consumption-statistics"
       },
       "obligations": {
-        "attribution": "Department for Energy Security and Net Zero, Subnational electricity consumption statistics, Great Britain, 2005 to 2024 (published 18 December 2025). Contains public sector information licensed under the Open Government Licence v3.0.",
-        "attribution_modified": "Calculated by Environment Dashboard from Department for Energy Security and Net Zero, Subnational electricity consumption statistics, Great Britain, 2005 to 2024 (published 18 December 2025). Contains public sector information licensed under the Open Government Licence v3.0.",
+        "attribution": "Department for Energy Security and Net Zero, Subnational electricity consumption statistics, Great Britain, 2005 to 2025 (published 17 December 2026). Contains public sector information licensed under the Open Government Licence v3.0.",
+        "attribution_modified": "Calculated by Environment Dashboard from Department for Energy Security and Net Zero, Subnational electricity consumption statistics, Great Britain, 2005 to 2025 (published 17 December 2026). Contains public sector information licensed under the Open Government Licence v3.0.",
         "derived_disclaimer": null,
         "mirror_raw": true,
         "no_endorsement": true,
@@ -963,7 +963,7 @@
       "publisher": "Department for Energy Security and Net Zero (UK Government)",
       "research_ref": "docs/research/sources-zero-space-and-power-2026-10-08.json#DESNZ Subnational electricity consumption statistics, Great Britain, 2005-2024 (London and city totals; mean domestic consumption per household)",
       "status": {
-        "note": "Annual, each December; the 2024 tables were published on 18 December 2025.",
+        "note": "Annual, each December; the 2025 tables were published on 17 December 2026.",
         "state": "active",
         "us_federal": false
       },
@@ -4785,7 +4785,7 @@
       "update_cadence": "Static (occasional recalibration versions)"
     },
     {
-      "acquisition": "automatic",
+      "acquisition": "manual",
       "artifacts": [
         {"access": {"auth": "none", "auth_env": null, "conditional": false, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "mortality_region_2019_ref.xlsx (Dataverse file 236841), the reference run: for the world, the 7 GBD super-regions and their regions in 2019, population (millions) and excess deaths from outdoor fine particles and ozone by cause (lower respiratory infections in children and adults, ischaemic heart disease, stroke, diabetes, lung cancer, COPD, ozone COPD, others) and in total, each with its 95% confidence limits. 17,085 bytes.", "discover": null, "format": "xlsx", "id": "mortality-region-2019-ref", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://edmond.mpg.de/api/access/datafile/236841", "zip_member": null},
         {"access": {"auth": "none", "auth_env": null, "conditional": false, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "mortality_region_2019_noFF.xlsx (Dataverse file 236835): the same table for the run with all fossil-fuel emissions removed. 17,118 bytes.", "discover": null, "format": "xlsx", "id": "mortality-region-2019-no-fossil", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://edmond.mpg.de/api/access/datafile/236835", "zip_member": null}
@@ -4810,7 +4810,7 @@
       "evidence": {
         "checked_on": "2026-10-12",
         "licence_quote": "\"license\":{\"name\":\"CC0 1.0\",\"uri\":\"http://creativecommons.org/publicdomain/zero/1.0\"",
-        "terms_check": "api",
+        "terms_check": "manual",
         "terms_url": "https://edmond.mpg.de/api/datasets/:persistentId/?persistentId=doi:10.17617/3.T7XAXH"
       },
       "id": "lelieveld-2023",

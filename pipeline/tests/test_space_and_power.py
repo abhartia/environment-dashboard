@@ -8,7 +8,7 @@ Fixtures (each with its .provenance.json sidecar, all cut from the snapshots of 
 - eia-recs-2020: the whole Table CE2.1 workbook and the whole consumption technical documentation PDF;
 - eia-faq-nuclear-plants: lines 147-153 of the FAQ page (the answer);
 - desnz-subnational-electricity/workbook: five whole members of the workbook zip (workbook.xml, its relationships,
-  sharedStrings.xml, the cover sheet and the 2024 sheet), cut by zip_member_fixture.py; their sidecars sit one level
+  sharedStrings.xml, the cover sheet and the 2025 sheet), cut by zip_member_fixture.py; their sidecars sit one level
   down, so their checks run here;
 - the existing ember-yearly and eia-international fixtures.
 """
@@ -228,17 +228,17 @@ def test_desnz_values_are_the_stored_decimals():
         desnz.WORKBOOK_RELS,
         desnz.SHARED_STRINGS,
         "xl/worksheets/sheet1.xml",
-        "xl/worksheets/sheet21.xml",
+        "xl/worksheets/sheet22.xml",
     }
     v = desnz.values_from(members)
-    assert v == desnz.Values(Decimal("3463.4084152009368"), Decimal("34800.715594371497"))
-    assert desnz.household_hours() == desnz.all_meter_hours() == 8784
+    assert v == desnz.Values(Decimal("3449.577473540262"), Decimal("34976.285959797438"))
+    assert desnz.household_hours() == desnz.all_meter_hours() == 8760
 
 
 def test_desnz_refuses_a_changed_electricity_year():
     members = _desnz_members()
     members[desnz.SHARED_STRINGS] = members[desnz.SHARED_STRINGS].replace(
-        b"February 2024 to January 2025", b"April 2024 to March 2025"
+        b"February 2025 to January 2026", b"April 2025 to March 2026"
     )
     with pytest.raises(desnz.DesnzFormatError, match="cover sheet no longer says"):
         desnz.values_from(members)

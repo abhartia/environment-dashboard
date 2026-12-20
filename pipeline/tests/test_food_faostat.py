@@ -248,9 +248,9 @@ def test_full_snapshots_build_all_faostat_country_indicators():
                 assert snap is not None
                 files[i.key] = InputFile(snapshots.cache_path(p, snap.sha256), snap)
             if mod is sdg:
-                # The catalogue read on 2026-12-13 dates SDGB 2027-02-28, after the day it was read: refused, so
+                # The catalogue read on 2026-12-20 dates SDGB 2027-02-28, after the day it was read: refused, so
                 # food loss keeps its 2026-09-29 vintage until FAO's catalogue gives a date that can be true.
-                with pytest.raises(FaostatBulkError, match="after the catalogue was read on 2026-12-13"):
+                with pytest.raises(FaostatBulkError, match="after the catalogue was read on 2026-12-20"):
                     t.run(files)
                 continue
             r = t.run(files)

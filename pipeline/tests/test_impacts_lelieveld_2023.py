@@ -51,7 +51,9 @@ def test_registry_entry_is_the_cc0_deposit_and_twins_the_lancet_estimate():
     src = reg.sources[lv.SOURCE]
     assert src.licence_class == "open" and src.licence.spdx == "CC0-1.0" and src.obligations.mirror_raw
     # The licence is read from the repository's own dataset record, not from the article (which is CC BY-NC).
-    assert src.evidence.terms_check == "api" and "persistentId=doi:10.17617/3.T7XAXH" in str(src.evidence.terms_url)
+    # Since 2026-12-20 Edmond answers scripts with a bot check (HTTP 403), so the terms are re-read by a person.
+    assert src.evidence.terms_check == "manual" and "persistentId=doi:10.17617/3.T7XAXH" in str(src.evidence.terms_url)
+    assert src.acquisition == "manual"
     assert '"name":"CC0 1.0"' in src.evidence.licence_quote
     assert {a.id: str(a.url) for a in src.artifacts} == {
         lv.REF.artifact_id: "https://edmond.mpg.de/api/access/datafile/236841",

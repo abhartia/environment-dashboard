@@ -78,7 +78,7 @@ evidence:
   licence_quote: >-
     "license":{"name":"CC0 1.0","uri":"http://creativecommons.org/publicdomain/zero/1.0"
   checked_on: 2026-10-12
-  terms_check: api
+  terms_check: manual
 obligations:
   # CC0 asks for nothing; the credit follows the repository's community norm and cites the article the files belong to.
   attribution: >-
@@ -92,7 +92,10 @@ obligations:
     Tonne, C., Klingmüller, K., Münzel, T. & Pozzer, A. (2023). Air pollution deaths attributable to fossil fuels:
     observational and modelling study. BMJ 383, e077784. doi:10.1136/bmj-2023-077784.
   mirror_raw: true
-acquisition: automatic
+# Changed 2026-12-20: edmond.mpg.de now answers every script (the files, the dataset API that held the terms) with
+# HTTP 403 and an Anubis "Making sure you're not a bot!" page. No workaround (AGENTS.md rule 7): the deposit is a fixed
+# version (2), already snapshotted, so the source is manual and the terms are re-read by a person in a browser.
+acquisition: manual
 artifacts:
   - id: mortality-region-2019-ref
     url: https://edmond.mpg.de/api/access/datafile/236841

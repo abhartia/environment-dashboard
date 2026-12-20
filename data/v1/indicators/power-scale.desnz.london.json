@@ -1,5 +1,5 @@
 {
-  "attribution": "Calculated by Environment Dashboard from Department for Energy Security and Net Zero, Subnational electricity consumption statistics, Great Britain, 2005 to 2024 (published 18 December 2025). Contains public sector information licensed under the Open Government Licence v3.0. Changes: annual electricity divided by the 8,784 hours of DESNZ's 2024 electricity year to give average power in gigawatts.",
+  "attribution": "Calculated by Environment Dashboard from Department for Energy Security and Net Zero, Subnational electricity consumption statistics, Great Britain, 2005 to 2025 (published 17 December 2026). Contains public sector information licensed under the Open Government Licence v3.0. Changes: annual electricity divided by the 8,760 hours of DESNZ's 2025 electricity year to give average power in gigawatts.",
   "description": "The electricity all homes and businesses in London used in a year, expressed as average power in gigawatts: the year's gigawatt-hours spread evenly over its hours. From the UK Department for Energy Security and Net Zero.",
   "dimensions": [],
   "display": {
@@ -13,9 +13,9 @@
     "age_bp": null,
     "dims": {},
     "entity": "GBR_LONDON",
-    "period": "2024",
+    "period": "2025",
     "status": "final",
-    "value": 3.9618300995413818
+    "value": 3.9927267077394335
   },
   "licence": {
     "name": "Open Government Licence v3.0 (Crown copyright)",
@@ -23,25 +23,25 @@
     "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
   },
   "licence_class": "open",
-  "notes": ["DESNZ's 2024 electricity year: February 2024 to January 2025 for non-half-hourly meters (almost all homes), January to December for half-hourly meters."],
+  "notes": ["DESNZ's 2025 electricity year: February 2025 to January 2026 for non-half-hourly meters (almost all homes), January to December for half-hourly meters."],
   "notice": null,
   "origins": [
-    {"acquisition": "automatic", "artifact_id": "workbook", "bytes": 2103254, "citation_full": "Department for Energy Security and Net Zero (2025). Subnational electricity consumption statistics, Great Britain, 2005 to 2024. GOV.UK. https://www.gov.uk/government/statistics/regional-and-local-authority-electricity-consumption-statistics", "date_accessed": "2026-10-08", "date_published": "2025-12-18", "doi": null, "etag": "\"69426e90-2017d6\"", "last_modified": "Wed, 17 Dec 2025 08:49:20 GMT", "licence": {"name": "Open Government Licence v3.0 (Crown copyright)", "spdx": "OGL-UK-3.0", "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"}, "producer": "Department for Energy Security and Net Zero (UK Government)", "r2_url": "https://files.environmentdashboard.org/raw/9d40814a23f87b2b028dd39da05b47d0e67e843473ec6ec4a8a0f93167666429.zst", "sha256": "9d40814a23f87b2b028dd39da05b47d0e67e843473ec6ec4a8a0f93167666429", "source_id": "desnz-subnational-electricity", "title": "Subnational electricity consumption, Great Britain", "url_download": "https://assets.publishing.service.gov.uk/media/69426e905431f4f94d7f0b5e/Subnational_electricity_consumption_statistics_2005-2024.xlsx", "url_main": "https://www.gov.uk/government/statistics/regional-and-local-authority-electricity-consumption-statistics", "version_producer": "2005 to 2024 (published 18 December 2025)", "wayback_url": "https://web.archive.org/web/20261011181937/https://assets.publishing.service.gov.uk/media/69426e905431f4f94d7f0b5e/Subnational_electricity_consumption_statistics_2005-2024.xlsx"}
+    {"acquisition": "automatic", "artifact_id": "workbook", "bytes": 2224473, "citation_full": "Department for Energy Security and Net Zero (2026). Subnational electricity consumption statistics, Great Britain, 2005 to 2025. GOV.UK. https://www.gov.uk/government/statistics/regional-and-local-authority-electricity-consumption-statistics", "date_accessed": "2026-12-20", "date_published": "2026-12-17", "doi": null, "etag": "\"6b223eb9-21f159\"", "last_modified": "Wed, 16 Dec 2026 07:33:13 GMT", "licence": {"name": "Open Government Licence v3.0 (Crown copyright)", "spdx": "OGL-UK-3.0", "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"}, "producer": "Department for Energy Security and Net Zero (UK Government)", "r2_url": null, "sha256": "48799beaa093d1bb6ba16fe8b0a124303548ee565eaa2f10d252e257ee99dab2", "source_id": "desnz-subnational-electricity", "title": "Subnational electricity consumption, Great Britain", "url_download": "https://assets.publishing.service.gov.uk/media/69426e905431f4f94d7f0b5e/Subnational_electricity_consumption_statistics_2005-2024.xlsx", "url_main": "https://www.gov.uk/government/statistics/regional-and-local-authority-electricity-consumption-statistics", "version_producer": "2005 to 2025 (published 17 December 2026)", "wayback_url": null}
   ],
   "processing": [
     {
-      "description": "Read sheet '2024' of the workbook (sha256 9d40814a23f8…), after checking its title and its 24 column headings, and took row E12000007 'London', 'All local authorities', column 'Total consumption (GWh): All meters'. Checked the cover sheet's statements on electricity years, units and the publication date.",
-      "inputs": ["9d40814a23f87b2b028dd39da05b47d0e67e843473ec6ec4a8a0f93167666429"],
+      "description": "Read sheet '2025' of the workbook (sha256 48799beaa093…), after checking its title and its 24 column headings, and took row E12000007 'London', 'All local authorities', column 'Total consumption (GWh): All meters'. Checked the cover sheet's statements on electricity years, units and the publication date.",
+      "inputs": ["48799beaa093d1bb6ba16fe8b0a124303548ee565eaa2f10d252e257ee99dab2"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/energy/desnz_subnational.py",
-      "transform_sha256": "adc633ec418266cb314baddc794719ab5771a0431d3bdb88160a64218f84fdc5"
+      "transform_sha256": "1be27c3d6eabb05b2e0bd7db59602998e5375e523d890e2093ccb9b70719bb87"
     },
     {
-      "description": "Unit conversion to average power: divided London's annual gigawatt-hours by 8,784 hours (366 days), giving gigawatts (GWh / h = GW), in exact decimal arithmetic. The total mixes half-hourly meters (1 January to 31 December 2024) and the others (1 February 2024 to 31 January 2025); both spans have 8,784 hours, which was checked. The result is the constant power that would deliver the same electricity over the year, not the city's peak demand.",
-      "inputs": ["9d40814a23f87b2b028dd39da05b47d0e67e843473ec6ec4a8a0f93167666429"],
+      "description": "Unit conversion to average power: divided London's annual gigawatt-hours by 8,760 hours (365 days), giving gigawatts (GWh / h = GW), in exact decimal arithmetic. The total mixes half-hourly meters (1 January to 31 December 2025) and the others (1 February 2025 to 31 January 2026); both spans have 8,760 hours, which was checked. The result is the constant power that would deliver the same electricity over the year, not the city's peak demand.",
+      "inputs": ["48799beaa093d1bb6ba16fe8b0a124303548ee565eaa2f10d252e257ee99dab2"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/energy/desnz_subnational.py",
-      "transform_sha256": "adc633ec418266cb314baddc794719ab5771a0431d3bdb88160a64218f84fdc5"
+      "transform_sha256": "1be27c3d6eabb05b2e0bd7db59602998e5375e523d890e2093ccb9b70719bb87"
     }
   ],
   "published_value": null,
@@ -59,9 +59,9 @@
     "dims": {},
     "entity": ["GBR_LONDON"],
     "note": [0],
-    "period": ["2024"],
+    "period": ["2025"],
     "status": ["final"],
-    "value": [3.9618300995413818]
+    "value": [3.9927267077394335]
   },
   "time_basis": "calendar",
   "title": "Average electric power of London",
@@ -70,5 +70,5 @@
     "label": "gigawatts (average over the year)",
     "short": "GW"
   },
-  "vintage": "2005 to 2024 (published 18 December 2025)"
+  "vintage": "2005 to 2025 (published 17 December 2026)"
 }

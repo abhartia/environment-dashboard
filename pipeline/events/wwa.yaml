@@ -13,6 +13,8 @@
 # Hazards: flood, heavy-rain, storm, tropical-cyclone, drought, wildfire, heat, marine-heat.
 # Read on 2026-12-13 from the posts' opening paragraphs (wp-json excerpt) and pages.
 posts:
+  - post: 12484  # Southern California heavy rainfall (2026-12-17); GDACS has no alert for it. Read on 2026-12-20.
+    study: {hazard: heavy-rain, countries: [USA], place: "Coastal Southern California, around Los Angeles"}
   - post: 12434  # Melanesia drought (2026-12-10)
     study: {hazard: drought, countries: [PNG, FJI, TON, WSM], place: "Papua New Guinea, Fiji, Tonga and Samoa"}
   - post: 12367  # Indonesia fire weather (2026-11-12)

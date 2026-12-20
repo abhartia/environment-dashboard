@@ -92,7 +92,7 @@ def test_access_to_electricity_full_run():
     validate(t, res.observations)
     by = {(o.entity, o.period): o.value for o in res.observations}
     # api.worldbank.org EG.ELC.ACCS.ZS, countryiso3code WLD, date 2024.
-    assert by[("WLD", "2024")] == 91.9264843853681
+    assert by[("WLD", "2024")] == 91.927707906267
     assert min(p for e, p in by if e == "WLD") == "1998"
-    assert res.vintage == "2026-11-11"
+    assert res.vintage == "2026-12-16"
     assert "Channel Islands" in res.steps[1] and "CHI" in {e for e, _ in by}

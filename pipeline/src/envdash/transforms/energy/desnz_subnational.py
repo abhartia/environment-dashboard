@@ -1,7 +1,7 @@
 """DESNZ subnational electricity consumption (Great Britain): the average household's electricity and London's total,
 as published and as average power.
 
-Input: the workbook "Subnational electricity consumption statistics, 2005 to 2024" (desnz-subnational-electricity/
+Input: the workbook "Subnational electricity consumption statistics, 2005 to 2025" (desnz-subnational-electricity/
 workbook). Only the latest year's sheet is read (YEAR); its title, its 24 column headings and the code, name and
 'All local authorities' of each row used must be exactly as expected:
 - K03000001 'Great Britain (inc unallocated)': column X, 'Mean domestic consumption (kWh per household)';
@@ -10,12 +10,12 @@ The workbook is read from its XML parts (workbook, relationships, shared strings
 sheet), so each value is the decimal text Excel stored, published as it is; nothing is rounded or recalculated.
 
 Electricity years. The cover sheet says half-hourly meters cover the calendar year and non-half-hourly meters
-(almost all domestic meters) February to January ("the 2024 electricity year was February 2024 to January 2025"),
+(almost all domestic meters) February to January ("the 2025 electricity year was February 2025 to January 2026"),
 and that domestic consumption is based on non-half-hourly meters; those sentences are required. Average power divides
 each value by the hours of the span it covers, counted from those dates (envdash.power): the household mean by the
 February-to-January span; London's total, which mixes both kinds of meter, by the common length of the two spans, and
 the build stops if the two spans ever differ in length (a February-to-January year contains the 29 February of the
-year it starts in, so for every year they are equal: 8,784 hours for 2024).
+year it starts in, so for every year they are equal: 8,760 hours for 2025).
 """
 
 from __future__ import annotations
@@ -37,9 +37,9 @@ from envdash.transform import Input, InputFile, Result, Spec, Transform, Validat
 
 SOURCE = "desnz-subnational-electricity"
 WORKBOOK = Input(SOURCE, "workbook")
-YEAR = 2024
-VINTAGE = "2005 to 2024 (published 18 December 2025)"
-PUBLISHED = "2025-12-18"
+YEAR = 2025
+VINTAGE = "2005 to 2025 (published 17 December 2026)"
+PUBLISHED = "2026-12-17"
 
 TITLE = f"Subnational electricity consumption, Great Britain, {YEAR}"
 HEADINGS = [
@@ -80,10 +80,10 @@ COVER_REQUIRED = (
     "Half-hourly data (generally higher-consuming non-domestic meters) covers consumption over the calendar year "
     "(January to December).",
     "For non-half hourly data (almost all domestic and the vast majority of non-domestic meters) the electricity years "
-    f"cover the months February to January (for example the 2024 electricity year was February {YEAR} to January "
+    f"cover the months February to January (for example the {YEAR} electricity year was February {YEAR} to January "
     f"{YEAR + 1}).",
     "Domestic consumption is based on Non-Half Hourly (NHH) meters with profiles 1 and 2",
-    "Publication date: 18 December 2025",
+    "Publication date: 17 December 2026",
     "The figures for total electricity consumption are presented in gigawatt hours (GWh).",
 )
 HH_SPAN = (date(YEAR, 1, 1), date(YEAR + 1, 1, 1))
@@ -339,7 +339,7 @@ def _run_london_power(files: dict[str, InputFile]) -> Result:
 HOUSEHOLD_BASIS = (
     "Mean metered domestic electricity consumption per household: domestic consumption (standard and Economy 7 "
     "meters, including consumption DESNZ could not allocate to a local authority) divided by DESNZ's count of "
-    "households (ONS, Welsh Government and National Records of Scotland estimates; Wales 2024 projected by DESNZ). "
+    f"households (ONS, Welsh Government and National Records of Scotland estimates; Wales {YEAR} projected by DESNZ). "
     "Northern Ireland is not included."
 )
 LONDON_BASIS = (
