@@ -62,7 +62,7 @@ routine. They are here because they cost those routines weeks. Confirm each one 
   crawled-not-indexed). It also updates about weekly. For our pages, read URL Inspection per sitemap URL
   (`index_coverage`), never this total.
 - **Here, Request indexing has bought an index entry, not just a crawl** (seen 2026-12-01 for `/data` and
-  `/sources`, 2026-12-07 for both `/data/heat/lancet-2026/*` pages, 2026-12-11 for `/sources/lancet-countdown-2026`, 2026-12-15 for all 10 of the 2026-12-14 batch, each crawled and indexed
+  `/sources`, 2026-12-07 for both `/data/heat/lancet-2026/*` pages, 2026-12-11 for `/sources/lancet-countdown-2026`, 2026-12-15 for all 10 of the 2026-12-14 batch, 2026-12-21 for all 9 of the 2026-12-20 batch, each crawled and indexed
   within about three hours):
   "URL is unknown" or "Discovered" to indexed within a day of the request. The last one had sat four days linked from
   two indexed pages with "Referring page: None detected": a link is found only when the linking page is recrawled, so
@@ -76,4 +76,5 @@ routine. They are here because they cost those routines weeks. Confirm each one 
   needs a Request indexing to arrive within days.
 - **Google's Request indexing quota is about 14 over a few days here, not 10 every day** (seen 2026-12-15 and
   2026-12-16): after 10 accepted on 2026-12-14, it accepted 1 the next day and 3 the day after, each run refused from
-  the next request on. Run requests early, most valuable first, and stop at the first "Quota Exceeded".
+  the next request on. The same shape again on 2026-12-20 (9 pages
+  accepted, the next refused) and 2026-12-21 (none accepted), so expect nothing the day after a full batch. Run requests early, most valuable first, and stop at the first "Quota Exceeded".

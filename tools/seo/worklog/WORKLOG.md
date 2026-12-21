@@ -44,9 +44,76 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 |---|---|---|---|
 | 2026-12-02 | **Data page descriptions from the dataset's own plain-words description** (`f75a3aa`), cut at a word boundary within 160 characters, replacing "<title>: the data, where it comes from (<producer>)…" sliced mid-word. Indexing requested for 4 of them. | Clicks start on the data pages that rank at positions 1–5 and get none: on 2026-12-02, 10 data pages with 20–82 impressions each over 28 days, 0 clicks. Read Google's and Bing's CTR for those pages, and whether Google shows our description or rewrites it. Small numbers: a handful of clicks is the signal, not a rate. | 2026-12-23 |
 | 2026-12-20 | **"On the dashboard" links on data pages** (`d4823f9`): each data page lists the shallowest view in each chapter (and the home page's future maps) whose node shows its indicator, by chapter name and breadcrumb. 209 of 220 data pages carry at least one. | Readers who land on a data page (1,018 of 1,746 GA4 page views in 28 days) go on into the story: `chapter-view` page views rise from 45 in 28 days (0.04 per session) and chapter page views from 108. Crawlers follow them: verified OAI-SearchBot and Googlebot fetches of chapters hold or rise. No title or description changed, so it does not compete with the 2026-12-23 description bet. | 2027-01-03 |
-| 2026-12-20 | **Request indexing for 9 unindexed pages** (no site change): `/data/heat/lancet-2026/labour-hours-global`, `/data/heat/lancet-2026/labour-hours-per-worker` (both new today), `/data/ghg/climate-trace/by-activity-share`, `/sources/gdacs`, `/data/emissions/gcp-2025/fossil-co2-cumulative`, `/data/electricity/ember/lifecycle-intensity-by-country`, `/data/heat/lancet-2026/deaths-global`, `/sources/noaa-billions`, `/data/emissions/gcp-2025/fossil-co2-per-capita`; sitemap resubmitted. | Indexed within one to three days, as the 17 cases before them. Not again before 2027-01-03 unless they change. | 2026-12-23 |
+| 2026-12-20 | **Request indexing for 9 unindexed pages** (no site change): `/data/heat/lancet-2026/labour-hours-global`, `/data/heat/lancet-2026/labour-hours-per-worker` (both new today), `/data/ghg/climate-trace/by-activity-share`, `/sources/gdacs`, `/data/emissions/gcp-2025/fossil-co2-cumulative`, `/data/electricity/ember/lifecycle-intensity-by-country`, `/data/heat/lancet-2026/deaths-global`, `/sources/noaa-billions`, `/data/emissions/gcp-2025/fossil-co2-per-capita`; sitemap resubmitted. | Indexed within one to three days, as the 17 cases before them. (All 9 read indexed on 2026-12-21; the review checks they stay.) Not again before 2027-01-03 unless they change. | 2026-12-23 |
 
 ---
+
+## 2026-12-21 — All nine pages requested yesterday were indexed within hours, and Google's quota allowed none today; no site change
+
+**Growth.** Nineteen snapshots. Google (Search Console's clock, about two days behind): 166 impressions in the last 7
+days against 111 (+50%), 2 clicks against 1; 541 impressions and 5 clicks in 28 days. Two days carry the rise
+(2026-12-19 with 70 and 2026-12-20 with 47; the ten days before read 5 to 28), so it is a spike until it repeats.
+Bing: 656 impressions against 1,108 (−41%), 8 clicks against 11, with its last two days blank (lag); 28 days read 2,985
+impressions and 35 clicks. Every visitor (Web Analytics): 645 visits against 897 (−28%), on a source that revises
+and gaps days. Readers who allow analytics (GA4): 378 sessions against 465 (−19%), 107 engaged against 116 (−8%), 9
+engaged from organic search (11). All three reader and Bing series are down on the week; no cause is claimed. ChatGPT
+referred 389 sessions in 28 days (193 engaged). Views opened beyond a chapter's first screen: 54 of 1,808 page views
+in 28 days, 0.04 per session (45 of 1,746 yesterday).
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics.
+- **Index coverage:** chapter 9/9, home 1/1, hub 2/2, feed 1/1, source 111/114, reference 3/6, dataset 201/220
+  (unknown 13, crawled-not-indexed 4, Discovered 2). Dataset +7 and source +2 since yesterday are exactly the nine
+  requests.
+- **Sitemap:** last read by Google 2026-12-20 22:19 UTC, not before our newest `<lastmod>` (2026-12-20): no
+  resubmission due.
+- **Search Console:** ranked and ignored: `/sources/iucn-red-list-gbif` (30 at 3.1), `/sources/faostat` (26 at 8.8),
+  `/sources/natural-earth` (24 at 26.8), `/data/ghg/faostat/by-sector` (20 at 2.2),
+  `/data/temp/hadcrut5/annual-1850-1900` (20 at 8.1).
+- **Bing:** 640 pages in its index on 2026-12-20 (622 the day before), 2 crawl errors.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 11,381 (+1%), bingbot 570 (+18%), ChatGPT-User 536 (−8%), Googlebot
+  419 (0%), PerplexityBot 379 (+28%), GPTBot 115 (+42%), Applebot 77. ClaudeBot (127), Amazonbot (170),
+  meta-externalagent (135), DuckDuckBot (104), Claude-User (22), YandexBot (9) unverifiable, so not counted.
+
+**Audit.** 17 pass, 2 warnings, 0 fail. The warnings: no local `web/out` to compare, and the retired
+`/data/heat/lancet-2025/heatwave-days-global` (404), both known.
+
+**Bets reviewed.** None due. Early reading of the 2026-12-20 requests: all 9 "Submitted and indexed", crawled between
+23:14 UTC and 00:13 UTC the same night. The formal review stays on 2026-12-23.
+
+**Read.**
+- **The UK footprint page is starting to show for the UK's emissions, not only its footprint.**
+  `/sources/defra-uk-carbon-footprint` now appears for "uk ghg emissions" (7 at 21.6), "greenhouse gas emissions uk"
+  (5 at 19.8), "uk carbon emissions" (2 at 25.5) and "uk carbon emissions by sector" (1 at 11), far better than the
+  88 to 97 it holds for "average carbon footprint uk". Single-digit impressions, so nothing to act on yet. Read it
+  again after the description review.
+- **Yesterday's "On the dashboard" links read well.** Checked on the production `/data/ev/iea/sales-share` at desktop
+  and at 375 pixels wide, with analytics off: the breadcrumb sits under the latest value, above the chart, with no
+  sideways scroll. That closes yesterday's unverified point.
+
+**Changes.** None to the site. In `tools/seo/sources.py`, URL Inspection runs 24 workers instead of 8. The day's fetch
+took 6 min 3 s, most of it 353 inspections at about 6 s each; the inspection step alone now takes 1 min 36 s, about 220
+calls a minute against the 600 allowed, with all 353 answered. The timing check spent a second set of 353
+inspections from the 2,000-a-day quota.
+
+**Search Console actions (Claude in Chrome, Browser 1, the only one connected, which had access).** One request
+tried, `/data/disasters/noaa-billions/us-cost` (Discovered, no referring page): "Quota Exceeded". Stopped there. No
+page was requested today. Tab closed. The address `/search-console/inspect?…&id=<url>` answers 404: open the property's
+overview and type the URL in the inspection box.
+
+**Considered and not done.**
+- **Any title or description change:** the ranked-and-ignored pages are what the 2026-12-23 description review reads.
+- **A full web build:** no site file changed, and the copied `data-private/` still lacks `events/studies.json`, so
+  the build stops at sync-data. A run that changes the site needs `envdash private pull` first, as on 2026-12-20.
+
+**Asks for the owner.** Unchanged: redirect retired vintages to their successors (the 2026-12-06 proposal); Bing
+Webmaster Tools' Search Performance by page for 2026-11-30 to 2026-12-03; allow the `web-static` launch configuration
+to start without a prompt.
+
+**Next.** Request `/data/disasters/noaa-billions/us-cost` first, then `/data/extremes/igcc-2025/marine-heatwave-days`,
+`/sources/world-weather-attribution`, `/sources/iturbide-2020-ar6-regions`,
+`/data/air-pollution/lancet-2025/fossil-deaths`, `/data/smoke/lancet-2025/wildfire-deaths`,
+`/data/drought/lancet-2025/land-share`, `/data/rain/lancet-2025/extreme-events`. On 2026-12-23 review the description bet
+and the 2026-12-20 requests. On 2027-01-03 review the "On the dashboard" links.
 
 ## 2026-12-20 — Data pages now link into the dashboard; the index of views costs 15 seconds of build, not the minutes feared
 
