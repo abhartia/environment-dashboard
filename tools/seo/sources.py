@@ -50,7 +50,7 @@ GSC_SCOPE = "https://www.googleapis.com/auth/webmasters.readonly"
 GA_SCOPE = "https://www.googleapis.com/auth/analytics.readonly"
 CLOUD_SCOPE = "https://www.googleapis.com/auth/cloud-platform"
 TIMEOUT = 60
-INSPECT_WORKERS = 8  # URL Inspection: about 6 s a call server-side, 600 calls a minute allowed
+INSPECT_WORKERS = 24  # URL Inspection: about 6 s a call server-side, 600 calls a minute allowed
 
 CHAPTERS = ("emissions", "energy", "air", "heat", "oceans", "people", "food", "action", "zero")
 
@@ -315,7 +315,7 @@ def fetch_index_coverage() -> SourceResult:
 
         # Google answers each inspection in about 6 s (measured 2026-11-30: r.elapsed 6.2 s per call, while the
         # Sites endpoint on the same session answers in 0.06 s). One at a time, 343 URLs took 35 minutes, longer
-        # than the routine's tool timeouts, so the run looked hung. The quota is 600 a minute: 8 workers stay well
+        # than the routine's tool timeouts, so the run looked hung. The quota is 600 a minute: 24 workers (about 240 a minute) stay well
         # inside it. map() keeps sitemap order.
         with ThreadPoolExecutor(max_workers=INSPECT_WORKERS) as pool:
             urls = list(pool.map(inspect, live_sitemap()))
