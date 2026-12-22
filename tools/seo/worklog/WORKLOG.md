@@ -83,7 +83,7 @@ cause is claimed. ChatGPT referred 398 sessions in 28 days (198 engaged). Views 
 **Read.**
 - **Google's rise sits partly on pages it only just indexed.** `/sources/iucn-red-list-gbif` (39 impressions),
   `/data/ghg/faostat/by-sector` (22) and `/data/species/iucn-red-list/threatened-count` (14, with a click) were
-  indexed after their 2026-12-14 requests and had no impressions in the 2026-12-15 snapshot. Pages indexed earlier rose
+  indexed after their 2026-12-14 and 2026-12-15 requests and had no impressions in the 2026-12-15 snapshot. Pages indexed earlier rose
   too (`/data/temp/hadcrut5/annual-1850-1900` 7 to 31, `/sources/faostat` 11 to 30, `/sources/unep-egr-2025` 0 to 16),
   so new pages are not the whole of it.
 - **The UK footprint source page earned its first click in this window**, while its 28-day impressions fell from 101
