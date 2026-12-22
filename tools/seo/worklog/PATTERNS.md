@@ -77,4 +77,5 @@ routine. They are here because they cost those routines weeks. Confirm each one 
 - **Google's Request indexing quota is about 14 over a few days here, not 10 every day** (seen 2026-12-15 and
   2026-12-16): after 10 accepted on 2026-12-14, it accepted 1 the next day and 3 the day after, each run refused from
   the next request on. The same shape again on 2026-12-20 (9 pages
-  accepted, the next refused) and 2026-12-21 (none accepted), so expect nothing the day after a full batch. Run requests early, most valuable first, and stop at the first "Quota Exceeded".
+  accepted, the next refused) and 2026-12-21 (none accepted), so expect nothing the day after a full batch.
+  Two days after that batch, on 2026-12-22, it accepted 9 again (8 pages, one twice) and the tenth press errored. Run requests early, most valuable first, and stop at the first "Quota Exceeded".

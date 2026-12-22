@@ -45,8 +45,75 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 | 2026-12-02 | **Data page descriptions from the dataset's own plain-words description** (`f75a3aa`), cut at a word boundary within 160 characters, replacing "<title>: the data, where it comes from (<producer>)…" sliced mid-word. Indexing requested for 4 of them. | Clicks start on the data pages that rank at positions 1–5 and get none: on 2026-12-02, 10 data pages with 20–82 impressions each over 28 days, 0 clicks. Read Google's and Bing's CTR for those pages, and whether Google shows our description or rewrites it. Small numbers: a handful of clicks is the signal, not a rate. | 2026-12-23 |
 | 2026-12-20 | **"On the dashboard" links on data pages** (`d4823f9`): each data page lists the shallowest view in each chapter (and the home page's future maps) whose node shows its indicator, by chapter name and breadcrumb. 209 of 220 data pages carry at least one. | Readers who land on a data page (1,018 of 1,746 GA4 page views in 28 days) go on into the story: `chapter-view` page views rise from 45 in 28 days (0.04 per session) and chapter page views from 108. Crawlers follow them: verified OAI-SearchBot and Googlebot fetches of chapters hold or rise. No title or description changed, so it does not compete with the 2026-12-23 description bet. | 2027-01-03 |
 | 2026-12-20 | **Request indexing for 9 unindexed pages** (no site change): `/data/heat/lancet-2026/labour-hours-global`, `/data/heat/lancet-2026/labour-hours-per-worker` (both new today), `/data/ghg/climate-trace/by-activity-share`, `/sources/gdacs`, `/data/emissions/gcp-2025/fossil-co2-cumulative`, `/data/electricity/ember/lifecycle-intensity-by-country`, `/data/heat/lancet-2026/deaths-global`, `/sources/noaa-billions`, `/data/emissions/gcp-2025/fossil-co2-per-capita`; sitemap resubmitted. | Indexed within one to three days, as the 17 cases before them. (All 9 read indexed on 2026-12-21; the review checks they stay.) Not again before 2027-01-03 unless they change. | 2026-12-23 |
+| 2026-12-22 | **Request indexing for 8 unindexed pages** (no site change): `/data/disasters/noaa-billions/us-cost`, `/data/extremes/igcc-2025/marine-heatwave-days`, `/sources/world-weather-attribution`, `/sources/iturbide-2020-ar6-regions`, `/data/air-pollution/lancet-2025/fossil-deaths`, `/data/smoke/lancet-2025/wildfire-deaths`, `/data/drought/lancet-2025/land-share`, `/data/rain/lancet-2025/extreme-events`. | Indexed within one to three days, as the earlier batches. Not again before 2027-01-05 unless they change. | 2026-12-25 |
 
 ---
+
+## 2026-12-22 — Google's request quota was back two days after a full batch: eight more pages requested; no site change
+
+**Growth.** Twenty snapshots. Google (Search Console's clock, about two days behind): 218 impressions in the last 7
+days against 114 (+91%), 3 clicks against 1; 589 impressions and 6 clicks in 28 days. The rise that was two days long
+yesterday is now four (2026-12-19 to 2026-12-22 read 70, 47, 40 and 36, the last two still filling, against 5 to 28 in
+the ten days before). Bing: 574 impressions against 1,036 (−45%), 8 clicks against 12, but its last two days are blank.
+On the five days it has reported, 2026-12-16 to 2026-12-20 read 574 against 691 for the same weekdays a week earlier
+(−17%), so it is softer, not halved. Every visitor (Web Analytics): 598 visits against 879 (−32%), on a source that
+revises and gaps days. Readers who allow analytics (GA4): 361 sessions against 461 (−22%), 87 engaged against 122
+(−29%), 10 engaged from organic search (13). Readers are down for a second day of reporting on both visitor sources; no
+cause is claimed. ChatGPT referred 398 sessions in 28 days (198 engaged). Views opened beyond a chapter's first screen:
+56 of 1,873 page views in 28 days, 0.04 per session (54 of 1,808 yesterday).
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics.
+- **Index coverage** (before today's requests): chapter 9/9, home 1/1, hub 2/2, feed 1/1, source 111/114, reference
+  3/6, dataset 201/220 (unknown 13, crawled-not-indexed 4, Discovered 2). The one change since yesterday: `/privacy`
+  went from Discovered to unknown.
+- **Sitemap:** last read by Google 2026-12-20 22:19 UTC; our newest `<lastmod>` is 2026-12-20: no resubmission due.
+- **Search Console:** ranked and ignored: `/sources/iucn-red-list-gbif` (39 at 3.3),
+  `/data/temp/hadcrut5/annual-1850-1900` (31 at 5.6), `/sources/faostat` (30 at 8.0), `/sources/natural-earth` (25 at
+  25.8), `/data/ghg/faostat/by-sector` (22 at 5.8).
+- **Bing:** 651 pages in its index on 2026-12-21 (640 the day before), 1 crawl error.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 11,209 (+2%), bingbot 568 (+6%), ChatGPT-User 529 (−3%), Googlebot
+  391 (−4%), PerplexityBot 388 (+32%), GPTBot 102, Applebot 82. Amazonbot (177), meta-externalagent (165), ClaudeBot
+  (127), DuckDuckBot (122), Claude-User (26), YandexBot (9) unverifiable, so not counted.
+
+**Audit.** 17 pass, 2 warnings, 0 fail, unchanged: no local `web/out` to compare, and the retired
+`/data/heat/lancet-2025/heatwave-days-global` (404).
+
+**Bets reviewed.** None due. Early reading: all 9 pages requested on 2026-12-20 still read indexed.
+
+**Read.**
+- **Google's rise sits partly on pages it only just indexed.** `/sources/iucn-red-list-gbif` (39 impressions),
+  `/data/ghg/faostat/by-sector` (22) and `/data/species/iucn-red-list/threatened-count` (14, with a click) were
+  indexed after their 2026-12-14 requests and had no impressions in the 2026-12-15 snapshot. Pages indexed earlier rose
+  too (`/data/temp/hadcrut5/annual-1850-1900` 7 to 31, `/sources/faostat` 11 to 30, `/sources/unep-egr-2025` 0 to 16),
+  so new pages are not the whole of it.
+- **The UK footprint source page earned its first click in this window**, while its 28-day impressions fell from 101
+  to 59 against 2026-12-15.
+
+**Changes.** None to the site.
+
+**Search Console actions (Claude in Chrome, Browser 1, the only one connected, which had access).** Request indexing
+was accepted ("added to a priority crawl queue") for the 8 pages in the Open bets table. The four with lastmod
+2026-12-13 read "Discovered" with no referring page; the four Lancet 2025 pages read "unknown".
+`/data/smoke/lancet-2025/wildfire-deaths` was **requested twice by mistake**: the next address was typed before the
+confirmation had closed, so it never reached the box and the button pressed was still that page's. Wait two seconds
+after Dismiss, and read the address under the box before pressing Request indexing. The tenth press,
+`/data/forcing/igcc-2025/erf-by-agent`, failed with "Oops! Something went wrong", not "Quota Exceeded"; not retried, so
+it is **not requested**. Tab closed.
+
+**Considered and not done.**
+- **Any title or description change:** the ranked-and-ignored data pages are what tomorrow's description review reads.
+- **A full web build:** no site file changed.
+
+**Asks for the owner.** Unchanged: redirect retired vintages to their successors (the 2026-12-06 proposal); Bing
+Webmaster Tools' Search Performance by page for 2026-11-30 to 2026-12-03; allow the `web-static` launch configuration
+to start without a prompt.
+
+**Next.** On 2026-12-23 review the description bet and the 2026-12-20 requests, then decide on
+`/data/footprint/defra/per-capita` for the UK cluster. When the quota allows, request
+`/data/forcing/igcc-2025/erf-by-agent` first, then `/data/net-zero/nzt-2025/target-by-country`,
+`/data/net-zero/nzt-2025/countries-by-status`, `/data/air-pollution/lancet-2025/deaths-by-sector-fuel`,
+`/data/sea-level-contribution/imbie-2026/greenland`. On 2026-12-25 review today's requests; on 2027-01-03 the "On the
+dashboard" links.
 
 ## 2026-12-21 — All nine pages requested yesterday were indexed within hours, and Google's quota allowed none today; no site change
 
