@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { geoFilesOfSource, indicatorsOfSource, source, sources, status } from "@/lib/data";
 import { CLASS_LABEL } from "@/lib/provenance";
 import { dataPath, sourcePath } from "@/lib/routes";
+import { metaDescription } from "@/lib/seo/description";
 import { canonical } from "@/lib/site-url";
 
 export const dynamicParams = false;
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }: PageProps<"/sources/[id]">): 
     // A source's page is about the source (licence, files, status), not its numbers: its title says so, and never
     // equals the title of a data page drawn from it.
     title: `${s.title}: source and licence`,
-    description: `${s.publisher}: ${s.title}. Licence, citation, files, update schedule and status.`.slice(0, 158),
+    // What the source holds, in its registry entry's own words (the page's lede), not boilerplate about the page.
+    description: metaDescription(s.description),
     alternates: canonical(sourcePath(s.id)),
   };
 }
