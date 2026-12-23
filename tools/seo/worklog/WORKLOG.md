@@ -42,12 +42,92 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 
 | Shipped | Change | Expected effect | Review after |
 |---|---|---|---|
-| 2026-12-02 | **Data page descriptions from the dataset's own plain-words description** (`f75a3aa`), cut at a word boundary within 160 characters, replacing "<title>: the data, where it comes from (<producer>)…" sliced mid-word. Indexing requested for 4 of them. | Clicks start on the data pages that rank at positions 1–5 and get none: on 2026-12-02, 10 data pages with 20–82 impressions each over 28 days, 0 clicks. Read Google's and Bing's CTR for those pages, and whether Google shows our description or rewrites it. Small numbers: a handful of clicks is the signal, not a rate. | 2026-12-23 |
 | 2026-12-20 | **"On the dashboard" links on data pages** (`d4823f9`): each data page lists the shallowest view in each chapter (and the home page's future maps) whose node shows its indicator, by chapter name and breadcrumb. 209 of 220 data pages carry at least one. | Readers who land on a data page (1,018 of 1,746 GA4 page views in 28 days) go on into the story: `chapter-view` page views rise from 45 in 28 days (0.04 per session) and chapter page views from 108. Crawlers follow them: verified OAI-SearchBot and Googlebot fetches of chapters hold or rise. No title or description changed, so it does not compete with the 2026-12-23 description bet. | 2027-01-03 |
-| 2026-12-20 | **Request indexing for 9 unindexed pages** (no site change): `/data/heat/lancet-2026/labour-hours-global`, `/data/heat/lancet-2026/labour-hours-per-worker` (both new today), `/data/ghg/climate-trace/by-activity-share`, `/sources/gdacs`, `/data/emissions/gcp-2025/fossil-co2-cumulative`, `/data/electricity/ember/lifecycle-intensity-by-country`, `/data/heat/lancet-2026/deaths-global`, `/sources/noaa-billions`, `/data/emissions/gcp-2025/fossil-co2-per-capita`; sitemap resubmitted. | Indexed within one to three days, as the 17 cases before them. (All 9 read indexed on 2026-12-21; the review checks they stay.) Not again before 2027-01-03 unless they change. | 2026-12-23 |
-| 2026-12-22 | **Request indexing for 8 unindexed pages** (no site change): `/data/disasters/noaa-billions/us-cost`, `/data/extremes/igcc-2025/marine-heatwave-days`, `/sources/world-weather-attribution`, `/sources/iturbide-2020-ar6-regions`, `/data/air-pollution/lancet-2025/fossil-deaths`, `/data/smoke/lancet-2025/wildfire-deaths`, `/data/drought/lancet-2025/land-share`, `/data/rain/lancet-2025/extreme-events`. | Indexed within one to three days, as the earlier batches. Not again before 2027-01-05 unless they change. | 2026-12-25 |
+| 2026-12-22 | **Request indexing for 8 unindexed pages** (no site change): `/data/disasters/noaa-billions/us-cost`, `/data/extremes/igcc-2025/marine-heatwave-days`, `/sources/world-weather-attribution`, `/sources/iturbide-2020-ar6-regions`, `/data/air-pollution/lancet-2025/fossil-deaths`, `/data/smoke/lancet-2025/wildfire-deaths`, `/data/drought/lancet-2025/land-share`, `/data/rain/lancet-2025/extreme-events`. | Indexed within one to three days, as the earlier batches. (All 8 read indexed on 2026-12-23; the review checks they stay.) Not again before 2027-01-05 unless they change. | 2026-12-25 |
+| 2026-12-23 | **Source page descriptions from the source's own description** (`79b6ccc`), replacing "<publisher>: <title>. Licence, citation, files…" cut at 158 characters, often mid-word. All 114 source pages; titles unchanged. | Bing clicks per impression on source pages rise: 26 clicks on 1,595 impressions (1.6%) in the page rows of the 2026-12-23 snapshot. Bing recrawls slowly, so read only weeks after 2026-12-30. | 2027-01-20 |
+| 2026-12-23 | **Every page under the 2 MB Googlebot reads** (`1de5812`): six data pages were 2.0 to 7.2 MB; the largest is now 1.85 MB, and check-build enforces the limit. | The four of the six that were not indexed get indexed: `/data/forcing/igcc-2025/erf-by-agent` (unknown), `/data/lcoe/desnz-2025/new-plants-uk`, `/data/co2/bereiter-2015/800k`, `/data/ghg/climate-trace/by-subsector` (crawled, not indexed). If the last three are recrawled and still declined, size was not the reason. | 2027-01-06 |
+| 2026-12-23 | **Request indexing for 8 unindexed pages**: four never seen by Google (`/data/net-zero/nzt-2025/target-by-country`, `/data/net-zero/nzt-2025/countries-by-status`, `/data/air-pollution/lancet-2025/deaths-by-sector-fuel`, `/data/sea-level-contribution/imbie-2026/greenland`) and the four that were over 2 MB (row above). | The first four indexed within one to three days, as the earlier batches. The other four are the test of the size bet. Not again before 2027-01-06 unless they change. | 2026-12-26 |
 
 ---
+
+## 2026-12-23 — Six data pages were larger than the 2 MB Googlebot reads, and four of them were not indexed; every page is now under it
+
+**Growth.** Twenty-one snapshots. Google (Search Console's clock, about two days behind): 251 impressions in the last 7
+days against 97 (+159%), 3 clicks against 1; 616 impressions and 6 clicks in 28 days. 2026-12-19 to 2026-12-22 read 70,
+47, 40 and 58, against 5 to 28 in the nine days before, so the rise has held four days. Bing: 400 impressions against
+1,006 and 4 clicks against 16, but it has reported nothing after 2026-12-20, so only four of the seven days count:
+2026-12-17 to 2026-12-20 read 400 against 487 for the same weekdays a week earlier (−18%). Every visitor (Web
+Analytics): 564 visits against 724 (−22%). Readers who allow analytics (GA4): 294 sessions against 436 (−33%), 67
+engaged against 129 (−48%), 5 engaged from organic search (16). Readers are down for a third run on both visitor
+sources, in the week before Christmas; no cause is claimed. ChatGPT referred 404 sessions in 28 days (200 engaged).
+Views opened beyond a chapter's first screen: 58 of 1,909 page views in 28 days, 0.04 per session.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics.
+- **Index coverage** (before today's requests): chapter 9/9, home 1/1, hub 2/2, feed 1/1, source 113/114, reference
+  3/6, dataset 207/220 (unknown 9, crawled-not-indexed 4). Dataset +6 and source +2 since yesterday are exactly
+  yesterday's eight requests.
+- **Sitemap:** last read 2026-12-20 22:19 UTC, not before our newest `<lastmod>` (2026-12-20): no resubmission due.
+- **Bing:** 670 pages in its index on 2026-12-22 (651 the day before), 2 crawl errors. Its page rows are source pages
+  above all: 1,595 of 1,795 impressions and 26 of 32 clicks; data pages 77 and 2.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 10,936 (+1%), bingbot 577 (+2%), ChatGPT-User 574 (+9%),
+  PerplexityBot 398 (+42%), Googlebot 395 (−5%), GPTBot 101, Applebot 88. Amazonbot (191), meta-externalagent (179),
+  DuckDuckBot (151), ClaudeBot (102), Claude-User (38), YandexBot (9) unverifiable, so not counted.
+
+**Audit.** 18 pass, 1 warning, 0 fail after the last deploy. The warning is the known retired
+`/data/heat/lancet-2025/heatwave-days-global` (404).
+
+**Bets reviewed.**
+- **Data page descriptions (2026-12-02, `f75a3aa`).** Predicted: clicks start on ten data pages ranked 1 to 5 with 20 to
+  82 impressions and none. Happened: they did not. Those ten fell from 411 impressions to 43 in 28 days
+  (`/data/ev/iea/sales-share` 82 to 16, `/data/land-use/faostat/share-of-land-area` 81 to 1), still with no click; all
+  data pages went from 791 impressions and 5 clicks to 286 and 2. On 2026-12-02 those pages' visible queries were
+  mostly API hosts and file names, so there may have been few readers to win. The description is not blamed for the
+  fall and gets no credit. **Keep** (it says what the data is), **closed without an effect.** The
+  snippets Google shows were not looked at.
+- **Request indexing, 2026-12-20 (9 pages).** All nine still "Submitted and indexed". **Closed.**
+
+**Read.**
+- **Page size is a cause nobody had looked at.** Request indexing failed yesterday and again today on
+  `/data/forcing/igcc-2025/erf-by-agent` ("Oops! Something went wrong"), while the next page was accepted a minute
+  later. That page was 7.2 MB of HTML. [Google's documentation](https://developers.google.com/search/docs/crawling-indexing/googlebot)
+  says Googlebot reads the first 2 MB of a page and ignores the rest. Six pages were over it; four are not indexed, and
+  the two that are were last crawled on 2026-10-25 and 2026-11-01. Below 2 MB, 334 of 347 are indexed. Six pages is a
+  small sample, so it is a bet, not a finding. After the fix, the same page was accepted.
+- **The weight was class names.** One collapsed table repeated about 120 bytes of styling per cell, in the markup and
+  again in the payload. On the largest page the sources and licence began 4.3 MB in.
+- **The UK footprint cluster is a ranking problem, not a title problem.** "average carbon footprint uk" sits at
+  position 97, and `/data/footprint/defra/per-capita` is already titled "UK carbon footprint per resident, average".
+
+**Changes.**
+- `79b6ccc` Source page descriptions are the source's own registry description, cut at a word boundary by the helper
+  the data pages use. 78 of 114 were cut before, often mid-word ("Licence, citati"). All 114 distinct.
+- `1de5812` The figure table's styles sit once on its body, and a data page's table holds at most 3,000 rows (was
+  5,000). Only `erf-by-agent` newly shows part of its rows (the latest 3,000 of 4,968, stated above the table; all are in
+  the CSV and JSON); the two daily series already did. Largest page 7.2 MB to 1.85 MB. check-build fails on any HTML
+  page over 2 MB. No link on the site points at a row that was dropped.
+- Typecheck, lint, 247 tests and the build passed for both; Deploy and CI succeeded for both. The table was read on
+  production after the deploy, analytics off, at desktop and 375 pixels: no sideways scroll, no console errors. It was
+  not read before the deploy, because the `web-static` preview needed a person's approval. No `<lastmod>` moved.
+
+**Search Console actions (Claude in Chrome, Browser 1, the only one connected, which had access).** Eight requests
+accepted ("added to a priority crawl queue"), listed in the Open bets table: four before the second deploy, and the
+four formerly oversized pages after it. `erf-by-agent` took three presses: an error before the fix, one press after it
+that closed with no message and left the page "not requested", then accepted. Stopped there. Tab closed.
+
+**Considered and not done.**
+- **Retitling `/data/footprint/defra/per-capita`:** see above; its title already matches the query, and titles come from
+  the pipeline. Dropped, not deferred.
+- **`/sources/wb-cckp` and `/data/farms/faostat-wcad/holdings`** (crawled, not indexed, 0.75 and 0.64 MB): size does
+  not explain them. No request.
+
+**Asks for the owner.** Unchanged: redirect retired vintages to their successors (the 2026-12-06 proposal); Bing
+Webmaster Tools' Search Performance by page for 2026-11-30 to 2026-12-03; allow the `web-static` launch configuration
+to start without a prompt.
+
+**Next.** On 2026-12-25 and 2026-12-26 review the two request batches. Still never seen by Google and not requested:
+`/data/emissions/gcp-2025/fossil-co2-cumulative-share`, `/data/ghg/climate-trace/five-activities-total`,
+`/data/future/wb-cckp/warming-countries`, `/data/action/ivanova-2020/options`. On 2027-01-03 the "On the dashboard" links;
+on 2027-01-06 the 2 MB bet.
 
 ## 2026-12-22 — Google's request quota was back two days after a full batch: eight more pages requested; no site change
 
