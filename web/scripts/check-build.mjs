@@ -11,7 +11,8 @@
 //  - any file from a no-derivatives or display-only indicator under out/ (those values are shown, never served)
 //  - a data file in out/ that doesn't match data/SHA256SUMS (proves sync-data copied exactly)
 //  - a published (redistributable) indicator that no dashboard view shows
-//  - any file over 20 MiB, or more than 15,000 files (Cloudflare Pages: 20,000 files, 25 MiB each)
+//  - any file over 20 MiB, or more than 15,000 files (Cloudflare Pages: 20,000 files, 25 MiB each), or an HTML page over the
+//    2 MB that Googlebot reads
 //  - a future-map value that differs from its published observation, a future map not served, a search place that
 //    opens no future view, a search index over 1 MiB, or map files whose licence forbids redistribution
 import { createHash } from "node:crypto";
@@ -23,6 +24,8 @@ const OUT = fileURLToPath(new URL("../out/", import.meta.url));
 const DATA = fileURLToPath(new URL("../../data/", import.meta.url));
 const CANONICAL_ORIGIN = "https://environmentdashboard.org";
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
+/** Googlebot reads the first 2 MB of a page and ignores the rest (developers.google.com, "What is Googlebot"). */
+const MAX_HTML_BYTES = 2_000_000;
 const MAX_FILES = 15_000;
 
 const errors = [];
@@ -48,6 +51,7 @@ if (files.length > MAX_FILES) fail(`out/ has ${files.length} files, over the ${M
 for (const f of files) {
   const size = statSync(f).size;
   if (size > MAX_FILE_BYTES) fail(`${rel(f)} is ${(size / 1048576).toFixed(1)} MiB, over the 20 MiB limit`);
+  if (f.endsWith(".html") && size > MAX_HTML_BYTES) fail(`${rel(f)} is ${(size / 1e6).toFixed(1)} MB of HTML, over the 2 MB Googlebot reads`);
 }
 
 // --- Data: exact copy of data/, nothing private --------------------------------------------

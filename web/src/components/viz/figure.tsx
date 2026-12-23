@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 
 /** `note` is shown above the table (e.g. that a very long series shows only its latest rows here). */
@@ -59,15 +59,15 @@ export function Figure({
                 ))}
               </TableRow>
             </TableHeader>
-            <TableBody>
+            {/* Rows can run to thousands, so their styles sit once on the body, not on every cell: repeated class names
+                made some pages larger than the 2 MB of a page Googlebot reads (check-build enforces that limit). */}
+            <TableBody className="num [&_td]:p-2 [&_td]:text-right [&_td]:align-middle [&_td]:whitespace-nowrap [&_td:first-child]:sticky [&_td:first-child]:left-0 [&_td:first-child]:bg-card [&_td:first-child]:text-left [&_tr]:border-b [&_tr]:transition-colors [&_tr:hover]:bg-muted/50">
               {table.rows.map((row, i) => (
-                <TableRow key={i}>
+                <tr key={i}>
                   {row.map((cell, j) => (
-                    <TableCell key={j} className={cn("num", j === 0 && "sticky left-0 bg-card", j > 0 && "text-right")}>
-                      {cell}
-                    </TableCell>
+                    <td key={j}>{cell}</td>
                   ))}
-                </TableRow>
+                </tr>
               ))}
             </TableBody>
           </Table>

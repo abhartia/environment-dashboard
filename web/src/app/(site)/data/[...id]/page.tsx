@@ -39,10 +39,11 @@ export async function generateMetadata({ params }: PageProps<"/data/[...id]">): 
 
 const MAX_SERIES = 5;
 /**
- * A page holds at most this many table rows (a daily series has tens of thousands, past the host's file-size limit).
+ * A page holds at most this many table rows: a daily series has tens of thousands, and Googlebot reads only the first
+ * 2 MB of a page, so a longer table pushes the sources, licence and citation below it out of Google's sight.
  * A longer table shows the latest rows and says so; every value is always in the CSV and JSON downloads.
  */
-const MAX_TABLE_ROWS = 5000;
+const MAX_TABLE_ROWS = 3000;
 
 /** The headline entity's series: one line per combination of dimension values (at most five). */
 function chartSeries(ind: Indicator): Series[] {
