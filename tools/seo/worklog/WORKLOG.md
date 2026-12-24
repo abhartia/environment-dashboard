@@ -46,9 +46,75 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 | 2026-12-22 | **Request indexing for 8 unindexed pages** (no site change): `/data/disasters/noaa-billions/us-cost`, `/data/extremes/igcc-2025/marine-heatwave-days`, `/sources/world-weather-attribution`, `/sources/iturbide-2020-ar6-regions`, `/data/air-pollution/lancet-2025/fossil-deaths`, `/data/smoke/lancet-2025/wildfire-deaths`, `/data/drought/lancet-2025/land-share`, `/data/rain/lancet-2025/extreme-events`. | Indexed within one to three days, as the earlier batches. (All 8 read indexed on 2026-12-23; the review checks they stay.) Not again before 2027-01-05 unless they change. | 2026-12-25 |
 | 2026-12-23 | **Source page descriptions from the source's own description** (`79b6ccc`), replacing "<publisher>: <title>. Licence, citation, files…" cut at 158 characters, often mid-word. All 114 source pages; titles unchanged. | Bing clicks per impression on source pages rise: 26 clicks on 1,595 impressions (1.6%) in the page rows of the 2026-12-23 snapshot. Bing recrawls slowly, so read only weeks after 2026-12-30. | 2027-01-20 |
 | 2026-12-23 | **Every page under the 2 MB Googlebot reads** (`1de5812`): six data pages were 2.0 to 7.2 MB; the largest is now 1.85 MB, and check-build enforces the limit. | The four of the six that were not indexed get indexed: `/data/forcing/igcc-2025/erf-by-agent` (unknown), `/data/lcoe/desnz-2025/new-plants-uk`, `/data/co2/bereiter-2015/800k`, `/data/ghg/climate-trace/by-subsector` (crawled, not indexed). If the last three are recrawled and still declined, size was not the reason. | 2027-01-06 |
-| 2026-12-23 | **Request indexing for 8 unindexed pages**: four never seen by Google (`/data/net-zero/nzt-2025/target-by-country`, `/data/net-zero/nzt-2025/countries-by-status`, `/data/air-pollution/lancet-2025/deaths-by-sector-fuel`, `/data/sea-level-contribution/imbie-2026/greenland`) and the four that were over 2 MB (row above). | The first four indexed within one to three days, as the earlier batches. The other four are the test of the size bet. Not again before 2027-01-06 unless they change. | 2026-12-26 |
+| 2026-12-23 | **Request indexing for 8 unindexed pages**: four never seen by Google (`/data/net-zero/nzt-2025/target-by-country`, `/data/net-zero/nzt-2025/countries-by-status`, `/data/air-pollution/lancet-2025/deaths-by-sector-fuel`, `/data/sea-level-contribution/imbie-2026/greenland`) and the four that were over 2 MB (row above). | The first four indexed within one to three days, as the earlier batches. The other four are the test of the size bet. (All 8 read indexed on 2026-12-24; the review checks they stay.) Not again before 2027-01-06 unless they change. | 2026-12-26 |
+| 2026-12-24 | **Request indexing for the last 4 data pages never seen by Google** (no site change): `/data/future/wb-cckp/warming-countries`, `/data/emissions/gcp-2025/fossil-co2-cumulative-share`, `/data/ghg/climate-trace/five-activities-total`, `/data/action/ivanova-2020/options`. | Indexed within one to three days, as the earlier batches. Not again before 2027-01-07 unless they change. | 2026-12-27 |
 
 ---
+
+## 2026-12-24 — All eight pages requested yesterday are indexed, the four formerly oversized ones included; a fifth oversized page was recrawled and dropped; no site change
+
+**Growth.** Twenty-two snapshots. Google (Search Console's clock, about two days behind): 307 impressions in the last 7
+days against 74 (+315%), 2 clicks against 1; 662 impressions and 6 clicks in 28 days. The last six days read 70, 47,
+40, 58, 50 and 30 (the last two still filling), against 5 to 28 a day in the nine before: the level has held, but it
+stepped up once and is not climbing. Bing: 513 impressions against 975 and 8 clicks against 16, but it has reported nothing after
+2026-12-22. On the five days it has, 2026-12-18 to 2026-12-22 read 513 against 651 for the same weekdays a week earlier
+(−21%), 8 clicks against 11. Every visitor (Web Analytics): 561 visits against 739 (−24%). Readers who allow analytics
+(GA4): 315 sessions against 396 (−20%), 63 engaged against 123 (−49%), 4 engaged from organic search (15). Readers are
+down for a fourth run on both visitor sources; it is Christmas week, but no cause is shown by the data. ChatGPT
+referred 409 sessions in 28 days (203 engaged). Views opened beyond a chapter's first screen: 66 of 1,962 page views in
+28 days, 0.04 per session (58 of 1,909 yesterday).
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics.
+- **Index coverage** (before today's requests): chapter 9/9, home 1/1, hub 2/2, feed 1/1, source 113/114, reference
+  3/6, dataset 214/220 (unknown 4, crawled-not-indexed 2). Dataset is +8 from yesterday's eight requests and −1 for
+  the page under Read.
+- **Sitemap:** last read 2026-12-20 22:19 UTC, not before our newest `<lastmod>` (2026-12-20): no resubmission due.
+- **Bing:** 689 pages in its index on 2026-12-23 (670 the day before), 3 crawl errors.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 10,002 (−17%), ChatGPT-User 677 (+37%), bingbot 540 (−15%),
+  PerplexityBot 443 (+57%), Googlebot 428 (+6%), GPTBot 99, Applebot 71. Amazonbot (221), meta-externalagent (191),
+  DuckDuckBot (188), Claude-User (44), ClaudeBot (16), YandexBot (12) unverifiable, so not counted.
+
+**Audit.** 17 pass, 2 warnings, 0 fail. The warnings: no local `web/out` to compare (nothing was built), and the known
+retired `/data/heat/lancet-2025/heatwave-days-global` (404).
+
+**Bets reviewed.** None due. Early readings, not verdicts:
+- **2026-12-22 requests:** all 8 still indexed.
+- **2026-12-23 requests:** all 8 indexed, crawled between 22:11 and 23:32 UTC the same night.
+- **The 2 MB bet:** its four pages are among those eight. That fits size being the reason, but does not prove it:
+  they were also requested, and nearly every page requested here gets indexed.
+
+**Read.**
+- **`/data/temp/c3s-climate-pulse/daily-1991-2020` left the index today.** It was one of the two oversized pages that
+  were indexed, on a crawl from 2026-10-25. Googlebot smartphone recrawled it on 2026-12-24 at 20:32 UTC, with the
+  page already at 1.85 MB (the largest on the site), and it now reads "Crawled - currently not indexed". The fetch
+  was successful, indexing is allowed, the sitemap and two referring pages are known. So being under 2 MB was not
+  enough for this page. The cause is not known. Its sibling
+  `/data/sst/c3s-climate-pulse/daily-60s-60n-1991-2020` is still indexed on a crawl from 2026-11-01, so its next
+  recrawl is the comparison to watch.
+- **Google's new impressions are concentrated.** Against the 2026-12-16 snapshot, `/sources/iucn-red-list-gbif` went
+  from 0 to 64 (position 3.4), `/sources/unep-egr-2025` 0 to 28, `/sources/faostat` 11 to 38,
+  `/data/ghg/faostat/by-sector` 0 to 25. None has a click. The three source pages are under the 2026-12-23 description bet.
+
+**Changes.** None to the site.
+
+**Search Console actions (Claude in Chrome, Browser 1, the only one connected, which had access).** Request indexing
+accepted ("added to a priority crawl queue") for the last four data pages Google had never seen, listed in the Open
+bets table. No quota refusal, on the third day running with accepted requests. Tab closed.
+
+**Considered and not done.**
+- **Request indexing for `daily-1991-2020`:** Google had read its current version two hours earlier, so there was
+  nothing new for it to see, and a request would hide whether it returns by itself.
+- **Making that page smaller again:** the 2 MB bet is open until 2027-01-06, and one page is no evidence for a new limit.
+- **`/status`, `/accessibility`, `/privacy`** (not indexed): they answer no climate question. No request.
+- **A full web build and tests:** no site or tool file changed.
+
+**Asks for the owner.** Unchanged: redirect retired vintages to their successors (the 2026-12-06 proposal); Bing
+Webmaster Tools' Search Performance by page for 2026-11-30 to 2026-12-03; allow the `web-static` launch configuration
+to start without a prompt.
+
+**Next.** On 2026-12-25 and 2026-12-26 review the two earlier request batches, on 2026-12-27 today's. Check whether
+`daily-1991-2020` came back and whether the sea surface sibling was recrawled. On 2027-01-03 the "On the dashboard"
+links; on 2027-01-06 the 2 MB bet.
 
 ## 2026-12-23 — Six data pages were larger than the 2 MB Googlebot reads, and four of them were not indexed; every page is now under it
 
