@@ -45,10 +45,76 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 | 2026-12-20 | **"On the dashboard" links on data pages** (`d4823f9`): each data page lists the shallowest view in each chapter (and the home page's future maps) whose node shows its indicator, by chapter name and breadcrumb. 209 of 220 data pages carry at least one. | Readers who land on a data page (1,018 of 1,746 GA4 page views in 28 days) go on into the story: `chapter-view` page views rise from 45 in 28 days (0.04 per session) and chapter page views from 108. Crawlers follow them: verified OAI-SearchBot and Googlebot fetches of chapters hold or rise. No title or description changed, so it does not compete with the 2026-12-23 description bet. | 2027-01-03 |
 | 2026-12-23 | **Source page descriptions from the source's own description** (`79b6ccc`), replacing "<publisher>: <title>. Licence, citation, files…" cut at 158 characters, often mid-word. All 114 source pages; titles unchanged. | Bing clicks per impression on source pages rise: 26 clicks on 1,595 impressions (1.6%) in the page rows of the 2026-12-23 snapshot. Bing recrawls slowly, so read only weeks after 2026-12-30. | 2027-01-20 |
 | 2026-12-23 | **Every page under the 2 MB Googlebot reads** (`1de5812`): six data pages were 2.0 to 7.2 MB; the largest is now 1.85 MB, and check-build enforces the limit. | The four of the six that were not indexed get indexed: `/data/forcing/igcc-2025/erf-by-agent` (unknown), `/data/lcoe/desnz-2025/new-plants-uk`, `/data/co2/bereiter-2015/800k`, `/data/ghg/climate-trace/by-subsector` (crawled, not indexed). If the last three are recrawled and still declined, size was not the reason. | 2027-01-06 |
-| 2026-12-23 | **Request indexing for 8 unindexed pages**: four never seen by Google (`/data/net-zero/nzt-2025/target-by-country`, `/data/net-zero/nzt-2025/countries-by-status`, `/data/air-pollution/lancet-2025/deaths-by-sector-fuel`, `/data/sea-level-contribution/imbie-2026/greenland`) and the four that were over 2 MB (row above). | The first four indexed within one to three days, as the earlier batches. The other four are the test of the size bet. (All 8 read indexed on 2026-12-24; the review checks they stay.) Not again before 2027-01-06 unless they change. | 2026-12-26 |
 | 2026-12-24 | **Request indexing for the last 4 data pages never seen by Google** (no site change): `/data/future/wb-cckp/warming-countries`, `/data/emissions/gcp-2025/fossil-co2-cumulative-share`, `/data/ghg/climate-trace/five-activities-total`, `/data/action/ivanova-2020/options`. | Indexed within one to three days, as the earlier batches. (All 4 read indexed on 2026-12-25; the review checks they stay.) Not again before 2027-01-07 unless they change. | 2026-12-27 |
 
 ---
+
+## 2026-12-26 — The 2026-12-23 requests all held, the four formerly oversized pages included; ChatGPT reads more pages for people while fewer click through; no site change
+
+**Growth.** Twenty-four snapshots. Google (Search Console's clock, about two days behind): 312 impressions in the last
+7 days against 129 (+142%), 1 click against 2; 718 impressions and 6 clicks in 28 days. 2026-12-19 to 2026-12-26 read
+70, 47, 40, 58, 50, 54, 41 and 22 (the last two still filling): the step up of 2026-12-19 holds and is not climbing.
+Bing: 513 impressions against 930 and 8 clicks against 10, but it has reported nothing after 2026-12-24. On the five
+days it has, 2026-12-20 to 2026-12-24 read 513 against 768 for the same weekdays a week earlier (−33%), 8 clicks against
+9. Every visitor (Web Analytics): 597 visits against 733 (−19%). Readers who allow analytics (GA4): 313 sessions
+against 410 (−24%), 60 engaged against 128 (−53%), 4 engaged from organic search (14). ChatGPT referred 415 sessions in
+28 days (205 engaged). Views opened beyond a chapter's first screen: 73 of 2,064 page views in 28 days, 0.05 per
+session (72 of 2,021 yesterday).
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics. Compared with
+2026-12-18 (there is no 2026-12-19 snapshot).
+- **Index coverage**, unchanged since yesterday: chapter 9/9, home 1/1, hub 2/2, feed 1/1, source 113/114, reference
+  3/6, dataset 218/220 (crawled-not-indexed 2, unknown 0).
+- **Sitemap:** last read 2026-12-25 13:35 UTC, after our newest `<lastmod>`: no resubmission due.
+- **Bing:** 709 pages in its index on 2026-12-25 (700 the day before), 2 crawl errors.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 10,327 (−14%), ChatGPT-User 794 (+46%), bingbot 690 (+10%),
+  Googlebot 439 (+16%), PerplexityBot 437 (+37%), Applebot 112, GPTBot 75. YandexBot (516), DuckDuckBot (242), Amazonbot
+  (232), meta-externalagent (197), Claude-User (69) unverifiable, so not counted.
+
+**Audit.** 17 pass, 2 warnings, 0 fail, unchanged: no local `web/out` to compare (nothing was built), and the known
+retired `/data/heat/lancet-2025/heatwave-days-global` (404).
+
+**Bets reviewed.**
+- **Request indexing, 2026-12-23 (8 pages).** Predicted: the four pages never seen by Google indexed within one to
+  three days; the four once over 2 MB are the test of the size bet. Happened: all 8 were indexed the next day and
+  still are. **Closed.** The size bet itself stays open to 2027-01-06: those four were both made smaller and
+  requested, so the result does not separate the two.
+
+Early reading, not a verdict: the 2026-12-24 batch, all 4 indexed.
+
+**Read.**
+- **ChatGPT is reading the site for more people and sending fewer.** GA4's AI assistant channel: 36 sessions in the last 7
+  days against 97 (15 engaged against 53), which is 38 of the 68 engaged sessions lost. Verified ChatGPT-User fetches rose
+  over the same days, from 73 on 2026-12-20 to 180 on 2026-12-25 (128 on 2026-12-26). Most fetched in 7 days:
+  `/sources/iea-gevo-2026` (40), `/` (38), `/data/sea-ice-extent/nsidc/arctic-september` (25), `/sources/un-wpp-2024`
+  (25). The site is being used as a source; the click is what fell. Christmas week, small counts, no cause shown.
+- **`/data/temp/c3s-climate-pulse/daily-1991-2020` is still out of the index**, on the same crawl of 2026-12-24. Its
+  sibling `/data/sst/c3s-climate-pulse/daily-60s-60n-1991-2020` is still indexed, on its crawl of 2026-11-01.
+- **Demand for a place is still too thin for place pages.** A pattern match on country names in Bing's query rows
+  finds 159 impressions and 3 clicks, and what it finds is mostly the UK government's conversion factors, Natural Earth's
+  country shapes and EDGAR's "all world countries" table by name. Only a handful ask about a place's own climate
+  numbers ("ember japan carbon intensity 2025", "south africas ghg per person 2026"). That does not choose 25 subjects.
+
+**Changes.** None to the site.
+
+**Search Console actions.** None: no Chrome browser was connected (the list was empty on two checks in this run), the
+second day running.
+
+**Considered and not done.**
+- **Request indexing for `/data/farms/faostat-wcad/holdings` and `/sources/wb-cckp`:** still the first two to send, for
+  the reasons in the 2026-12-25 entry. ChatGPT-User fetched `/sources/wb-cckp` 11 times this week, so it is a page
+  people's questions reach. Not sent, for want of Chrome.
+- **Place pages:** see Read.
+- **Any title, description or link change:** data and source pages are under open bets until 2027-01-03 and later.
+- **A web build and its tests:** no site file changed. The tools/seo tests pass (17).
+
+**Asks for the owner.** Again: have Chrome open with the Claude extension connected when this routine runs (two runs
+missed). Unchanged: redirect retired vintages to their successors (the 2026-12-06 proposal); Bing Webmaster Tools'
+Search Performance by page for 2026-11-30 to 2026-12-03; allow the `web-static` launch configuration to start without
+a prompt.
+
+**Next.** If Chrome is connected, request the two pages above. On 2026-12-27 review the 2026-12-24 batch. On 2027-01-03
+the "On the dashboard" links; on 2027-01-06 the 2 MB bet.
 
 ## 2026-12-25 — Every data page Google had never seen is now indexed; the fall in engaged readers is mostly fewer arrivals from ChatGPT; Chrome was not connected, so no requests
 
