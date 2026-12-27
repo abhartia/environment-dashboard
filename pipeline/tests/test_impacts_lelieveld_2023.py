@@ -60,8 +60,8 @@ def test_registry_entry_is_the_cc0_deposit_and_twins_the_lancet_estimate():
         lv.NO_FOSSIL.artifact_id: "https://edmond.mpg.de/api/access/datafile/236835",
     }
     # Twins both ways: shown side by side, never blended.
-    assert src.twins == ["lancet-countdown-2025"]
-    assert lv.SOURCE in reg.sources["lancet-countdown-2025"].twins
+    assert src.twins == ["lancet-countdown-2026"]
+    assert lv.SOURCE in reg.sources["lancet-countdown-2026"].twins
     # The credit names the deposit and the article it belongs to, as the repository's community norm asks.
     for credit in (src.obligations.attribution, src.obligations.attribution_modified or ""):
         assert "doi:10.17617/3.T7XAXH" in credit and "doi:10.1136/bmj-2023-077784" in credit

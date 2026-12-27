@@ -380,9 +380,9 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "f8644be74926c6205203e91349388e15a90a0d697804f93eea7f905b472396fc",
+      "export_sha256": "6a6ae31dc0404f2db201f4357f41ea79f663ef579ecc529afbd03f6e14e07dff",
       "geo_coverage": "global-only",
-      "id": "air-pollution.lancet-2025.deaths-by-sector-fuel",
+      "id": "air-pollution.lancet-2026.deaths-by-sector-fuel",
       "latest": {
         "age_bp": null,
         "dims": {
@@ -390,51 +390,58 @@
           "sector": "power-plants"
         },
         "entity": "WLD",
-        "period": "2022",
+        "period": "2023",
         "status": "final",
-        "value": 610189.0
+        "value": 796398.0
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
-        "description": "Deaths each year worldwide attributable to outdoor fine particles (PM2.5) from each emitting sector and fuel, 2007–2022, as modelled by the Lancet Countdown with IIASA's GAINS model (indicator 3.2.1). Deaths from burning coal, oil and gas are a harm of the burning itself, not of the warming.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+        "description": "Deaths each year worldwide attributable to outdoor fine particles (PM2.5) from each emitting sector and fuel, and from natural sources, 2001–2023, as modelled by the Lancet Countdown's 2026 report with IIASA's GAINS model (indicator 3.2.1). Deaths from burning coal, oil and gas are a harm of the burning itself, not of the warming.",
         "kind": "series",
         "licence": {
           "name": "CC BY-NC-SA 4.0",
           "spdx": "CC-BY-NC-SA-4.0",
           "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
         },
-        "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicator 1.2.3 is computed from ERA5 and contain modified Copernicus Climate Change Service information 2025; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. Indicator 1.2.2 is computed from the Standardised Precipitation-Evapotranspiration Index (SPEI, Consejo Superior de Investigaciones Científicas).",
+        "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5, 1.1.1 and 1.1.3 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
         "origins": [
-          {"acquisition": "automatic", "artifact_id": "air-pollution-deaths-3-2-1", "bytes": 223758, "citation_full": "Romanello M, Walawender M, Hsu S-C, et al. The 2025 report of the Lancet Countdown on health and climate change. Lancet 2025; published online Oct 29. https://doi.org/10.1016/S0140-6736(25)01919-1.", "date_accessed": "2026-10-12", "date_published": "2025-10-29", "doi": "10.1016/S0140-6736(25)01919-1", "etag": "\"36a0e-6425ae4c51e77\"", "last_modified": "Thu, 30 Oct 2025 07:06:52 GMT", "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/bde1cab1171764da6c8e631ae45e93a9b4f0460d68c6ad704eaca0dd1aa5cf7f.zst", "sha256": "bde1cab1171764da6c8e631ae45e93a9b4f0460d68c6ad704eaca0dd1aa5cf7f", "source_id": "lancet-countdown-2025", "title": "Lancet Countdown 2025: wildfire smoke, drought, extreme rain and deaths from air pollution", "url_download": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-3.2.1_Data-Download_2025-Lancet-Countdown-Report-1.xlsx", "url_main": "https://lancetcountdown.org/explore-our-data/", "version_producer": "2025 report", "wayback_url": "https://web.archive.org/web/20261012142827/https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-3.2.1_Data-Download_2025-Lancet-Countdown-Report-1.xlsx"}
+          {"acquisition": "manual", "artifact_id": "air-pollution-deaths-3-2-1", "bytes": 1488811, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-27", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": null, "sha256": "87918b5f0dbfdec5cea00cdce4c2899203dbbd948f8ac0eca181438b09a3b4d5", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s), work lost to heat and deaths from air pollution", "url_download": "https://data.lancetcountdown.org/downloads/2026/3.2.1/87918b5f0dbf/lancet-countdown-2026-3.2.1-sector-and-source.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
         ],
         "processing": [
           {
-            "description": "Read the sheet 'Global' of the indicator 3.2.1 (mortality from ambient air pollution by sector and fuel) workbook of the Lancet Countdown 2025 report, 2007–2022: for each year and each of the seven emitting sectors (power plants, industry, transport, households, waste, agriculture, other), the deaths attributable to PM2.5 from coal, liquids and gas, biomass and other sources, in deaths as the guidance sheet states.",
-            "inputs": ["bde1cab1171764da6c8e631ae45e93a9b4f0460d68c6ad704eaca0dd1aa5cf7f"],
+            "description": "Read the sheet 'Global' of the indicator 3.2.1 (mortality from ambient air pollution by sector and fuel) workbook of the Lancet Countdown 2026 report, 2001–2023: the deaths attributable to PM2.5 from coal, liquids and gas, biomass and other sources, for each of eight sectors (power plants, industry, transport, households, waste, agriculture, other and natural).",
+            "inputs": ["87918b5f0dbfdec5cea00cdce4c2899203dbbd948f8ac0eca181438b09a3b4d5"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
-            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "21be01f81a41d2383acc8da57fbee1333c4646840b27ad3ca38ceb7649ccd5fe"
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026_air.py",
+            "transform_sha256": "7221b3f142ff93a156fada7ac5f8e4610f44b0b12e35083ef011f3e5874bf658"
           },
           {
-            "description": "Published every sector and fuel as in the workbook, zeros included (the guidance sheet says a 0 is a value). Death rates, PM2.5 concentrations and the regional sheets are not published.",
-            "inputs": ["bde1cab1171764da6c8e631ae45e93a9b4f0460d68c6ad704eaca0dd1aa5cf7f"],
+            "description": "Published every sector and fuel as in the workbook, zeros included (the guidance sheet says a 0 is a value). Checked that all sectors but Natural add up to the key finding's 7.1 million deaths in 2023. PM2.5 concentrations are not published.",
+            "inputs": ["87918b5f0dbfdec5cea00cdce4c2899203dbbd948f8ac0eca181438b09a3b4d5"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
-            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "21be01f81a41d2383acc8da57fbee1333c4646840b27ad3ca38ceb7649ccd5fe"
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026_air.py",
+            "transform_sha256": "7221b3f142ff93a156fada7ac5f8e4610f44b0b12e35083ef011f3e5874bf658"
+          },
+          {
+            "description": "Not joined to the 2025 report's series, which ran 2007–2022: the years both cover are revised (2022: 2,522,076 deaths from fossil fuels in the 2025 workbook, 2,733,310 in this one).",
+            "inputs": ["87918b5f0dbfdec5cea00cdce4c2899203dbbd948f8ac0eca181438b09a3b4d5"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026_air.py",
+            "transform_sha256": "7221b3f142ff93a156fada7ac5f8e4610f44b0b12e35083ef011f3e5874bf658"
           }
         ],
         "published_value": null,
         "scope": {
           "baseline": null,
-          "basis": "Modelled premature deaths: emissions by sector and fuel in IIASA's GAINS model, atmospheric chemistry and dispersion at about 7–10 km (meteorology fixed at 2015), population from UN World Population Prospects 2017 and exposure–response functions from a meta-analysis of cohort studies. 'Other' is other human-caused sources, as the producer puts it. Energy use comes from IEA World Energy Balances 2024 as a model input; no IEA values are published. The producer notes the model and the shape of the exposure–response relationship are uncertain, and that the grid may miss strong local pollution.",
+          "basis": "Modelled premature deaths: emissions by sector and fuel in IIASA's GAINS model, atmospheric chemistry and dispersion at about 7–10 km (meteorology fixed at 2015), population from UN World Population Prospects 2024, exposure–response functions from a meta-analysis of cohort studies, and baseline deaths from WHO's Global Health Estimates 2021. Energy use comes from IEA World Energy Balances as a model input; no IEA values are published. The producer notes that the model and the shape of the exposure–response relationship are uncertain, and that the grid may miss strong local pollution.",
           "bunkers": null,
           "geography": "World",
           "gwp": null,
           "lulucf": null
         }
       },
-      "source_ids": ["lancet-countdown-2025"],
+      "source_ids": ["lancet-countdown-2026"],
       "time_basis": "calendar",
       "title": "Deaths from outdoor air pollution by sector and fuel, world",
       "unit": {
@@ -442,7 +449,90 @@
         "label": "deaths",
         "short": "deaths"
       },
-      "vintage": "2025 report"
+      "vintage": "2026 report"
+    },
+    {
+      "display": {
+        "decimals": 1
+      },
+      "downloadable": true,
+      "entities": ["AFG", "ALB", "ARM", "AUS", "AUT", "AZE", "BEL", "BGD", "BGR", "BIH", "BLR", "BRN", "BTN", "CAN", "CHE", "CHN", "CYP", "CZE", "DEU", "DNK", "ESP", "EST", "FIN", "FRA", "GBR", "GEO", "GRC", "HRV", "HUN", "IDN", "IND", "IRL", "IRN", "ISL", "ISR", "ITA", "JPN", "KAZ", "KGZ", "KHM", "KOR", "LAO", "LTU", "LUX", "LVA", "MDA", "MKD", "MLT", "MMR", "MNE", "MNG", "MYS", "NLD", "NOR", "NPL", "NZL", "PAK", "PHL", "POL", "PRK", "PRT", "RUS", "SAU", "SRB", "SVK", "SVN", "SWE", "THA", "TJK", "TKM", "TUR", "UKR", "USA", "UZB", "VNM", "WLD"],
+      "export_sha256": "2f335a5b8f5edf35be9009d7593d6723cabb891d9327ffcdf77d9266e40b0749",
+      "geo_coverage": "mixed",
+      "id": "air-pollution.lancet-2026.fossil-death-rate",
+      "latest": {
+        "age_bp": null,
+        "dims": {
+          "fuel": "total"
+        },
+        "entity": "WLD",
+        "period": "2023",
+        "status": "final",
+        "value": 34.49293897897521
+      },
+      "licence_class": "noncommercial",
+      "provenance": {
+        "attribution": "Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0. Changes: deaths from coal and from liquids and gas added over the emitting sectors, and divided by population.",
+        "description": "Deaths each year from breathing outdoor fine particles (PM2.5) from burning coal, oil and gas, for every 100,000 people, 2001–2023, in the world and in each of 75 countries and territories: a harm of the burning itself, not of the warming. Calculated from the Lancet Countdown's modelled deaths and populations (2026 report, indicator 3.2.1). The producer gives no values for other countries.",
+        "kind": "derived",
+        "licence": {
+          "name": "CC BY-NC-SA 4.0",
+          "spdx": "CC-BY-NC-SA-4.0",
+          "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+        },
+        "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5, 1.1.1 and 1.1.3 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
+        "origins": [
+          {"acquisition": "manual", "artifact_id": "air-pollution-deaths-3-2-1", "bytes": 1488811, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-27", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": null, "sha256": "87918b5f0dbfdec5cea00cdce4c2899203dbbd948f8ac0eca181438b09a3b4d5", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s), work lost to heat and deaths from air pollution", "url_download": "https://data.lancetcountdown.org/downloads/2026/3.2.1/87918b5f0dbf/lancet-countdown-2026-3.2.1-sector-and-source.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
+        ],
+        "processing": [
+          {
+            "description": "Read the sheet 'Countries' of the indicator 3.2.1 (mortality from ambient air pollution by sector and fuel) workbook of the Lancet Countdown 2026 report, 2001–2023: the deaths attributable to PM2.5 from coal, liquids and gas, biomass and other sources, for each of eight sectors (power plants, industry, transport, households, waste, agriculture, other and natural). 75 countries and territories by ISO3 code, each mapped to the site's entity of that code, and the world from the sheet 'Global'. Countries start in the first year the sheet gives them (China in 2010).",
+            "inputs": ["87918b5f0dbfdec5cea00cdce4c2899203dbbd948f8ac0eca181438b09a3b4d5"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026_air.py",
+            "transform_sha256": "7221b3f142ff93a156fada7ac5f8e4610f44b0b12e35083ef011f3e5874bf658"
+          },
+          {
+            "description": "Added the coal deaths of every sector, and separately their liquids-and-gas deaths, for each year (whole deaths, exact), and added the two for deaths from fossil fuels, as the report's key finding does. Biomass and other sources are left out.",
+            "inputs": ["87918b5f0dbfdec5cea00cdce4c2899203dbbd948f8ac0eca181438b09a3b4d5"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026_air.py",
+            "transform_sha256": "7221b3f142ff93a156fada7ac5f8e4610f44b0b12e35083ef011f3e5874bf658"
+          },
+          {
+            "description": "Divided by the sheet's own population of that place and year and multiplied by 100,000. Checked that every death rate the producer prints equals its deaths over its population.",
+            "inputs": ["87918b5f0dbfdec5cea00cdce4c2899203dbbd948f8ac0eca181438b09a3b4d5"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026_air.py",
+            "transform_sha256": "7221b3f142ff93a156fada7ac5f8e4610f44b0b12e35083ef011f3e5874bf658"
+          },
+          {
+            "description": "Hong Kong is not published: in every year the sheet also gives China, its rows repeat China's deaths to the last digit over Hong Kong's own population, an error in the producer's sheet. Afghanistan's 2001 is not published: it has no rows for power plants and industry.",
+            "inputs": ["87918b5f0dbfdec5cea00cdce4c2899203dbbd948f8ac0eca181438b09a3b4d5"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026_air.py",
+            "transform_sha256": "7221b3f142ff93a156fada7ac5f8e4610f44b0b12e35083ef011f3e5874bf658"
+          }
+        ],
+        "published_value": null,
+        "scope": {
+          "baseline": null,
+          "basis": "Modelled premature deaths: emissions by sector and fuel in IIASA's GAINS model, atmospheric chemistry and dispersion at about 7–10 km (meteorology fixed at 2015), population from UN World Population Prospects 2024, exposure–response functions from a meta-analysis of cohort studies, and baseline deaths from WHO's Global Health Estimates 2021. Energy use comes from IEA World Energy Balances as a model input; no IEA values are published. The producer notes that the model and the shape of the exposure–response relationship are uncertain, and that the grid may miss strong local pollution. Not adjusted for how old each country's population is.",
+          "bunkers": null,
+          "geography": "World, and the countries and territories the producer models one by one",
+          "gwp": null,
+          "lulucf": null
+        }
+      },
+      "source_ids": ["lancet-countdown-2026"],
+      "time_basis": "calendar",
+      "title": "Deaths from fossil-fuel air pollution per 100,000 people, world and by country",
+      "unit": {
+        "code": "deaths-per-100k",
+        "label": "deaths per 100,000 people",
+        "short": "deaths per 100,000 people"
+      },
+      "vintage": "2026 report"
     },
     {
       "display": {
@@ -450,60 +540,67 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "008846517d9c41193bc654059759ab65c788809fd5bf03d1457934d9521e996b",
+      "export_sha256": "9dba473edac635a6b3ac74f4385f173ee3a6e66720b2e6a72a03aff669ff82dd",
       "geo_coverage": "global-only",
-      "id": "air-pollution.lancet-2025.fossil-deaths",
+      "id": "air-pollution.lancet-2026.fossil-deaths",
       "latest": {
         "age_bp": null,
         "dims": {
           "fuel": "total"
         },
         "entity": "WLD",
-        "period": "2022",
+        "period": "2023",
         "status": "final",
-        "value": 2522076.0
+        "value": 2780402.0
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2025 report data: indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0. Changes: deaths from coal and from liquids and gas added over the seven emitting sectors, and the two fuels added together.",
-        "description": "Deaths each year worldwide from breathing outdoor fine particles (PM2.5) from burning coal, oil and gas, 2007–2022: a harm of the burning itself, not of the warming. Calculated by adding the Lancet Countdown's deaths from coal and from liquids and gas over all seven emitting sectors (indicator 3.2.1), modelled with IIASA's GAINS model.",
+        "attribution": "Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0. Changes: deaths from coal and from liquids and gas added over the emitting sectors, and the two fuels added together.",
+        "description": "Deaths each year worldwide from breathing outdoor fine particles (PM2.5) from burning coal, oil and gas, 2001–2023: a harm of the burning itself, not of the warming. Calculated by adding the Lancet Countdown's deaths from coal and from liquids and gas over all emitting sectors (2026 report, indicator 3.2.1), modelled with IIASA's GAINS model.",
         "kind": "derived",
         "licence": {
           "name": "CC BY-NC-SA 4.0",
           "spdx": "CC-BY-NC-SA-4.0",
           "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
         },
-        "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicator 1.2.3 is computed from ERA5 and contain modified Copernicus Climate Change Service information 2025; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. Indicator 1.2.2 is computed from the Standardised Precipitation-Evapotranspiration Index (SPEI, Consejo Superior de Investigaciones Científicas).",
+        "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5, 1.1.1 and 1.1.3 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
         "origins": [
-          {"acquisition": "automatic", "artifact_id": "air-pollution-deaths-3-2-1", "bytes": 223758, "citation_full": "Romanello M, Walawender M, Hsu S-C, et al. The 2025 report of the Lancet Countdown on health and climate change. Lancet 2025; published online Oct 29. https://doi.org/10.1016/S0140-6736(25)01919-1.", "date_accessed": "2026-10-12", "date_published": "2025-10-29", "doi": "10.1016/S0140-6736(25)01919-1", "etag": "\"36a0e-6425ae4c51e77\"", "last_modified": "Thu, 30 Oct 2025 07:06:52 GMT", "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/bde1cab1171764da6c8e631ae45e93a9b4f0460d68c6ad704eaca0dd1aa5cf7f.zst", "sha256": "bde1cab1171764da6c8e631ae45e93a9b4f0460d68c6ad704eaca0dd1aa5cf7f", "source_id": "lancet-countdown-2025", "title": "Lancet Countdown 2025: wildfire smoke, drought, extreme rain and deaths from air pollution", "url_download": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-3.2.1_Data-Download_2025-Lancet-Countdown-Report-1.xlsx", "url_main": "https://lancetcountdown.org/explore-our-data/", "version_producer": "2025 report", "wayback_url": "https://web.archive.org/web/20261012142827/https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-3.2.1_Data-Download_2025-Lancet-Countdown-Report-1.xlsx"}
+          {"acquisition": "manual", "artifact_id": "air-pollution-deaths-3-2-1", "bytes": 1488811, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-27", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": null, "sha256": "87918b5f0dbfdec5cea00cdce4c2899203dbbd948f8ac0eca181438b09a3b4d5", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s), work lost to heat and deaths from air pollution", "url_download": "https://data.lancetcountdown.org/downloads/2026/3.2.1/87918b5f0dbf/lancet-countdown-2026-3.2.1-sector-and-source.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
         ],
         "processing": [
           {
-            "description": "Read the sheet 'Global' of the indicator 3.2.1 (mortality from ambient air pollution by sector and fuel) workbook of the Lancet Countdown 2025 report, 2007–2022: for each year and each of the seven emitting sectors (power plants, industry, transport, households, waste, agriculture, other), the deaths attributable to PM2.5 from coal, liquids and gas, biomass and other sources, in deaths as the guidance sheet states.",
-            "inputs": ["bde1cab1171764da6c8e631ae45e93a9b4f0460d68c6ad704eaca0dd1aa5cf7f"],
+            "description": "Read the sheet 'Global' of the indicator 3.2.1 (mortality from ambient air pollution by sector and fuel) workbook of the Lancet Countdown 2026 report, 2001–2023: the deaths attributable to PM2.5 from coal, liquids and gas, biomass and other sources, for each of eight sectors (power plants, industry, transport, households, waste, agriculture, other and natural).",
+            "inputs": ["87918b5f0dbfdec5cea00cdce4c2899203dbbd948f8ac0eca181438b09a3b4d5"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
-            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "21be01f81a41d2383acc8da57fbee1333c4646840b27ad3ca38ceb7649ccd5fe"
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026_air.py",
+            "transform_sha256": "7221b3f142ff93a156fada7ac5f8e4610f44b0b12e35083ef011f3e5874bf658"
           },
           {
-            "description": "Added the coal deaths of the seven sectors, and separately their liquids-and-gas deaths, for each year (whole deaths, exact), and added the two for deaths from fossil fuels, as the report's key finding does. Biomass and other sources are left out.",
-            "inputs": ["bde1cab1171764da6c8e631ae45e93a9b4f0460d68c6ad704eaca0dd1aa5cf7f"],
+            "description": "Added the coal deaths of every sector, and separately their liquids-and-gas deaths, for each year (whole deaths, exact), and added the two for deaths from fossil fuels, as the report's key finding does. Biomass and other sources are left out.",
+            "inputs": ["87918b5f0dbfdec5cea00cdce4c2899203dbbd948f8ac0eca181438b09a3b4d5"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
-            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "21be01f81a41d2383acc8da57fbee1333c4646840b27ad3ca38ceb7649ccd5fe"
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026_air.py",
+            "transform_sha256": "7221b3f142ff93a156fada7ac5f8e4610f44b0b12e35083ef011f3e5874bf658"
+          },
+          {
+            "description": "Not joined to the 2025 report's series, which ran 2007–2022: the years both cover are revised (2022: 2,522,076 deaths from fossil fuels in the 2025 workbook, 2,733,310 in this one).",
+            "inputs": ["87918b5f0dbfdec5cea00cdce4c2899203dbbd948f8ac0eca181438b09a3b4d5"],
+            "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+            "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown_2026_air.py",
+            "transform_sha256": "7221b3f142ff93a156fada7ac5f8e4610f44b0b12e35083ef011f3e5874bf658"
           }
         ],
         "published_value": null,
         "scope": {
           "baseline": null,
-          "basis": "Modelled premature deaths: emissions by sector and fuel in IIASA's GAINS model, atmospheric chemistry and dispersion at about 7–10 km (meteorology fixed at 2015), population from UN World Population Prospects 2017 and exposure–response functions from a meta-analysis of cohort studies. 'Other' is other human-caused sources, as the producer puts it. Energy use comes from IEA World Energy Balances 2024 as a model input; no IEA values are published. The producer notes the model and the shape of the exposure–response relationship are uncertain, and that the grid may miss strong local pollution.",
+          "basis": "Modelled premature deaths: emissions by sector and fuel in IIASA's GAINS model, atmospheric chemistry and dispersion at about 7–10 km (meteorology fixed at 2015), population from UN World Population Prospects 2024, exposure–response functions from a meta-analysis of cohort studies, and baseline deaths from WHO's Global Health Estimates 2021. Energy use comes from IEA World Energy Balances as a model input; no IEA values are published. The producer notes that the model and the shape of the exposure–response relationship are uncertain, and that the grid may miss strong local pollution.",
           "bunkers": null,
           "geography": "World",
           "gwp": null,
           "lulucf": null
         }
       },
-      "source_ids": ["lancet-countdown-2025"],
+      "source_ids": ["lancet-countdown-2026"],
       "time_basis": "calendar",
       "title": "Deaths from fossil-fuel air pollution, world",
       "unit": {
@@ -511,7 +608,7 @@
         "label": "deaths",
         "short": "deaths"
       },
-      "vintage": "2025 report"
+      "vintage": "2026 report"
     },
     {
       "display": {
@@ -3289,7 +3386,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "3d04d7027852994d8b14bb03376755f5f7e9666fb2f1947d7fa45c92387b5bac",
+      "export_sha256": "3a778a4d66f2e9f3fd78116bf25264575d0ff8c6a92b3e677e017ef0f7845b85",
       "geo_coverage": "global-only",
       "id": "drought.lancet-2025.land-share",
       "latest": {
@@ -3304,7 +3401,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
         "description": "Percent of the world's land with at least one, three or six months of extreme meteorological drought in each year, 1951–2024, estimated by the Lancet Countdown (indicator 1.2.2) from a drought index (SPEI-6, against 1986–2005). The index weighs precipitation against the evaporative demand of the air, so warmer air itself pushes it towards drought. It is not drought caused by climate change, and it does not measure water or crop shortages or the people affected.",
         "kind": "series",
         "licence": {
@@ -3314,7 +3411,7 @@
         },
         "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicator 1.2.3 is computed from ERA5 and contain modified Copernicus Climate Change Service information 2025; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. Indicator 1.2.2 is computed from the Standardised Precipitation-Evapotranspiration Index (SPEI, Consejo Superior de Investigaciones Científicas).",
         "origins": [
-          {"acquisition": "automatic", "artifact_id": "drought-land-share-1-2-2", "bytes": 678499, "citation_full": "Romanello M, Walawender M, Hsu S-C, et al. The 2025 report of the Lancet Countdown on health and climate change. Lancet 2025; published online Oct 29. https://doi.org/10.1016/S0140-6736(25)01919-1.", "date_accessed": "2026-10-12", "date_published": "2025-10-29", "doi": "10.1016/S0140-6736(25)01919-1", "etag": "\"a5a63-64240eaee98cf\"", "last_modified": "Wed, 29 Oct 2025 00:07:27 GMT", "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/3e9f7cb9aebc8c867703ee672c99e692c0a830096b14b4a4272ab7f1e5817f42.zst", "sha256": "3e9f7cb9aebc8c867703ee672c99e692c0a830096b14b4a4272ab7f1e5817f42", "source_id": "lancet-countdown-2025", "title": "Lancet Countdown 2025: wildfire smoke, drought, extreme rain and deaths from air pollution", "url_download": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.2_Data-Download_2025-Lancet-Countdown-Report.xlsx", "url_main": "https://lancetcountdown.org/explore-our-data/", "version_producer": "2025 report", "wayback_url": "https://web.archive.org/web/20261025122449/https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.2_Data-Download_2025-Lancet-Countdown-Report.xlsx"}
+          {"acquisition": "automatic", "artifact_id": "drought-land-share-1-2-2", "bytes": 678499, "citation_full": "Romanello M, Walawender M, Hsu S-C, et al. The 2025 report of the Lancet Countdown on health and climate change. Lancet 2025; published online Oct 29. https://doi.org/10.1016/S0140-6736(25)01919-1.", "date_accessed": "2026-10-12", "date_published": "2025-10-29", "doi": "10.1016/S0140-6736(25)01919-1", "etag": "\"a5a63-64240eaee98cf\"", "last_modified": "Wed, 29 Oct 2025 00:07:27 GMT", "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/3e9f7cb9aebc8c867703ee672c99e692c0a830096b14b4a4272ab7f1e5817f42.zst", "sha256": "3e9f7cb9aebc8c867703ee672c99e692c0a830096b14b4a4272ab7f1e5817f42", "source_id": "lancet-countdown-2025", "title": "Lancet Countdown 2025: wildfire smoke, drought and extreme rain", "url_download": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.2_Data-Download_2025-Lancet-Countdown-Report.xlsx", "url_main": "https://lancetcountdown.org/explore-our-data/", "version_producer": "2025 report", "wayback_url": "https://web.archive.org/web/20261025122449/https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.2_Data-Download_2025-Lancet-Countdown-Report.xlsx"}
         ],
         "processing": [
           {
@@ -3322,14 +3419,14 @@
             "inputs": ["3e9f7cb9aebc8c867703ee672c99e692c0a830096b14b4a4272ab7f1e5817f42"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "21be01f81a41d2383acc8da57fbee1333c4646840b27ad3ca38ceb7649ccd5fe"
+            "transform_sha256": "177ef2153825650cca27e7276a5288d2aaf67c634f8d8b846eb85d620aec4eb4"
           },
           {
             "description": "Checked that every year has each duration once and that the share falls (or stays level) as the duration lengthens. The 12-month share is not published: it reads NA in 15 of the 74 years.",
             "inputs": ["3e9f7cb9aebc8c867703ee672c99e692c0a830096b14b4a4272ab7f1e5817f42"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "21be01f81a41d2383acc8da57fbee1333c4646840b27ad3ca38ceb7649ccd5fe"
+            "transform_sha256": "177ef2153825650cca27e7276a5288d2aaf67c634f8d8b846eb85d620aec4eb4"
           }
         ],
         "published_value": null,
@@ -13639,7 +13736,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "de7c9f15d3f8bc5a2e8952cb88ca0bebdbe5bfd9edd4f9ff31aaa8ec535ad420",
+      "export_sha256": "7f26bcbd068c7746ee8b228887e4d342d015e4fb70dae3e00ce43b84b5e824f8",
       "geo_coverage": "global-only",
       "id": "heat.lancet-2026.deaths-climate-share",
       "latest": {
@@ -13652,7 +13749,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
         "description": "The percent of heat-related deaths each year worldwide, 2006–2023, that the Lancet Countdown's 2026 report (indicator 1.1.5) attributes to human-caused climate change: its modelled deaths in the climate that happened, less those it models for a climate without the warming, over the first.",
         "kind": "series",
         "licence": {
@@ -13662,7 +13759,7 @@
         },
         "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5, 1.1.1 and 1.1.3 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
         "origins": [
-          {"acquisition": "automatic", "artifact_id": "heat-mortality-1-1-5", "bytes": 99631, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-11-29", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95.zst", "sha256": "6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s) and work lost to heat", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-mortality.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
+          {"acquisition": "automatic", "artifact_id": "heat-mortality-1-1-5", "bytes": 99631, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-11-29", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95.zst", "sha256": "6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s), work lost to heat and deaths from air pollution", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-mortality.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
         ],
         "processing": [
           {
@@ -13706,7 +13803,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "62852d950981ac1197ded43a86f59ee3870e7996bf20cfdcf8dc6e6e9960ac41",
+      "export_sha256": "6b13b41111e453286756a0f72028c07cde92283fe8ed99d3d5e3f80df4a5c14e",
       "geo_coverage": "global-only",
       "id": "heat.lancet-2026.deaths-global",
       "latest": {
@@ -13719,7 +13816,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
         "description": "Deaths attributable to heat each year worldwide, 2006–2023, as estimated by the Lancet Countdown's 2026 report (indicator 1.1.5). The numbers are modelled from temperature–mortality relationships, not counted, and count heat of any cause.",
         "kind": "series",
         "licence": {
@@ -13729,7 +13826,7 @@
         },
         "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5, 1.1.1 and 1.1.3 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
         "origins": [
-          {"acquisition": "automatic", "artifact_id": "heat-mortality-1-1-5", "bytes": 99631, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-11-29", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95.zst", "sha256": "6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s) and work lost to heat", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-mortality.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
+          {"acquisition": "automatic", "artifact_id": "heat-mortality-1-1-5", "bytes": 99631, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-11-29", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95.zst", "sha256": "6e5c7c0853fc1c81f4dbe418d719cb7c29ca2c2df266cadf09fb142f219c1d95", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s), work lost to heat and deaths from air pollution", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.5/6e5c7c0853fc/lancet-countdown-2026-1.1.5-heat-related-mortality.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
         ],
         "processing": [
           {
@@ -13780,7 +13877,7 @@
       },
       "downloadable": true,
       "entities": ["ABW", "AFG", "AGO", "AIA", "ALB", "AND", "ARE", "ARG", "ARM", "ASM", "ATG", "AUS", "AUT", "AZE", "BDI", "BEL", "BEN", "BFA", "BGD", "BGR", "BHR", "BHS", "BIH", "BLR", "BLZ", "BMU", "BOL", "BRA", "BRB", "BRN", "BTN", "BWA", "CAF", "CAN", "CHE", "CHL", "CHN", "CIV", "CMR", "COD", "COG", "COK", "COL", "COM", "CPV", "CRI", "CUB", "CUW", "CYM", "CYP", "CZE", "DEU", "DJI", "DMA", "DNK", "DOM", "DZA", "ECU", "EGY", "ERI", "ESP", "EST", "ETH", "FIN", "FJI", "FRA", "FSM", "GAB", "GBR", "GEO", "GHA", "GIN", "GLP", "GMB", "GNB", "GNQ", "GRC", "GRD", "GTM", "GUF", "GUM", "GUY", "HKG", "HND", "HRV", "HTI", "HUN", "IDN", "IND", "IRL", "IRN", "IRQ", "ISL", "ISR", "ITA", "JAM", "JOR", "JPN", "KAZ", "KEN", "KGZ", "KHM", "KIR", "KNA", "KOR", "KWT", "LAO", "LBN", "LBR", "LBY", "LCA", "LIE", "LKA", "LSO", "LTU", "LUX", "LVA", "MAC", "MAR", "MCO", "MDA", "MDG", "MDV", "MEX", "MHL", "MKD", "MLI", "MLT", "MMR", "MNE", "MNG", "MNP", "MOZ", "MRT", "MSR", "MTQ", "MUS", "MWI", "MYS", "NAM", "NCL", "NER", "NGA", "NIC", "NIU", "NLD", "NOR", "NPL", "NRU", "NZL", "OMN", "PAK", "PAN", "PCN", "PER", "PHL", "PLW", "PNG", "POL", "PRI", "PRK", "PRT", "PRY", "PSE", "PYF", "QAT", "ROU", "RUS", "RWA", "SAU", "SDN", "SEN", "SGP", "SLB", "SLE", "SLV", "SMR", "SOM", "SRB", "SSD", "STP", "SUR", "SVK", "SVN", "SWE", "SWZ", "SXM", "SYC", "SYR", "TCA", "TCD", "TGO", "THA", "TJK", "TKL", "TKM", "TLS", "TON", "TTO", "TUN", "TUR", "TUV", "TZA", "UGA", "UKR", "URY", "USA", "UZB", "VCT", "VEN", "VGB", "VIR", "VNM", "VUT", "WLD", "WLF", "WSM", "YEM", "ZAF", "ZMB", "ZWE"],
-      "export_sha256": "9f8f6007df0c6cd51754529dc54d9c4ab51e5f4b31a1ad721f3f665f165a7f0a",
+      "export_sha256": "95203b23fcc7ff1be412fc84a989661f7de9862b2fafaf3c4f66544e6b32b17f",
       "geo_coverage": "mixed",
       "id": "heat.lancet-2026.heatwave-days-countries",
       "latest": {
@@ -13795,7 +13892,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
         "description": "Heatwave days that people were exposed to on average each year, 2006–2025, in the world and in each of 220 countries and territories: as observed, as expected in a modelled climate without human-caused warming, and those attributable to climate change, from the Lancet Countdown's 2026 report (indicator 1.1.1). Estimates for smaller areas are more uncertain, as the producer notes.",
         "kind": "series",
         "licence": {
@@ -13805,7 +13902,7 @@
         },
         "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5, 1.1.1 and 1.1.3 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
         "origins": [
-          {"acquisition": "automatic", "artifact_id": "heatwave-days-1-1-1", "bytes": 310696, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-06", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819.zst", "sha256": "28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s) and work lost to heat", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": "https://web.archive.org/web/20261220165416/https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx"}
+          {"acquisition": "automatic", "artifact_id": "heatwave-days-1-1-1", "bytes": 310696, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-06", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819.zst", "sha256": "28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s), work lost to heat and deaths from air pollution", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": "https://web.archive.org/web/20261220165416/https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx"}
         ],
         "processing": [
           {
@@ -13863,7 +13960,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "98af67edd07cbc66202876301f1d3df318b5c4432d8c8e4636ec948828e5ec8b",
+      "export_sha256": "035595e8e6662fcc849086a972013f617b58d89b6c858ddef1f93fef28652d5e",
       "geo_coverage": "global-only",
       "id": "heat.lancet-2026.heatwave-days-global",
       "latest": {
@@ -13878,7 +13975,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
         "description": "Heatwave days that people were exposed to on average each year worldwide, 2006–2025: as observed, as expected in a modelled climate without human-caused warming, and those attributable to climate change, from the Lancet Countdown's 2026 report (indicator 1.1.1).",
         "kind": "series",
         "licence": {
@@ -13888,7 +13985,7 @@
         },
         "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5, 1.1.1 and 1.1.3 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
         "origins": [
-          {"acquisition": "automatic", "artifact_id": "heatwave-days-1-1-1", "bytes": 310696, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-06", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819.zst", "sha256": "28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s) and work lost to heat", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": "https://web.archive.org/web/20261220165416/https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx"}
+          {"acquisition": "automatic", "artifact_id": "heatwave-days-1-1-1", "bytes": 310696, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-06", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819.zst", "sha256": "28d3ac88b829f7d4f2ca1bc15d593c66cf6f7556c4fa7ae5da6dbb523ad5b819", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s), work lost to heat and deaths from air pollution", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": "https://web.archive.org/web/20261220165416/https://data.lancetcountdown.org/downloads/2026/1.1.1/28d3ac88b829/lancet-countdown-2026-1.1.1-heatwave-days.xlsx"}
         ],
         "processing": [
           {
@@ -13946,7 +14043,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "ce3d57d0d16ba0e5165d48e0ae8368774d733987e35dbf00d636e3711740a0e1",
+      "export_sha256": "dc2522b6deedaaa7a7da0a4f38f952bdc54bc214df45f12bc3d418d24916c677",
       "geo_coverage": "global-only",
       "id": "heat.lancet-2026.heatwave-days-vulnerable",
       "latest": {
@@ -13961,7 +14058,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
         "description": "Heatwave days that adults over 65 and infants under one year old were exposed to on average each year worldwide, 1980–2025, from the Lancet Countdown's 2026 report (indicator 1.1.1, vulnerable populations). These are heatwaves of any cause as observed in ERA5-Land; the days are not attributed to climate change.",
         "kind": "series",
         "licence": {
@@ -13971,7 +14068,7 @@
         },
         "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5, 1.1.1 and 1.1.3 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
         "origins": [
-          {"acquisition": "automatic", "artifact_id": "heatwave-vulnerable-1-1-1", "bytes": 1677075, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-13", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/52081113e976b2d3a7f660eefda189dc18a2cbcd9ab4b33ee0cc645f2197da94.zst", "sha256": "52081113e976b2d3a7f660eefda189dc18a2cbcd9ab4b33ee0cc645f2197da94", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s) and work lost to heat", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.1/52081113e976/lancet-countdown-2026-1.1.1-vulnerable-populations.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": "https://web.archive.org/web/20261220171943/https://data.lancetcountdown.org/downloads/2026/1.1.1/52081113e976/lancet-countdown-2026-1.1.1-vulnerable-populations.xlsx"}
+          {"acquisition": "automatic", "artifact_id": "heatwave-vulnerable-1-1-1", "bytes": 1677075, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-13", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/52081113e976b2d3a7f660eefda189dc18a2cbcd9ab4b33ee0cc645f2197da94.zst", "sha256": "52081113e976b2d3a7f660eefda189dc18a2cbcd9ab4b33ee0cc645f2197da94", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s), work lost to heat and deaths from air pollution", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.1/52081113e976/lancet-countdown-2026-1.1.1-vulnerable-populations.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": "https://web.archive.org/web/20261220171943/https://data.lancetcountdown.org/downloads/2026/1.1.1/52081113e976/lancet-countdown-2026-1.1.1-vulnerable-populations.xlsx"}
         ],
         "processing": [
           {
@@ -14022,7 +14119,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "ac079ec1ca97eb81155c0fd17c78db1c2a92a394bb1d18234a2f33107a3283be",
+      "export_sha256": "d8ad9f942092a2334533c98a7d43b3135abe9bbc564b2a52b2dac35d59dce962",
       "geo_coverage": "global-only",
       "id": "heat.lancet-2026.labour-hours-global",
       "latest": {
@@ -14037,7 +14134,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0. Changes: work hours lost converted from thousands of hours to billions of hours.",
+        "attribution": "Calculated by Environment Dashboard from Lancet Countdown on Health and Climate Change 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0. Changes: work hours lost converted from thousands of hours to billions of hours.",
         "description": "Working hours that heat stress could have cost each year worldwide, 1990–2025, in services, manufacturing, agriculture and construction, as estimated by the Lancet Countdown's 2026 report (indicator 1.1.3). Heat of any cause: the hours are not attributed to climate change.",
         "kind": "series",
         "licence": {
@@ -14047,7 +14144,7 @@
         },
         "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5, 1.1.1 and 1.1.3 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
         "origins": [
-          {"acquisition": "automatic", "artifact_id": "work-hours-lost-1-1-3", "bytes": 1267580, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-20", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/1f88e382720de6c99e6183c55bb600afc985fe9bf31c4ae530de251a11bd53b2.zst", "sha256": "1f88e382720de6c99e6183c55bb600afc985fe9bf31c4ae530de251a11bd53b2", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s) and work lost to heat", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.3/1f88e382720d/lancet-countdown-2026-1.1.3-working-hours-lost.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
+          {"acquisition": "automatic", "artifact_id": "work-hours-lost-1-1-3", "bytes": 1267580, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-20", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/1f88e382720de6c99e6183c55bb600afc985fe9bf31c4ae530de251a11bd53b2.zst", "sha256": "1f88e382720de6c99e6183c55bb600afc985fe9bf31c4ae530de251a11bd53b2", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s), work lost to heat and deaths from air pollution", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.3/1f88e382720d/lancet-countdown-2026-1.1.3-working-hours-lost.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
         ],
         "processing": [
           {
@@ -14105,7 +14202,7 @@
       },
       "downloadable": true,
       "entities": ["AFG", "AGO", "ALB", "ARE", "ARG", "ARM", "ASM", "AUS", "AUT", "AZE", "BDI", "BEL", "BEN", "BFA", "BGD", "BGR", "BHR", "BHS", "BIH", "BLR", "BLZ", "BOL", "BRA", "BRB", "BRN", "BTN", "BWA", "CAF", "CAN", "CHE", "CHL", "CHN", "CIV", "CMR", "COD", "COG", "COK", "COL", "COM", "CPV", "CRI", "CUB", "CYP", "CZE", "DEU", "DJI", "DNK", "DOM", "DZA", "ECU", "EGY", "ERI", "ESP", "EST", "ETH", "FIN", "FJI", "FRA", "FSM", "GAB", "GBR", "GEO", "GHA", "GIN", "GMB", "GNB", "GNQ", "GRC", "GRD", "GTM", "GUM", "GUY", "HKG", "HND", "HRV", "HTI", "HUN", "IDN", "IND", "IRL", "IRN", "IRQ", "ISR", "ITA", "JAM", "JOR", "JPN", "KAZ", "KEN", "KGZ", "KHM", "KIR", "KOR", "KWT", "LAO", "LBN", "LBR", "LBY", "LCA", "LKA", "LSO", "LTU", "LUX", "LVA", "MAC", "MAR", "MDA", "MDG", "MDV", "MEX", "MKD", "MLI", "MLT", "MMR", "MNE", "MNG", "MNP", "MOZ", "MRT", "MUS", "MWI", "MYS", "NAM", "NCL", "NER", "NGA", "NIC", "NIU", "NLD", "NOR", "NZL", "OMN", "PAK", "PAN", "PER", "PHL", "PLW", "PNG", "POL", "PRI", "PRK", "PRT", "PRY", "PSE", "PYF", "QAT", "ROU", "RUS", "RWA", "SAU", "SDN", "SEN", "SGP", "SLB", "SLE", "SLV", "SOM", "SRB", "SSD", "STP", "SUR", "SVK", "SVN", "SWE", "SWZ", "SYR", "TCD", "TGO", "THA", "TJK", "TKL", "TKM", "TLS", "TON", "TTO", "TUN", "TUR", "TUV", "TZA", "UGA", "UKR", "URY", "USA", "UZB", "VCT", "VEN", "VIR", "VNM", "VUT", "WLD", "WSM", "YEM", "ZAF", "ZMB", "ZWE"],
-      "export_sha256": "b9ad7cf2ede0ce9c949c7e193ea2f128d016fc6b23d63efc5cf228ef17ec2736",
+      "export_sha256": "893ffd43a7af4631a23fe4b7fad7521c12ee01ba58416a7fddcb71adbd049bc3",
       "geo_coverage": "mixed",
       "id": "heat.lancet-2026.labour-hours-per-worker",
       "latest": {
@@ -14118,7 +14215,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2026 report data: indicator 1.1.5 by J. Ballester, X. Basagaña, J. Ruiz-Cabrejos and A. Pershing; indicator 1.1.1 by A. J. Pershing and J. Giguere (attributable heatwave days) and by F. Tartarini and O. Jay (vulnerable populations); indicator 1.1.3 by C. Freyberg, B. Lemke and M. Otto; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2026, doi:10.1016/S0140-6736(26)01779-4. CC BY-NC-SA 4.0.",
         "description": "Working hours that heat stress could have cost each worker on average each year, 1990–2025, in the world and in each of 194 countries and territories, across services, manufacturing, agriculture and construction, as estimated by the Lancet Countdown's 2026 report (indicator 1.1.3). Heat of any cause: the hours are not attributed to climate change.",
         "kind": "series",
         "licence": {
@@ -14128,7 +14225,7 @@
         },
         "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicators 1.1.5, 1.1.1 and 1.1.3 are computed from ERA5 or ERA5-Land and contain modified Copernicus Climate Change Service information 2026; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.",
         "origins": [
-          {"acquisition": "automatic", "artifact_id": "work-hours-lost-1-1-3", "bytes": 1267580, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-20", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/1f88e382720de6c99e6183c55bb600afc985fe9bf31c4ae530de251a11bd53b2.zst", "sha256": "1f88e382720de6c99e6183c55bb600afc985fe9bf31c4ae530de251a11bd53b2", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s) and work lost to heat", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.3/1f88e382720d/lancet-countdown-2026-1.1.3-working-hours-lost.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
+          {"acquisition": "automatic", "artifact_id": "work-hours-lost-1-1-3", "bytes": 1267580, "citation_full": "Romanello M, Walawender M, Israelsson J et al. The 2026 report of the Lancet Countdown on health and climate change: A decade of escalating health harms and a decisive moment for all. The Lancet 2026; published online October 2026. https://doi.org/10.1016/S0140-6736(26)01779-4", "date_accessed": "2026-12-20", "date_published": "2026-10", "doi": "10.1016/S0140-6736(26)01779-4", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/1f88e382720de6c99e6183c55bb600afc985fe9bf31c4ae530de251a11bd53b2.zst", "sha256": "1f88e382720de6c99e6183c55bb600afc985fe9bf31c4ae530de251a11bd53b2", "source_id": "lancet-countdown-2026", "title": "Lancet Countdown 2026: heat-related deaths, heatwave days (including for infants and over-65s), work lost to heat and deaths from air pollution", "url_download": "https://data.lancetcountdown.org/downloads/2026/1.1.3/1f88e382720d/lancet-countdown-2026-1.1.3-working-hours-lost.xlsx", "url_main": "https://data.lancetcountdown.org/data-explorer/1.1.5-heat-related-mortality", "version_producer": "2026 report", "wayback_url": null}
         ],
         "processing": [
           {
@@ -16506,7 +16603,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "19e22b4cd9f73802b3cf2e288253b2760d903b3237078bf1b710f96f77775ad9",
+      "export_sha256": "6b577c482396ac82a89fe7ba5c4be284e30135a78b6476570faa83c712cbba04",
       "geo_coverage": "global-only",
       "id": "rain.lancet-2025.extreme-events",
       "latest": {
@@ -16519,7 +16616,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
         "description": "Average number of days a year on which daily precipitation at a place on land exceeded its local 1961–1990 99th percentile, for each year of 1961–1990 and 1995–2024, from the Lancet Countdown (indicator 1.2.3) using the ERA5-Land reanalysis. It counts days of heavy rainfall, not floods, and is not attributed to climate change. The workbook has no values for 1991–1994.",
         "kind": "series",
         "licence": {
@@ -16529,7 +16626,7 @@
         },
         "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicator 1.2.3 is computed from ERA5 and contain modified Copernicus Climate Change Service information 2025; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. Indicator 1.2.2 is computed from the Standardised Precipitation-Evapotranspiration Index (SPEI, Consejo Superior de Investigaciones Científicas).",
         "origins": [
-          {"acquisition": "automatic", "artifact_id": "extreme-precipitation-1-2-3", "bytes": 122480, "citation_full": "Romanello M, Walawender M, Hsu S-C, et al. The 2025 report of the Lancet Countdown on health and climate change. Lancet 2025; published online Oct 29. https://doi.org/10.1016/S0140-6736(25)01919-1.", "date_accessed": "2026-10-12", "date_published": "2025-10-29", "doi": "10.1016/S0140-6736(25)01919-1", "etag": "\"1de70-6425ae20b4e0e\"", "last_modified": "Thu, 30 Oct 2025 07:06:07 GMT", "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/279a4c3c331e29808fbadd715ab276ec9f7da624d2538e302b2444dc638e6f3b.zst", "sha256": "279a4c3c331e29808fbadd715ab276ec9f7da624d2538e302b2444dc638e6f3b", "source_id": "lancet-countdown-2025", "title": "Lancet Countdown 2025: wildfire smoke, drought, extreme rain and deaths from air pollution", "url_download": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.3_Data-Download_2025-Lancet-Countdown-Report-1.xlsx", "url_main": "https://lancetcountdown.org/explore-our-data/", "version_producer": "2025 report", "wayback_url": "https://web.archive.org/web/20261220165134/https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.3_Data-Download_2025-Lancet-Countdown-Report-1.xlsx"}
+          {"acquisition": "automatic", "artifact_id": "extreme-precipitation-1-2-3", "bytes": 122480, "citation_full": "Romanello M, Walawender M, Hsu S-C, et al. The 2025 report of the Lancet Countdown on health and climate change. Lancet 2025; published online Oct 29. https://doi.org/10.1016/S0140-6736(25)01919-1.", "date_accessed": "2026-10-12", "date_published": "2025-10-29", "doi": "10.1016/S0140-6736(25)01919-1", "etag": "\"1de70-6425ae20b4e0e\"", "last_modified": "Thu, 30 Oct 2025 07:06:07 GMT", "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/279a4c3c331e29808fbadd715ab276ec9f7da624d2538e302b2444dc638e6f3b.zst", "sha256": "279a4c3c331e29808fbadd715ab276ec9f7da624d2538e302b2444dc638e6f3b", "source_id": "lancet-countdown-2025", "title": "Lancet Countdown 2025: wildfire smoke, drought and extreme rain", "url_download": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.3_Data-Download_2025-Lancet-Countdown-Report-1.xlsx", "url_main": "https://lancetcountdown.org/explore-our-data/", "version_producer": "2025 report", "wayback_url": "https://web.archive.org/web/20261220165134/https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.3_Data-Download_2025-Lancet-Countdown-Report-1.xlsx"}
         ],
         "processing": [
           {
@@ -16537,14 +16634,14 @@
             "inputs": ["279a4c3c331e29808fbadd715ab276ec9f7da624d2538e302b2444dc638e6f3b"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "21be01f81a41d2383acc8da57fbee1333c4646840b27ad3ca38ceb7649ccd5fe"
+            "transform_sha256": "177ef2153825650cca27e7276a5288d2aaf67c634f8d8b846eb85d620aec4eb4"
           },
           {
             "description": "The workbook has no values for 1991–1994, and none are published. The sheet of land shares with more or fewer events is not published (irregular nine- or ten-year windows, values stored as fractions under a '%' heading).",
             "inputs": ["279a4c3c331e29808fbadd715ab276ec9f7da624d2538e302b2444dc638e6f3b"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "21be01f81a41d2383acc8da57fbee1333c4646840b27ad3ca38ceb7649ccd5fe"
+            "transform_sha256": "177ef2153825650cca27e7276a5288d2aaf67c634f8d8b846eb85d620aec4eb4"
           }
         ],
         "published_value": null,
@@ -17168,7 +17265,7 @@
       },
       "downloadable": true,
       "entities": ["WLD"],
-      "export_sha256": "b260b0979a5f219e0ae5f108b35ecd5e0442e86d3e5b920f307f9db647d866cd",
+      "export_sha256": "cf40af8be80d7a8db6099ced62e421f553e97084812d2ad684f25630f7e28614",
       "geo_coverage": "global-only",
       "id": "smoke.lancet-2025.wildfire-deaths",
       "latest": {
@@ -17181,7 +17278,7 @@
       },
       "licence_class": "noncommercial",
       "provenance": {
-        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich; indicator 3.2.1 by G. Kiesewetter and S. Zhang. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
+        "attribution": "Lancet Countdown on Health and Climate Change, 2025 report data: indicator 1.2.1 by R. Hänninen, M. Sofiev and R. Kouznetsov; indicator 1.2.2 by M. Romanello and M. Walawender; indicator 1.2.3 by K. Minor and N. Obradovich. Romanello et al., The Lancet, 2025, doi:10.1016/S0140-6736(25)01919-1. CC BY-NC-SA 4.0.",
         "description": "Deaths each year worldwide from breathing fine particles (PM2.5) in the smoke of fires, 2003–2024, as modelled by the Lancet Countdown (indicator 1.2.1). It counts all fire smoke: the share caused by climate change is not attributed.",
         "kind": "series",
         "licence": {
@@ -17191,7 +17288,7 @@
         },
         "notice": "Licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/): non-commercial use only, and anything built from these figures must be shared under the same licence. Indicator 1.2.3 is computed from ERA5 and contain modified Copernicus Climate Change Service information 2025; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. Indicator 1.2.2 is computed from the Standardised Precipitation-Evapotranspiration Index (SPEI, Consejo Superior de Investigaciones Científicas).",
         "origins": [
-          {"acquisition": "automatic", "artifact_id": "wildfire-smoke-deaths-1-2-1", "bytes": 294227, "citation_full": "Romanello M, Walawender M, Hsu S-C, et al. The 2025 report of the Lancet Countdown on health and climate change. Lancet 2025; published online Oct 29. https://doi.org/10.1016/S0140-6736(25)01919-1.", "date_accessed": "2026-10-12", "date_published": "2025-10-29", "doi": "10.1016/S0140-6736(25)01919-1", "etag": "\"47d53-6425ae1cf3f13\"", "last_modified": "Thu, 30 Oct 2025 07:06:03 GMT", "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/1cf07d2a285a07cea1b1bfc3d5545a99ba83dcbf362e50377a6a9f48e7d21e7d.zst", "sha256": "1cf07d2a285a07cea1b1bfc3d5545a99ba83dcbf362e50377a6a9f48e7d21e7d", "source_id": "lancet-countdown-2025", "title": "Lancet Countdown 2025: wildfire smoke, drought, extreme rain and deaths from air pollution", "url_download": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.1_Mortality_Data-Download_2025-Lancet-Countdown-Report-1.xlsx", "url_main": "https://lancetcountdown.org/explore-our-data/", "version_producer": "2025 report", "wayback_url": "https://web.archive.org/web/20261018131936/https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.1_Mortality_Data-Download_2025-Lancet-Countdown-Report-1.xlsx"}
+          {"acquisition": "automatic", "artifact_id": "wildfire-smoke-deaths-1-2-1", "bytes": 294227, "citation_full": "Romanello M, Walawender M, Hsu S-C, et al. The 2025 report of the Lancet Countdown on health and climate change. Lancet 2025; published online Oct 29. https://doi.org/10.1016/S0140-6736(25)01919-1.", "date_accessed": "2026-10-12", "date_published": "2025-10-29", "doi": "10.1016/S0140-6736(25)01919-1", "etag": "\"47d53-6425ae1cf3f13\"", "last_modified": "Thu, 30 Oct 2025 07:06:03 GMT", "licence": {"name": "CC BY-NC-SA 4.0", "spdx": "CC-BY-NC-SA-4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}, "producer": "Lancet Countdown on Health and Climate Change (led by University College London)", "r2_url": "https://files.environmentdashboard.org/raw/1cf07d2a285a07cea1b1bfc3d5545a99ba83dcbf362e50377a6a9f48e7d21e7d.zst", "sha256": "1cf07d2a285a07cea1b1bfc3d5545a99ba83dcbf362e50377a6a9f48e7d21e7d", "source_id": "lancet-countdown-2025", "title": "Lancet Countdown 2025: wildfire smoke, drought and extreme rain", "url_download": "https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.1_Mortality_Data-Download_2025-Lancet-Countdown-Report-1.xlsx", "url_main": "https://lancetcountdown.org/explore-our-data/", "version_producer": "2025 report", "wayback_url": "https://web.archive.org/web/20261018131936/https://lancetcountdown.org/wp-content/uploads/2025/10/Indicator-1.2.1_Mortality_Data-Download_2025-Lancet-Countdown-Report-1.xlsx"}
         ],
         "processing": [
           {
@@ -17199,7 +17296,7 @@
             "inputs": ["1cf07d2a285a07cea1b1bfc3d5545a99ba83dcbf362e50377a6a9f48e7d21e7d"],
             "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
             "script": "pipeline/src/envdash/transforms/impacts/lancet_countdown.py",
-            "transform_sha256": "21be01f81a41d2383acc8da57fbee1333c4646840b27ad3ca38ceb7649ccd5fe"
+            "transform_sha256": "177ef2153825650cca27e7276a5288d2aaf67c634f8d8b846eb85d620aec4eb4"
           }
         ],
         "published_value": null,

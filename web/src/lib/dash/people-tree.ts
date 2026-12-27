@@ -13,10 +13,10 @@ import { formatReadable } from "@/lib/format";
  * drought and what has been observed since the 1950s below it. Then what the changes do to people: heatwave days
  * caused by the warming (and for babies and people over 65), deaths from heat of any cause and work lost, children's
  * lifetimes, people forced from home by weather disasters, people living below high tide, early deaths from the smoke
- * of burning coal, oil and gas (with a second model's estimate beside it, never blended), and fires and their smoke.
- * Each says what its producer measured, and links back to the change it follows. Below the heatwave days, what they
- * mean where you live: each country's heatwave days caused by the warming, its work lost to heat and its people below
- * high tide (heat's country views open them). The Lancet Countdown's ids live only here, so a new report year changes
+ * of burning coal, oil and gas (with a second model's estimate beside it, never blended, and country by country), and
+ * fires and their smoke. Each says what its producer measured, and links back to the change it follows. Below the
+ * heatwave days, what they mean where you live: each country's heatwave days caused by the warming, its work lost to
+ * heat and its people below high tide (heat's country views open them). The Lancet Countdown's ids live only here, so a new report year changes
  * one file.
  */
 
@@ -40,8 +40,10 @@ const HEATWAVE_HERE = "heat.lancet-2026.heatwave-days-countries";
 const WORK_HERE = "heat.lancet-2026.labour-hours-per-worker";
 const BELOW_TIDE_HERE = "coastal.kulp-strauss-2019.below-high-tide-by-country";
 const BELOW_FLOOD_HERE = "coastal.kulp-strauss-2019.annual-flood-by-country";
-const FOSSIL_DEATHS = "air-pollution.lancet-2025.fossil-deaths";
-const BY_SECTOR = "air-pollution.lancet-2025.deaths-by-sector-fuel";
+const FOSSIL_DEATHS = "air-pollution.lancet-2026.fossil-deaths";
+const BY_SECTOR = "air-pollution.lancet-2026.deaths-by-sector-fuel";
+/** FOSSIL_DEATHS for every 100,000 people, in the world and in each country the Lancet Countdown models one by one. */
+const FOSSIL_RATE_HERE = "air-pollution.lancet-2026.fossil-death-rate";
 /** The twin of FOSSIL_DEATHS: Lelieveld and others' model (BMJ, 2023), fine particles and ozone, one year. */
 const FOSSIL_DEATHS_LELIEVELD = "air-pollution.lelieveld-2023.fossil-deaths";
 const FIRE_SMOKE = "smoke.lancet-2025.wildfire-deaths";
@@ -76,6 +78,7 @@ const RAIN_COLOUR = "#2166ac";
 const DRY = "#b8860b";
 const GREY = "#9aa0a6";
 const INK = "#1f1f1f";
+const OIL_GAS = "#8c510a";
 
 const SECTORS: { id: string; colour: string }[] = [
   { id: "agriculture", colour: "#1b7837" },
@@ -501,12 +504,12 @@ function smoke(): Built {
     headline: h,
     sentence: `in ${h.period}, from breathing the fine particles that burning coal, oil and gas puts into the air, modelled by the Lancet Countdown. A harm of the burning itself, not of the warming. The bands are the fuels.`,
     chart: area(
-      fuels.map((f, i) => ({ key: f.id, label: f.label, colour: i === 0 ? INK : "#8c510a", points: points(FOSSIL_DEATHS, "WLD", { fuel: f.id }), ...(i === 0 ? { drill: "smoke-power" } : {}) })),
+      fuels.map((f, i) => ({ key: f.id, label: f.label, colour: i === 0 ? INK : OIL_GAS, points: points(FOSSIL_DEATHS, "WLD", { fuel: f.id }), ...(i === 0 ? { drill: "smoke-power" } : {}) })),
       short,
       decimals,
       true,
     ),
-    drills: [{ label: "Coal power stations", to: "smoke-power" }, { label: "Another model", to: "smoke-models" }, crossTo("Which fuels we burn", "emissions:fuels")],
+    drills: [{ label: "Coal power stations", to: "smoke-power" }, { label: "Country by country", to: "smoke-countries" }, { label: "Another model", to: "smoke-models" }, crossTo("Which fuels we burn", "emissions:fuels")],
     credit: credit(FOSSIL_DEATHS),
     indicators: [FOSSIL_DEATHS],
   };
@@ -575,6 +578,62 @@ function smokePower(): Built {
     drills: [crossTo("Electricity from clean sources", "energy:root")],
     credit: credit(BY_SECTOR),
     indicators: [BY_SECTOR],
+  };
+}
+
+const ALL_FOSSIL = { fuel: "total" };
+
+/** Countries and territories with their own smoke view: every one the Lancet Countdown models one by one. */
+function smokePlaces(): string[] {
+  return entitiesWithData(FOSSIL_RATE_HERE, ALL_FOSSIL).filter(isPlace);
+}
+
+function smokeCountries(): Built {
+  const ind = indicator(FOSSIL_RATE_HERE);
+  const year = latestPeriod(FOSSIL_RATE_HERE);
+  const ranked = ranking(FOSSIL_RATE_HERE, year, ALL_FOSSIL);
+  const top = ranked.slice(0, TOP);
+  return {
+    id: "smoke-countries",
+    parent: "smoke",
+    crumb: "Country by country",
+    kicker: "Where the smoke of fuel takes the most lives per person",
+    headline: headline(FOSSIL_RATE_HERE, top[0].entity, ALL_FOSSIL, year),
+    sentence: `estimated in ${entityName(top[0].entity)} in ${year}, from burning coal, oil and gas, the most of the ${ranked.length} countries and territories the Lancet Countdown models one by one. It gives no values for the others. Select a country.`,
+    chart: bars(
+      top.map((r) => ({ key: r.entity, label: entityName(r.entity), value: r.value, colour: INK, drill: `smoke-in-${r.entity}` })),
+      ind.unit.short,
+      ind.display.decimals,
+      year,
+      `The ${top.length} largest of ${ranked.length} countries and territories: estimated early deaths in ${year} from the fine particles of burning coal, oil and gas, for every 100,000 people. Modelled, and not adjusted for how old each population is.`,
+    ),
+    drills: [crossTo("Which fuels we burn", "emissions:fuels")],
+    credit: credit(FOSSIL_RATE_HERE),
+    indicators: [FOSSIL_RATE_HERE],
+  };
+}
+
+function smokeHere(iso: string): Built {
+  const { short, decimals } = u(FOSSIL_RATE_HERE);
+  const name = entityName(iso);
+  const h = headline(FOSSIL_RATE_HERE, iso, ALL_FOSSIL, latestPeriod(FOSSIL_RATE_HERE));
+  const fuels = dimValues(FOSSIL_RATE_HERE, "fuel").filter((f) => f.id !== "total");
+  return {
+    id: `smoke-in-${iso}`,
+    parent: "smoke-countries",
+    crumb: name,
+    kicker: `Early deaths from the smoke of fuel in ${name}`,
+    headline: h,
+    sentence: `estimated in ${name} in ${h.period}, from breathing the fine particles that burning coal, oil and gas puts into the air, modelled by the Lancet Countdown. A harm of the burning itself, not of the warming. The bands are the fuels.`,
+    chart: area(
+      fuels.map((f, i) => ({ key: f.id, label: f.label, colour: i === 0 ? INK : OIL_GAS, points: points(FOSSIL_RATE_HERE, iso, { fuel: f.id }) })),
+      short,
+      decimals,
+      true,
+    ),
+    drills: [{ label: "Early deaths from this smoke, world", to: "smoke" }],
+    credit: credit(FOSSIL_RATE_HERE),
+    indicators: [FOSSIL_RATE_HERE],
   };
 }
 
@@ -687,6 +746,7 @@ const has = (id: string, iso: string, dims: Record<string, string> = {}) =>
   indicator(id).observations.some((o) => o.entity === iso && o.value !== null && Object.entries(dims).every(([k, v]) => o.dims[k] === v));
 const hasHeatwaves = (iso: string) => has(HEATWAVE_HERE, iso, ATTRIBUTABLE);
 const hasWork = (iso: string) => has(WORK_HERE, iso);
+const hasSmoke = (iso: string) => has(FOSSIL_RATE_HERE, iso, ALL_FOSSIL);
 const hasCoast = (iso: string) => has(BELOW_TIDE_HERE, iso) && has(BELOW_FLOOD_HERE, iso);
 
 /** Countries and territories with their own heatwave view: every one the Lancet Countdown gives. */
@@ -740,6 +800,7 @@ function heatwavesHere(iso: string): Built {
   const drills: Drill[] = [];
   if (hasWork(iso)) drills.push({ label: `Work lost to heat in ${name}`, to: `work-${iso}` });
   if (hasCoast(iso)) drills.push({ label: `People below high tide in ${name}`, to: `coast-${iso}` });
+  if (hasSmoke(iso)) drills.push({ label: `Deaths from the smoke of fuel in ${name}`, to: `smoke-in-${iso}` });
   drills.push({ label: "Heatwave days caused by the warming, world", to: "heatwaves" }, crossTo("Where it is warming", "heat:countries"));
   const what = `of heatwave per person in ${name} in ${year} that would not have happened without human-caused warming, by the Lancet Countdown's models.`;
   const gaps = [hasWork(iso) ? null : `No data for ${name} in the Lancet Countdown's work hours.`, hasCoast(iso) ? null : `No data for ${name} in Kulp and Strauss's coastal estimates.`];
@@ -906,6 +967,7 @@ const NODES: Record<string, () => Built> = {
   smoke,
   "smoke-power": smokePower,
   "smoke-models": smokeModels,
+  "smoke-countries": smokeCountries,
   fires,
   "fire-smoke": fireSmoke,
   "fires-continents": firesContinents,
@@ -920,16 +982,18 @@ function ids(): string[] {
     if (hasWork(iso)) out.push(`work-${iso}`);
     if (hasCoast(iso)) out.push(`coast-${iso}`);
   }
+  for (const iso of smokePlaces()) out.push(`smoke-in-${iso}`);
   return out;
 }
 
 function build(id: string): Built {
   const make = NODES[id];
   if (make) return make();
-  const m = id.match(/^(hw|work|coast)-([A-Z0-9_]+)$/);
+  const m = id.match(/^(hw|work|coast|smoke-in)-([A-Z0-9_]+)$/);
   if (m && m[1] === "hw") return heatwavesHere(m[2]);
   if (m && m[1] === "work") return workHere(m[2]);
   if (m && m[1] === "coast") return coastHere(m[2]);
+  if (m && m[1] === "smoke-in") return smokeHere(m[2]);
   throw new Error(`unknown people node ${id}`);
 }
 

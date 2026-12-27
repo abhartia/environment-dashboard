@@ -1,6 +1,5 @@
 """Lancet Countdown 2025 report, world values: deaths from wildfire smoke (1.2.1), the share of land in extreme drought
-(1.2.2), extreme precipitation events over land (1.2.3) and deaths from outdoor air pollution by sector and fuel
-(3.2.1).
+(1.2.2) and extreme precipitation events over land (1.2.3).
 
 Heat-related deaths (1.1.5) were read from this report until 2026-11-29. They now come from the 2026 report
 (lancet_countdown_2026.py, heat.lancet-2026.deaths-global). Its method changed: it covers 2006–2023 where the 2025
@@ -10,7 +9,8 @@ read from this report until 2026-12-06, for 2020–2024; the 2026 report gives 2
 days, another counterfactual), so they too moved to lancet_countdown_2026.py and the 2025 ones were retired. The
 heatwave days of infants and adults over 65 (1.1.1, vulnerable populations, 1980–2024) followed on 2026-12-13 (2026:
 1980–2025, heatwaves of 3 or more days). Potential work hours lost to heat (1.1.3, world by sector and per worker by
-country, 1990–2024) followed on 2026-12-20 (2026: 1990–2025, 194 countries, values from 2020 revised).
+country, 1990–2024) followed on 2026-12-20 (2026: 1990–2025, 194 countries, values from 2020 revised), and deaths from
+outdoor air pollution (3.2.1, 2007–2022) on 2026-12-27 (lancet_countdown_2026_air.py: 2001–2023, with countries).
 
 Inputs: the indicator workbooks of source lancet-countdown-2025. Each has a DATA GUIDANCE sheet (report, indicator,
 the report's key finding, column units, licence and suggested citation) and one sheet per geography; the Global sheet
@@ -23,14 +23,11 @@ citation printed in the workbook must equal the registry's citation text, and th
 read from it ("published online Oct 29").
 
 Units. Each value column's unit is read from the guidance sheet's column table and must be what this module assumes:
-Mortality (1.2.1) and the Deaths columns (3.2.1) deaths; the drought
-shares "%"; the 1.2.3 event count "Count". A changed unit, column header or sheet layout stops the build until a person
-re-reads the workbook.
+Mortality (1.2.1) deaths; the drought shares "%"; the 1.2.3 event count "Count". A changed unit, column header or
+sheet layout stops the build until a person re-reads the workbook.
 
 Values. Deaths, drought shares and event counts are published as in the Global sheets; no missing value is filled.
-The deaths from fossil fuels are the one sum: coal plus
-liquids and gas over the seven sectors of the 3.2.1 Global sheet, in whole deaths, as the report's own key finding
-adds them. Identities of the files are checked rather than assumed: the land share with at least one month of
+Identities of the files are checked rather than assumed: the land share with at least one month of
 extreme drought is never below the share with three months, nor that below six.
 
 Left out, with the reason. 1.2.2's 12-month drought share reads NA in 15 of its 74 years, so it is not published.
@@ -60,7 +57,6 @@ VINTAGE = f"{REPORT_YEAR} report"
 SMOKE = Input(SOURCE, "wildfire-smoke-deaths-1-2-1")
 DROUGHT = Input(SOURCE, "drought-land-share-1-2-2")
 RAIN = Input(SOURCE, "extreme-precipitation-1-2-3")
-AIR = Input(SOURCE, "air-pollution-deaths-3-2-1")
 
 REPORT = re.compile(r"The (\d{4}) report of the Lancet Countdown on health and climate change")
 CITATION = (
@@ -341,170 +337,6 @@ def _rain(files: dict[str, InputFile]) -> Result:
     )
 
 
-# --- 3.2.1 deaths from outdoor air pollution by sector and fuel ---------------------------------------------------
-
-AIR_SHEET = "Global"
-_FUEL_HEADS = ("Coal", "Liquids and Gas", "Biomass", "Other")
-AIR_HEADER = (
-    ("Year", "Sector", "Population", "Deaths", None, None, None, "Mortality Rate", None, None, None, "PM2.5")
-    + (None,) * 3,
-    (None, None, None) + _FUEL_HEADS * 3,
-)
-"""The Global sheet's two header rows: the fuel names sit in row 2 under the merged Deaths, Mortality Rate and PM2.5
-headings. Only the four Deaths columns are read."""
-# (dimension value, the Global sheet's Sector label)
-AIR_SECTORS = (
-    ("power-plants", "Power plants"),
-    ("industry", "Industry"),
-    ("transport", "Transport"),
-    ("households", "Households"),
-    ("waste", "Waste"),
-    ("agriculture", "Agriculture"),
-    ("other", "Other"),
-)
-# (dimension value, the Global sheet's fuel label, column index of its deaths)
-AIR_FUELS = (
-    ("coal", "Coal", 3),
-    ("liquids-gas", "Liquids and Gas", 4),
-    ("biomass", "Biomass", 5),
-    ("other", "Other", 6),
-)
-FOSSIL_FUELS = ("coal", "liquids-gas")
-# (dimension value, label) of the fossil-fuel deaths
-FOSSIL_DIMS = (
-    ("total", "Coal, liquids and gas"),
-    ("coal", "Coal"),
-    ("liquids-gas", "Liquids and Gas"),
-)
-AIR_URL = (
-    "https://lancetcountdown.org/wp-content/uploads/2025/10/"
-    "Indicator-3.2.1_Data-Download_2025-Lancet-Countdown-Report-1.xlsx"
-)
-AIR_KEY_FINDING = (
-    "Deaths attributable to ambient PM2.5 from fossil fuel combustion decreased by 5.8 % from 2.68 million in 2010 "
-    "to 2.52 million in 2022."
-)
-AIR_BASIS = (
-    "Modelled premature deaths: emissions by sector and fuel in IIASA's GAINS model, atmospheric chemistry and "
-    "dispersion at about 7–10 km (meteorology fixed at 2015), population from UN World Population Prospects 2017 and "
-    "exposure–response functions from a meta-analysis of cohort studies. 'Other' is other human-caused sources, as the "
-    "producer puts it. Energy use comes from IEA World Energy Balances 2024 as a model input; no IEA values are "
-    "published. The producer notes the model and the shape of the exposure–response relationship are uncertain, and "
-    "that the grid may miss strong local pollution."
-)
-
-
-def read_air(raw: bytes) -> tuple[list[int], dict[tuple[int, str], dict[str, int]], Guidance]:
-    """Years, and the deaths of each (year, sector dimension value) by fuel dimension value."""
-    wb = _open(raw)
-    g = read_guidance(wb)
-    _check_guidance(g, "3.2.1: Mortality from ambient air pollution by sector and fuel", {"Deaths": "deaths"}, "3.2.1")
-    if AIR_SHEET not in wb.sheetnames:
-        raise LancetFormatError(f"3.2.1: no sheet {AIR_SHEET!r} in {wb.sheetnames}")
-    rows = list(wb[AIR_SHEET].iter_rows(values_only=True))
-    if tuple(tuple(r) for r in rows[:2]) != AIR_HEADER:
-        raise LancetFormatError(f"3.2.1: {AIR_SHEET!r} header rows {rows[:2]} != expected {AIR_HEADER}")
-    sector_of = {label: s for s, label in AIR_SECTORS}
-    cells: dict[tuple[int, str], dict[str, int]] = {}
-    years: list[int] = []
-    for r in rows[2:]:
-        year, label = r[0], r[1]
-        if not isinstance(year, int) or isinstance(year, bool):
-            raise LancetFormatError(f"3.2.1: Year {year!r} is not a whole number")
-        if label not in sector_of:
-            raise LancetFormatError(f"3.2.1: {year} has Sector {label!r}, not one of {list(sector_of)}")
-        if (year, sector_of[label]) in cells:
-            raise LancetFormatError(f"3.2.1: {year} {label} appears twice")
-        deaths = {}
-        for fuel, fuel_label, col in AIR_FUELS:
-            v = r[col]
-            if not isinstance(v, int) or isinstance(v, bool):
-                raise LancetFormatError(f"3.2.1: {year} {label} {fuel_label} deaths {v!r} is not a whole number")
-            deaths[fuel] = v
-        cells[(year, sector_of[label])] = deaths
-        if not years or years[-1] != year:
-            years.append(year)
-    if years != sorted(set(years)):
-        raise LancetFormatError(f"3.2.1: {AIR_SHEET!r} years are not grouped and increasing")
-    for year in years:
-        missing = [s for s, _ in AIR_SECTORS if (year, s) not in cells]
-        if missing:
-            raise LancetFormatError(f"3.2.1: {year} has no row for {missing}")
-    return years, cells, g
-
-
-def parse_deaths_by_sector_fuel(raw: bytes) -> tuple[list[Observation], Guidance]:
-    years, cells, g = read_air(raw)
-    obs = [
-        Observation(
-            entity="WLD",
-            period=f"{year:04d}",
-            value=float(cells[(year, sector)][fuel]),
-            dims={"sector": sector, "fuel": fuel},
-        )
-        for sector, _ in AIR_SECTORS
-        for fuel, *_ in AIR_FUELS
-        for year in years
-    ]
-    return obs, g
-
-
-def parse_fossil_deaths(raw: bytes) -> tuple[list[Observation], Guidance]:
-    years, cells, g = read_air(raw)
-    by: dict[str, list[Observation]] = {d: [] for d, _ in FOSSIL_DIMS}
-    for year in years:
-        per_fuel = {f: sum(cells[(year, s)][f] for s, _ in AIR_SECTORS) for f in FOSSIL_FUELS}
-        per_fuel["total"] = sum(per_fuel[f] for f in FOSSIL_FUELS)
-        for d, _ in FOSSIL_DIMS:
-            by[d].append(Observation(entity="WLD", period=f"{year:04d}", value=float(per_fuel[d]), dims={"fuel": d}))
-    return [o for d, _ in FOSSIL_DIMS for o in by[d]], g
-
-
-def _air_step(g: Guidance, years: list[str]) -> str:
-    return (
-        f"Read the sheet {AIR_SHEET!r} of the indicator 3.2.1 (mortality from ambient air pollution by sector and "
-        f"fuel) workbook of the Lancet Countdown {g.report_year} report, {years[0]}–{years[-1]}: for each year and "
-        "each of the seven emitting sectors (power plants, industry, transport, households, waste, agriculture, "
-        "other), the deaths attributable to PM2.5 from coal, liquids and gas, biomass and other sources, in deaths as "
-        "the guidance sheet states."
-    )
-
-
-def _deaths_by_sector_fuel(files: dict[str, InputFile]) -> Result:
-    obs, g = parse_deaths_by_sector_fuel(files[AIR.key].path.read_bytes())
-    years = sorted({o.period for o in obs if o.period})
-    return Result(
-        observations=obs,
-        vintage=VINTAGE,
-        year=str(g.report_year),
-        date_published=g.published.isoformat(),
-        steps=[
-            _air_step(g, years),
-            "Published every sector and fuel as in the workbook, zeros included (the guidance sheet says a 0 is a "
-            "value). Death rates, PM2.5 concentrations and the regional sheets are not published.",
-        ],
-    )
-
-
-def _fossil_deaths(files: dict[str, InputFile]) -> Result:
-    obs, g = parse_fossil_deaths(files[AIR.key].path.read_bytes())
-    years = sorted({o.period for o in obs if o.period})
-    return Result(
-        observations=obs,
-        vintage=VINTAGE,
-        year=str(g.report_year),
-        date_published=g.published.isoformat(),
-        steps=[
-            _air_step(g, years),
-            "Added the coal deaths of the seven sectors, and separately their liquids-and-gas deaths, for each year "
-            "(whole deaths, exact), and added the two for deaths from fossil fuels, as the report's key finding "
-            "does. Biomass and other sources are left out.",
-        ],
-        changes="deaths from coal and from liquids and gas added over the seven emitting sectors, and the two "
-        "fuels added together.",
-    )
-
-
 # --- transforms ---------------------------------------------------------------------------------------------------
 
 
@@ -640,88 +472,6 @@ def transforms(paths: Paths) -> list[Transform]:
                     quote=RAIN_QUOTE,
                     url=RAIN_URL,
                 ),
-            ),
-        ),
-        Transform(
-            spec=Spec(
-                id="air-pollution.lancet-2025.deaths-by-sector-fuel",
-                title="Deaths from outdoor air pollution by sector and fuel, world",
-                description="Deaths each year worldwide attributable to outdoor fine particles (PM2.5) from each "
-                "emitting sector and fuel, 2007–2022, as modelled by the Lancet Countdown with IIASA's GAINS model "
-                "(indicator 3.2.1). Deaths from burning coal, oil and gas are a harm of the burning itself, not of "
-                "the warming.",
-                kind="series",
-                unit=Unit(code="deaths", label="deaths", short="deaths"),
-                display=Display(decimals=0),
-                dimensions=(
-                    Dimension(
-                        id="sector",
-                        label="Emitting sector",
-                        values=[DimensionValue(id=s, label=label) for s, label in AIR_SECTORS],
-                    ),
-                    Dimension(
-                        id="fuel",
-                        label="Fuel",
-                        values=[DimensionValue(id=f, label=label) for f, label, _ in AIR_FUELS],
-                    ),
-                ),
-                scope=Scope(
-                    geography="World",
-                    basis=AIR_BASIS,
-                ),
-                geo_coverage="global-only",
-                headline_entity="WLD",
-                headline_dims=(("sector", "power-plants"), ("fuel", "coal")),
-            ),
-            inputs=(AIR,),
-            run=_deaths_by_sector_fuel,
-            module_file=here,
-            validation=Validation(min_rows=7 * 4 * 16, value_range=(0.0, 5_000_000.0)),
-        ),
-        Transform(
-            spec=Spec(
-                id="air-pollution.lancet-2025.fossil-deaths",
-                title="Deaths from fossil-fuel air pollution, world",
-                description="Deaths each year worldwide from breathing outdoor fine particles (PM2.5) from burning "
-                "coal, oil and gas, 2007–2022: a harm of the burning itself, not of the warming. Calculated by "
-                "adding the Lancet Countdown's deaths from coal and from liquids and gas over all seven emitting "
-                "sectors (indicator 3.2.1), modelled with IIASA's GAINS model.",
-                kind="derived",
-                unit=Unit(code="deaths", label="deaths", short="deaths"),
-                display=Display(decimals=0),
-                dimensions=(
-                    Dimension(
-                        id="fuel",
-                        label="Fuel",
-                        values=[DimensionValue(id=f, label=label) for f, label in FOSSIL_DIMS],
-                    ),
-                ),
-                scope=Scope(
-                    geography="World",
-                    basis=AIR_BASIS,
-                ),
-                geo_coverage="global-only",
-                headline_entity="WLD",
-                headline_dims=(("fuel", "total"),),
-            ),
-            inputs=(AIR,),
-            run=_fossil_deaths,
-            module_file=here,
-            validation=Validation(min_rows=3 * 16, value_range=(0.0, 10_000_000.0)),
-            # Printed "2.68 million" and "2.52 million": written in deaths with their three significant digits, so the
-            # tolerance is half the last printed digit (±5,000).
-            checks=tuple(
-                PublisherCheck(
-                    source_id=SOURCE,
-                    vintage=VINTAGE,
-                    entity="WLD",
-                    period=period,
-                    stated=stated,
-                    quote=AIR_KEY_FINDING,
-                    url=AIR_URL,
-                    dims=(("fuel", "total"),),
-                )
-                for period, stated in (("2010", "2.68E6"), ("2022", "2.52E6"))
             ),
         ),
     ]

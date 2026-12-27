@@ -29,8 +29,6 @@ IDS = {
     "smoke.lancet-2025.wildfire-deaths",
     "drought.lancet-2025.land-share",
     "rain.lancet-2025.extreme-events",
-    "air-pollution.lancet-2025.deaths-by-sector-fuel",
-    "air-pollution.lancet-2025.fossil-deaths",
 }
 
 
@@ -94,29 +92,21 @@ def test_publisher_checks_of_the_new_workbooks():
     paths = Paths.default()
     ts = {t.spec.id: t for t in lc.transforms(paths)}
     url = {a.id: str(a.url) for a in load_registry(paths).sources[SOURCE].artifacts}
-    got = {
-        (i, c.period, c.stated, c.tolerance, dict(c.dims).get("months") or dict(c.dims).get("fuel"))
-        for i, t in ts.items()
-        for c in t.checks
-    }
-    # Each stated value is written with exactly the digits the producer printed ("154,000", "2.68 million",
-    # "60.7%", "five"), so each tolerance is half its last printed digit.
+    got = {(i, c.period, c.stated, c.tolerance, dict(c.dims).get("months")) for i, t in ts.items() for c in t.checks}
+    # Each stated value is written with exactly the digits the producer printed ("154,000", "60.7%",
+    # "five"), so each tolerance is half its last printed digit.
     assert got == {
         ("smoke.lancet-2025.wildfire-deaths", "2024", "154E3", 500.0, None),
         ("drought.lancet-2025.land-share", "2024", "60.7", 0.05, "1m"),
         ("rain.lancet-2025.extreme-events", "2024", "5", 0.5, None),
-        ("air-pollution.lancet-2025.fossil-deaths", "2010", "2.68E6", 5000.0, "total"),
-        ("air-pollution.lancet-2025.fossil-deaths", "2022", "2.52E6", 5000.0, "total"),
     }
     for i, inp in (
         ("smoke.lancet-2025.wildfire-deaths", lc.SMOKE),
         ("drought.lancet-2025.land-share", lc.DROUGHT),
         ("rain.lancet-2025.extreme-events", lc.RAIN),
-        ("air-pollution.lancet-2025.fossil-deaths", lc.AIR),
     ):
         assert ts[i].inputs == (inp,)
         assert all(c.vintage == lc.VINTAGE and c.url == url[inp.artifact_id] for c in ts[i].checks)
-    assert "2.68 million in 2010" in lc.AIR_KEY_FINDING and "2.52 million in 2022" in lc.AIR_KEY_FINDING
     assert "record-high 154,000 in 2024" in lc.SMOKE_KEY_FINDING
     assert "record-breaking 60.7% in 2024" in lc.DROUGHT_KEY_FINDING
     assert lc.RAIN_QUOTE.startswith("in 2024 ") and lc.RAIN_QUOTE.endswith("record high of five")
@@ -124,37 +114,17 @@ def test_publisher_checks_of_the_new_workbooks():
 
 def test_declared_constants_of_the_new_workbooks():
     ts = {t.spec.id: t for t in lc.transforms(Paths.default())}
-    # The fossil-fuel deaths are the one calculated indicator; everything else is copied.
-    assert {i for i, t in ts.items() if t.spec.kind == "derived"} == {"air-pollution.lancet-2025.fossil-deaths"}
-    # Dimension labels are the producer's own (the Global sheet's Sector values and fuel headings).
-    assert [label for _, label in lc.AIR_SECTORS] == [
-        "Power plants",
-        "Industry",
-        "Transport",
-        "Households",
-        "Waste",
-        "Agriculture",
-        "Other",
-    ]
-    assert tuple(label for _, label, _ in lc.AIR_FUELS) == lc.AIR_HEADER[1][3:7]
-    assert [lc.AIR_HEADER[0][col] for *_, col in lc.AIR_FUELS] == ["Deaths", None, None, None]
-    assert set(lc.FOSSIL_FUELS) <= {f for f, *_ in lc.AIR_FUELS}
-    assert [d for d, _ in lc.FOSSIL_DIMS] == ["total", *lc.FOSSIL_FUELS]
+    # Nothing is calculated: every value is copied.
+    assert {t.spec.kind for t in ts.values()} == {"series"}
     # 1.2.2: the 12-month share is never published; 1.2.3: no row is expected for 1991-1994.
     assert [k for k, *_ in lc.DURATIONS] == ["1m", "3m", "6m"] and lc.LEFT_OUT_DURATION == "12m"
     assert lc.RAIN_PERIODS == ((1961, 1990), (1995, 2024))
-    headlines = {i: dict(t.spec.headline_dims) for i, t in ts.items()}
-    assert headlines["air-pollution.lancet-2025.deaths-by-sector-fuel"] == {"sector": "power-plants", "fuel": "coal"}
-    assert headlines["air-pollution.lancet-2025.fossil-deaths"] == {"fuel": "total"}
     # The wording claims only what the producer measured.
     d = {i: t.spec.description for i, t in ts.items()}
     assert "not attributed" in d["smoke.lancet-2025.wildfire-deaths"]
     assert "not drought caused by climate change" in d["drought.lancet-2025.land-share"]
     assert "warmer air itself pushes it towards drought" in d["drought.lancet-2025.land-share"]
     assert "not floods" in d["rain.lancet-2025.extreme-events"]
-    for i in ("air-pollution.lancet-2025.deaths-by-sector-fuel", "air-pollution.lancet-2025.fossil-deaths"):
-        assert "a harm of the burning itself, not of the warming" in d[i]
-        assert "modelled" in d[i]
     # The notice names ERA5 only for the indicators computed from it, and credits SPEI for 1.2.2.
     notice = load_registry(Paths.default()).sources[SOURCE].obligations.notice or ""
     assert "Indicator 1.2.3 is computed from ERA5" in notice
@@ -221,42 +191,6 @@ def test_extreme_rain_events_and_the_key_finding():
     assert lc.RAIN_QUOTE in g.key_finding
     assert by["2024"] == max(by.values())  # "record high"
     assert _round(by["2024"], "1") == Decimal("5")  # "of five"
-
-
-@pytest.mark.snapshot
-def test_air_pollution_deaths_and_the_key_finding():
-    raw = _current_bytes(SOURCE, lc.AIR.artifact_id)
-    cells, g = lc.parse_deaths_by_sector_fuel(raw)
-    assert g.report_year == 2025 and len(cells) == 7 * 4 * 16
-    by = {(o.dims["sector"], o.dims["fuel"], o.period): o.value for o in cells}
-    assert {p for *_, p in by} == {str(y) for y in range(2007, 2023)}
-    assert by[("power-plants", "coal", "2022")] == 610189
-    assert by[("transport", "liquids-gas", "2022")] == 1197085
-    assert by[("households", "biomass", "2007")] == 865450
-    assert by[("transport", "coal", "2022")] == 0  # a value, per the guidance sheet
-
-    fossil, g2 = lc.parse_fossil_deaths(raw)
-    assert g2 == g and len(fossil) == 3 * 16
-    f = {(o.dims["fuel"], o.period): o.value for o in fossil}
-    for year in range(2007, 2023):
-        y = str(year)
-        for fuel in lc.FOSSIL_FUELS:
-            assert f[(fuel, y)] == sum(by[(s, fuel, y)] for s, _ in lc.AIR_SECTORS)
-        assert f[("total", y)] == f[("coal", y)] + f[("liquids-gas", y)]
-    assert g.key_finding == lc.AIR_KEY_FINDING
-    assert (f[("total", "2010")], f[("total", "2022")]) == (2677081, 2522076)
-    assert _round(Decimal(int(f[("total", "2010")])), "1E4") == Decimal("2.68E6")
-    assert _round(Decimal(int(f[("total", "2022")])), "1E4") == Decimal("2.52E6")
-    change = (Decimal(int(f[("total", "2022")])) / Decimal(int(f[("total", "2010")])) - 1) * 100
-    assert _round(change, "0.1") == Decimal("-5.8")  # "decreased by 5.8 %"
-
-
-@pytest.mark.snapshot
-def test_changed_air_pollution_sector_is_refused():
-    raw = _current_bytes(SOURCE, lc.AIR.artifact_id)
-    edited = _with_cell(raw, lc.AIR_SHEET, (2022, "Power plants"), 1, "Power stations")
-    with pytest.raises(lc.LancetFormatError, match="Power stations"):
-        lc.parse_deaths_by_sector_fuel(edited)
 
 
 @pytest.mark.snapshot

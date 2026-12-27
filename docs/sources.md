@@ -327,6 +327,28 @@ the same day; see "what the changes mean where you live").
   be said of it, and of nothing else in 1.1.5. The publisher check is the key finding's "71.5% attributed to climate
   change" in 2023. The deaths themselves still count heat of any cause.
 
+## Decision on deaths from outdoor air pollution, Lancet Countdown 2026 (2026-12-27)
+
+- **3.2.1 moves to `lancet-countdown-2026`.** The file is
+  `downloads/2026/3.2.1/87918b5f0dbf/lancet-countdown-2026-3.2.1-sector-and-source.xlsx` (1,488,811 bytes, sha256
+  87918b5f…b4d5), linked from the data explorer. Its guidance sheet repeats CC BY-NC-SA 4.0. Its inputs still include
+  IEA World Energy Balances, on the reading recorded on 2026-10-12: they feed IIASA's GAINS model, and the workbook
+  publishes only modelled deaths, rates and PM2.5.
+- **The 2025 series was retired, not joined.** The new file runs 2001–2023 (2025: 2007–2022) with new
+  concentration-response functions and WHO Global Health Estimates 2021 as baseline deaths, and the years both cover
+  are revised (2022: 2,733,310 deaths from fossil fuels, against 2,522,076). `air-pollution.lancet-2026.fossil-deaths`
+  and `…deaths-by-sector-fuel` replace the 2025 ids on `/people?v=smoke`, `smoke-power` and `smoke-models`.
+- **Country rates are calculated inside the one file.** `air-pollution.lancet-2026.fossil-death-rate` is a country's
+  coal and liquids-and-gas deaths over the sheet's own population, per 100,000 people. A rate, because a country's
+  total mostly measures its size. It is not adjusted for age, and the views say so. The producer covers 76 places, none
+  in Africa or Latin America, and says "Not all countries are covered at country level".
+- **Two producer errors are left out and declared in the transform.** Hong Kong's rows repeat China's deaths to the last
+  digit over Hong Kong's own population (more than 10,000 deaths per 100,000 people), in every year both have.
+  Afghanistan's 2001 has no power plant or industry rows. If either is corrected, the build stops for a person to read.
+- **Checks.** Both numbers of the key finding hold: 2.78 million deaths from fossil fuels in 2023 (publisher check),
+  and 7.1 million from all human-caused sources (every sector but Natural; not published). Every printed death rate
+  equals deaths over population.
+
 ## Decision on a second estimate of deaths from fossil-fuel air pollution: Lelieveld et al. 2023 (2026-10-12)
 
 Evidence: docs/research/sources-consequences-2026-10-11.json (research[5] candidate 1 and verification[5] verdict 1).
