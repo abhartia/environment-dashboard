@@ -592,7 +592,8 @@ function smokeCountries(): Built {
   const ind = indicator(FOSSIL_RATE_HERE);
   const year = latestPeriod(FOSSIL_RATE_HERE);
   const ranked = ranking(FOSSIL_RATE_HERE, year, ALL_FOSSIL);
-  const top = ranked.slice(0, TOP);
+  // Ten, not TOP: this ranking holds names that take two lines on a phone, and fifteen rows there overlap.
+  const top = ranked.slice(0, 10);
   return {
     id: "smoke-countries",
     parent: "smoke",

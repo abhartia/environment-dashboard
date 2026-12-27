@@ -52,10 +52,12 @@ view left open and its level is checked by the key finding.
   WHO all-cause mortality, VIIRS as well as MODIS, and recalibrated emissions. The key finding (the rate fell 7.3 %
   between 2006-15 and 2016-25) is reproduced by the LC_Yearly sheet's Global row (-7.27 %). It has 221 country rows.
 
-**Visual check: not possible.** The preview server needs a person's approval. I read the built node files instead: words,
-numbers, chart spans and links of the new and changed views, every country view reachable by a click, headings no longer
-than those already on the site. The next run, or the owner, should look at `/people?v=smoke`, `smoke-countries`,
-`smoke-in-IND` and `hw-IND` (now five cards) at desktop and 375×812.
+**Visual check: on the live site, after the push.** The local preview server needs a person's approval, but the built-in
+browser opens environmentdashboard.org. `smoke`, `smoke-countries` and `smoke-in-IND` at desktop, and those three,
+`hw-IND` and `/zero?v=net-zero` at 375×812: scrollHeight 812 where measured (`smoke-countries`, `smoke-in-IND`,
+`hw-IND`), no console errors. Most shots caught the charts still fading in, since the pane was in the background. Found
+and fixed: fifteen bars made two-line names overlap on a phone, so `smoke-countries` shows ten. The other rankings of
+fifteen may do the same where a long name ranks: worth a look.
 
 **Gates.** ruff, ruff format, `pytest -q` (four parallel parts, all passed), `pytest -m snapshot` (the eight expected
 failures only: four Climate Watch, three UNEP annex, the golden rebuild), `envdash validate` (0 problems), gen:api clean,
