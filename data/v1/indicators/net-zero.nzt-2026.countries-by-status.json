@@ -1,0 +1,106 @@
+{
+  "attribution": "Counted by Environment Dashboard from Net Zero Tracker. Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero. Net Zero Stocktake 2026 dataset (Zenodo, doi:10.5281/zenodo.23888985). CC BY-NC 4.0. Changes: Counted the countries the Net Zero Tracker records with each status.",
+  "description": "The number of national governments in the Net Zero Tracker with a net zero (or carbon or climate neutrality) target, by how firm the target is, and the number with another kind of end target or none, as recorded for the Net Zero Stocktake 2026.",
+  "dimensions": [
+    {
+      "id": "status",
+      "label": "Status of the target",
+      "values": [
+        {"id": "any-net-zero-target", "label": "Any net zero target"},
+        {"id": "achieved-self-declared", "label": "Achieved (self-declared)"},
+        {"id": "in-law", "label": "In law"},
+        {"id": "in-policy-document", "label": "In policy document"},
+        {"id": "declaration-pledge", "label": "Declaration / pledge"},
+        {"id": "proposed-in-discussion", "label": "Proposed / in discussion"},
+        {"id": "other-end-target", "label": "Another kind of end target, not net zero"},
+        {"id": "no-target", "label": "No target"}
+      ]
+    }
+  ],
+  "display": {
+    "decimals": 0
+  },
+  "geo_coverage": "global-only",
+  "headline_entity": "WLD",
+  "id": "net-zero.nzt-2026.countries-by-status",
+  "kind": "derived",
+  "latest": {
+    "age_bp": null,
+    "dims": {
+      "status": "any-net-zero-target"
+    },
+    "entity": "WLD",
+    "period": "2026-11-02",
+    "status": "final",
+    "value": 137.0
+  },
+  "licence": {
+    "name": "CC BY-NC 4.0 (Net Zero Tracker data terms; the Zenodo record says CC BY 4.0)",
+    "spdx": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "licence_class": "noncommercial",
+  "notes": [],
+  "notice": "Net Zero Tracker data are shared under CC BY-NC 4.0, for non-commercial use only; the Tracker's Zenodo deposit labels the same file CC BY 4.0, and the stricter terms are followed until the Tracker confirms which applies.",
+  "origins": [
+    {"acquisition": "automatic", "artifact_id": "stocktake-2026-xlsx", "bytes": 4782441, "citation_full": "Net Zero Tracker. Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero. 2026. Dataset: Tatlow, H., Manya, D., Siu, D. and Bammel, L. (2026), Net Zero Stocktake 2026, Zenodo, https://doi.org/10.5281/zenodo.23888985", "date_accessed": "2026-12-27", "date_published": "2026-11-02", "doi": "10.5281/zenodo.23888985", "etag": null, "last_modified": null, "licence": {"name": "CC BY-NC 4.0 (Net Zero Tracker data terms; the Zenodo record says CC BY 4.0)", "spdx": "CC-BY-NC-4.0", "url": "https://creativecommons.org/licenses/by-nc/4.0/"}, "producer": "Net Zero Tracker (Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero)", "r2_url": null, "sha256": "35bf6010ab362cf018da34a59c0a15b3ca4626c7ea7f5034a4f3382ba79c0eb1", "source_id": "net-zero-tracker-2026", "title": "Net Zero Stocktake 2026 dataset", "url_download": "https://zenodo.org/api/records/23888985/files/2026%20Stocktake%20data.xlsx/content", "url_main": "https://zenodo.org/records/23888985", "version_producer": "Net Zero Stocktake 2026 (Zenodo doi:10.5281/zenodo.23888985, 2 November 2026)", "wayback_url": null}
+  ],
+  "processing": [
+    {
+      "description": "Read the sheet 'RawData_NEW' of '2026 Stocktake data.xlsx' from Zenodo record 23888985 (fetched 2026-12-27, sha256 35bf6010ab36…), and checked that its md5 is the 4757373e2fc2a5c64feb08bd44e034f5 Zenodo lists.",
+      "inputs": ["35bf6010ab362cf018da34a59c0a15b3ca4626c7ea7f5034a4f3382ba79c0eb1"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/action/net_zero_tracker.py",
+      "transform_sha256": "cdf8cc728b42d3104cd1487575617dcf1cb7712d26ebda0a63a276c39844e9ac"
+    },
+    {
+      "description": "Kept the 198 rows with Entity_type 'Country' (the European Union, EUU, is published as EU27) and only their target columns; the GDP, population and emissions context columns were not read.",
+      "inputs": ["35bf6010ab362cf018da34a59c0a15b3ca4626c7ea7f5034a4f3382ba79c0eb1"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/action/net_zero_tracker.py",
+      "transform_sha256": "cdf8cc728b42d3104cd1487575617dcf1cb7712d26ebda0a63a276c39844e9ac"
+    },
+    {
+      "description": "Counted as net zero the target names the Tracker's methodology lists as in scope (net zero, zero emissions, zero carbon, climate neutral, climate positive, carbon neutral(ity), GHG neutral(ity), carbon negative, net negative). That gives the report's 137 governments, of whose targets 73% are in law or in a policy document, as the report's page says.",
+      "inputs": ["35bf6010ab362cf018da34a59c0a15b3ca4626c7ea7f5034a4f3382ba79c0eb1"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/action/net_zero_tracker.py",
+      "transform_sha256": "cdf8cc728b42d3104cd1487575617dcf1cb7712d26ebda0a63a276c39844e9ac"
+    },
+    {
+      "description": "Counted the 198 country rows by status: each of the Tracker's five statuses of a net zero target, any net zero target (their sum), another kind of end target, and no target. The European Union counts once, as one of the 198, as in the Tracker's own report; its member states count too.",
+      "inputs": ["35bf6010ab362cf018da34a59c0a15b3ca4626c7ea7f5034a4f3382ba79c0eb1"],
+      "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+      "script": "pipeline/src/envdash/transforms/action/net_zero_tracker.py",
+      "transform_sha256": "cdf8cc728b42d3104cd1487575617dcf1cb7712d26ebda0a63a276c39844e9ac"
+    }
+  ],
+  "published_value": null,
+  "schema_version": 1,
+  "scope": {
+    "baseline": null,
+    "basis": "Targets as coded by the Net Zero Tracker from public documents for its Net Zero Stocktake 2026 (deposited 2 November 2026). 'Net zero' includes the Tracker's similar target names (carbon neutrality, climate neutrality, net negative and others). The status is the Tracker's: in law, in a policy document, a declaration or pledge, proposed or in discussion, or achieved by the government's own account.",
+    "bunkers": null,
+    "geography": "198 national governments and self-governing territories in the Net Zero Tracker; the European Union counts as one of them, as in the Tracker's report, and its member states also count",
+    "gwp": null,
+    "lulucf": null
+  },
+  "superseded_by": null,
+  "table": {
+    "dims": {
+      "status": ["any-net-zero-target", "achieved-self-declared", "in-law", "in-policy-document", "declaration-pledge", "proposed-in-discussion", "other-end-target", "no-target"]
+    },
+    "entity": ["WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD", "WLD"],
+    "period": ["2026-11-02", "2026-11-02", "2026-11-02", "2026-11-02", "2026-11-02", "2026-11-02", "2026-11-02", "2026-11-02"],
+    "status": ["final", "final", "final", "final", "final", "final", "final", "final"],
+    "value": [137.0, 4.0, 36.0, 64.0, 14.0, 19.0, 56.0, 5.0]
+  },
+  "time_basis": "calendar",
+  "title": "How many national governments have a net zero target, and how firm it is",
+  "unit": {
+    "code": "countries",
+    "label": "national governments",
+    "short": "governments"
+  },
+  "vintage": "Net Zero Stocktake 2026 (Zenodo doi:10.5281/zenodo.23888985, 2 November 2026)"
+}

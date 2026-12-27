@@ -5241,35 +5241,36 @@
     {
       "acquisition": "automatic",
       "artifacts": [
-        {"access": {"auth": "none", "auth_env": null, "conditional": false, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "Data_finalised_for_Zenodo_16_09(Sheet1).csv: one row per entity (4,083), cp1252-encoded, with the target fields, the Tracker's analysis flags (data_is_nzt, \"No target at all\", end-target year bands, \"4P\" criteria) and GDP, population and emissions context columns. About 8.5 MB.", "discover": null, "format": "csv", "id": "stocktake-2025-csv", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://zenodo.org/api/records/17143240/files/Data_finalised_for_Zenodo_16_09(Sheet1).csv/content", "zip_member": null}
+        {"access": {"auth": "none", "auth_env": null, "conditional": false, "cookie_accept_url": null, "key_header": null, "key_query": null, "method": "GET"}, "content_key": null, "description": "2026 Stocktake data.xlsx: one sheet, RawData_NEW, with one row per entity (4,062): the target fields, interim targets, coverage, plans and carbon credits, and GDP, population, revenue and emissions context columns.", "discover": null, "format": "xlsx", "id": "stocktake-2026-xlsx", "max_bytes": 200000000, "member_name_ignore": null, "per_feature": null, "url": "https://zenodo.org/api/records/23888985/files/2026%20Stocktake%20data.xlsx/content", "zip_member": null}
       ],
       "citation": {
-        "DOI": "10.5281/zenodo.17143240",
-        "URL": "https://zenodo.org/records/17143240",
+        "DOI": "10.5281/zenodo.23888985",
+        "URL": "https://zenodo.org/records/23888985",
         "author": [
           {"family": "Tatlow", "given": "Helen", "literal": null},
           {"family": "Manya", "given": "Diego", "literal": null},
-          {"family": "Siu", "given": "Denise", "literal": null}
+          {"family": "Siu", "given": "Denise", "literal": null},
+          {"family": "Bammel", "given": "Louise", "literal": null}
         ],
         "container-title": null,
-        "issued": "2025-09-17",
+        "issued": "2026-11-02",
         "page": null,
         "publisher": "Zenodo",
-        "text": "Net Zero Tracker. Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero. 2026. Dataset: Tatlow, H., Manya, D. and Siu, D. (2025), Net Zero Stocktake 2025, Zenodo, https://doi.org/10.5281/zenodo.17143240",
-        "title": "Net Zero Stocktake 2025",
+        "text": "Net Zero Tracker. Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero. 2026. Dataset: Tatlow, H., Manya, D., Siu, D. and Bammel, L. (2026), Net Zero Stocktake 2026, Zenodo, https://doi.org/10.5281/zenodo.23888985",
+        "title": "Net Zero Stocktake 2026",
         "type": "dataset",
         "version": null,
         "volume": null
       },
-      "description": "The Net Zero Tracker's record of net zero and other end targets for 4,083 entities (198 national governments including the European Union, 712 regions, 1,186 cities and 1,987 companies), as collected for the Net Zero Stocktake 2025: each target's type, year, legal status (in law, in a policy document, a declaration or pledge, proposed or in discussion, or achieved by the entity's own account), interim targets, coverage and plans. Coded by the Tracker's volunteer coders from public documents and checked by a second coder. Only the national target fields are used here.",
+      "description": "The Net Zero Tracker's record of net zero and other end targets for 4,062 entities (198 national governments including the European Union, 722 regions, 1,185 cities and 1,957 companies), as collected for the Net Zero Stocktake 2026: each target's type, year, legal status (in law, in a policy document, a declaration or pledge, proposed or in discussion, or achieved by the entity's own account), interim targets, coverage and plans. Coded by the Tracker's volunteer coders from public documents and checked by a second coder. Only the national target fields are used here.",
       "evidence": {
-        "checked_on": "2026-10-08",
+        "checked_on": "2026-12-27",
         "licence_quote": "Net Zero Tracker datasets are licensed under the Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) license. This Creative Commons license allows users to share, adapt and build upon the data, provided they meet the following conditions: Attribution (BY): The Net Zero Tracker must be credited in any copies or adaptations. NonCommercial (NC): The work cannot be used for commercial purposes.",
         "terms_check": "page",
         "terms_url": "https://zerotracker.net/data-terms-of-use"
       },
-      "id": "net-zero-tracker-2025",
-      "landing_url": "https://zenodo.org/records/17143240",
+      "id": "net-zero-tracker-2026",
+      "landing_url": "https://zenodo.org/records/23888985",
       "licence": {
         "name": "CC BY-NC 4.0 (Net Zero Tracker data terms; the Zenodo record says CC BY 4.0)",
         "spdx": "CC-BY-NC-4.0",
@@ -5277,13 +5278,13 @@
       },
       "licence_class": "noncommercial",
       "next_release": {
-        "expected": "2026-10-31",
-        "note": "The 2023, 2024 and 2025 stocktakes were published in September or October, each with a Zenodo deposit (records 8021261, 13768013, 17143240). None for 2026 was found on 2026-10-08, so the end of October is a guess to look again, not an announced date.",
+        "expected": "2027-11-02",
+        "note": "The stocktakes of 2023 to 2026 were deposited in June, September, September and November (records 8021261, 13768013, 17143240 and 23888985), so a year after the last one is a guess to look again, not an announced date.",
         "url": null
       },
       "obligations": {
-        "attribution": "Net Zero Tracker. Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero. Net Zero Stocktake 2025 dataset (Zenodo, doi:10.5281/zenodo.17143240). CC BY-NC 4.0.",
-        "attribution_modified": "Counted by Environment Dashboard from Net Zero Tracker. Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero. Net Zero Stocktake 2025 dataset (Zenodo, doi:10.5281/zenodo.17143240). CC BY-NC 4.0.",
+        "attribution": "Net Zero Tracker. Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero. Net Zero Stocktake 2026 dataset (Zenodo, doi:10.5281/zenodo.23888985). CC BY-NC 4.0.",
+        "attribution_modified": "Counted by Environment Dashboard from Net Zero Tracker. Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero. Net Zero Stocktake 2026 dataset (Zenodo, doi:10.5281/zenodo.23888985). CC BY-NC 4.0.",
         "derived_disclaimer": null,
         "mirror_raw": false,
         "no_endorsement": false,
@@ -5295,11 +5296,11 @@
       "publisher": "Net Zero Tracker (Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero)",
       "research_ref": "docs/research/sources-zero-levers-and-adaptation-2026-10-08.json#1. From 51 billion to zero: net-zero targets",
       "status": {
-        "note": "A fixed deposit for the Net Zero Stocktake 2025 (data collection to September 2025). The Tracker publishes a new stocktake about once a year, with its dataset on Zenodo; a new deposit needs a new registry entry. Not a US federal product.",
+        "note": "A fixed deposit for the Net Zero Stocktake 2026 (published 2 November 2026). The Tracker publishes a new stocktake about once a year, with its dataset on Zenodo; a new deposit needs a new registry entry. Not a US federal product.",
         "state": "active",
         "us_federal": false
       },
-      "title": "Net Zero Stocktake 2025 dataset",
+      "title": "Net Zero Stocktake 2026 dataset",
       "twins": [],
       "update_cadence": "Annual stocktake (the live tracker updates every four hours, but only behind a reCAPTCHA form)"
     },

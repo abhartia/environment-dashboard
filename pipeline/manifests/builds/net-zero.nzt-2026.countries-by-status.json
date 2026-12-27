@@ -1,0 +1,24 @@
+{
+  "export": "data/v1/indicators/net-zero.nzt-2026.countries-by-status.json",
+  "export_sha256": "bfafe1a0318aa09a98f4995e981d259faa16683d9c3b90a5dca336930814320d",
+  "indicator_id": "net-zero.nzt-2026.countries-by-status",
+  "key": "cb1626823943beca8e447c806df10615d6fe1678a9c6a09ce2986e982bb626dd",
+  "key_parts": {
+    "contract_sha256": "389fd6873d9688f3b3fc868d59cc9d6f678904c85d86d590a508d5291fbf27f8",
+    "inputs": {
+      "net-zero-tracker-2026/stocktake-2026-xlsx": {
+        "manifest_sha256": "f1a2171ccd12771934a98988a4802213d40dd97e1d3d7443237d9c688e8ad53c",
+        "sha256": "35bf6010ab362cf018da34a59c0a15b3ca4626c7ea7f5034a4f3382ba79c0eb1"
+      }
+    },
+    "key_files": {},
+    "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
+    "sources": {
+      "net-zero-tracker-2026": "618bbbad608d63a7935bc26711791591c24d0748a35b2911c74529c18cd51b96"
+    },
+    "transform_sha256": "cdf8cc728b42d3104cd1487575617dcf1cb7712d26ebda0a63a276c39844e9ac"
+  },
+  "publisher_checks": [
+    {"detail": "ours 137.0 vs stated 137 (tolerance ±0.5, difference 0)", "entity": "WLD", "period": "2026-11-02", "quote": "As of October 2026, 137 of the 198 countries and self-governing territories (including the EU and Taiwan) have set net zero (or similar) targets", "source_id": "net-zero-tracker-2026", "stated": "137", "status": "pass", "url": "https://ca1-nzt.edcdn.com/PDFs-and-Excels/Net_Zero_Stocktake_2026.pdf?v=1793874786", "vintage": "Net Zero Stocktake 2026 (Zenodo doi:10.5281/zenodo.23888985, 2 November 2026)"}
+  ]
+}

@@ -60,8 +60,8 @@ const GP_JET = "green-premium.sacchi-2023.jet-fuel";
 const GP_MEAT = "green-premium.falkenberg-2023.meat";
 const GP_MEAT_RATIO = "green-premium.siegrist-2024.meat-substitutes";
 
-const NZ_COUNTS = "net-zero.nzt-2025.countries-by-status";
-const NZ_COUNTRY = "net-zero.nzt-2025.target-by-country";
+const NZ_COUNTS = "net-zero.nzt-2026.countries-by-status";
+const NZ_COUNTRY = "net-zero.nzt-2026.target-by-country";
 /** All greenhouse gases by country, including land use (FAO): only used to pick and order the largest emitters. */
 const GHG = "ghg.faostat.total";
 

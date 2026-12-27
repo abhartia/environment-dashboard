@@ -1,69 +1,71 @@
-"""Net Zero Tracker, Net Zero Stocktake 2025 dataset: which national governments have a net zero target, how firm it
+"""Net Zero Tracker, Net Zero Stocktake 2026 dataset: which national governments have a net zero target, how firm it
 is, and for which year.
 
-Input: Data_finalised_for_Zenodo_16_09(Sheet1).csv from the Zenodo deposit doi:10.5281/zenodo.17143240 (registry
-entry net-zero-tracker-2025, CC BY-NC 4.0 as the Tracker's data terms say; the deposit itself says CC BY 4.0). The
-file is cp1252 text, one row per entity. The build stops unless its md5 is the one Zenodo lists for it.
+Input: "2026 Stocktake data.xlsx" from the Zenodo deposit doi:10.5281/zenodo.23888985 (registry entry
+net-zero-tracker-2026, CC BY-NC 4.0 as the Tracker's data terms say; the deposit itself says CC BY 4.0). One sheet, one
+row per entity. The build stops unless its md5 is the one Zenodo lists for it.
 
 Rows used: Entity_type "Country" (198 rows in this deposit: national governments and three self-governing territories,
 Bermuda, the Cayman Islands and Niue, plus the European Union, code EUU, published as EU27). Regions, cities and
-companies are not read. Columns used: Country, End_target, End_target_year, Status_of_end_target,
-Date_of_last_status_update, and the Tracker's own flags data_is_nzt (1 when the end target is a net zero or similar
-target), data_NonNZ_EndTarget (1 when the end target is another kind of target) and "No target at all". The GDP,
-population and emissions context columns are never read: national emissions come from Climate Watch's CAIT data,
-whose fuel-combustion values are the IEA's.
+companies are not read. Columns used: Country, End_target, End_target_year, Status_of_end_target and
+Date_of_last_status_update. The GDP, population and emissions context columns are never read: national emissions come
+from Climate Watch's CAIT data, whose fuel-combustion values are the IEA's.
 
 Which targets count as net zero. The Tracker's methodology lists the target names in scope (TARGET_NAMES_IN_SCOPE).
-The build stops unless, for every country row, data_is_nzt is 1 exactly when End_target is one of those names,
-"No target at all" is 1 exactly when End_target is "No target", and data_NonNZ_EndTarget is 1 for every other end
-target; and unless every net zero target has a four-digit year and one of the Tracker's five status labels. A label
-this transform does not know stops the build.
+The 2025 deposit also carried the Tracker's own flag (data_is_nzt), which agreed with that list in every country row;
+the 2026 one does not, so the list alone decides, and the count it gives is checked against the report's 137. The build
+stops unless every net zero target has a four-digit year and one of the Tracker's five status labels, and every other
+end target is one of the names in OTHER_TARGETS or "No target".
 
 Published:
-- net-zero.nzt-2025.target-by-country: one observation per country row. The value is the year of its net zero
+- net-zero.nzt-2026.target-by-country: one observation per country row. The value is the year of its net zero
   target; the dimension `status` is the target's status in the Tracker's own words. A country whose end target is
   not net zero (status "other-end-target") or that has no target ("no-target") has a null value, with the Tracker's
   end target, year and status as the reason. Every observation carries the Tracker's labels as its note.
-- net-zero.nzt-2025.countries-by-status: the number of those rows with each status, and the number with any net
+- net-zero.nzt-2026.countries-by-status: the number of those rows with each status, and the number with any net
   zero target, as the Tracker counts them (the European Union is one of the 198, as in the Stocktake report).
 
-Both are dated 2025-09-17, the day the deposit was published; the Tracker coded each target as in effect on the day
+Both are dated 2026-11-02, the day the deposit was published; the Tracker coded each target as in effect on the day
 it was analysed, up to the Stocktake's data cut-off.
 
-Publisher check: the Net Zero Stocktake 2025 report, section 3.2: "As of 2025, 137 of the 198 national governments
-and self-governing territories (including the EU and Taiwan) have set net zero targets." The deposit has no row for
-Taiwan (only its regions, cities and companies), yet its country rows number 198 and 137 of them have a net zero
-target; that difference is recorded in docs/sources.md, not resolved here.
+Publisher checks: the Net Zero Stocktake 2026 report, "As of October 2026, 137 of the 198 countries and self-governing
+territories (including the EU and Taiwan) have set net zero (or similar) targets", and the report's page, "73% are now
+enshrined in law or formal policy" (checked in the build, not published). The deposit has no row for Taiwan (only its
+regions, cities and companies), yet its country rows number 198 and 137 of them have a net zero target; that difference
+is recorded in docs/sources.md, not resolved here.
 """
 
 from __future__ import annotations
 
-import csv
 import hashlib
 import io
-import re
 from dataclasses import dataclass
 from pathlib import Path
+
+import openpyxl
 
 from envdash import geo
 from envdash.models import Dimension, DimensionValue, Display, Observation, Scope, Unit
 from envdash.paths import Paths
 from envdash.transform import Input, InputFile, PublisherCheck, Result, Spec, Transform, Validation
 
-SOURCE = "net-zero-tracker-2025"
-CSV = Input(SOURCE, "stocktake-2025-csv")
-BY_COUNTRY = "net-zero.nzt-2025.target-by-country"
-COUNTS = "net-zero.nzt-2025.countries-by-status"
+SOURCE = "net-zero-tracker-2026"
+XLSX = Input(SOURCE, "stocktake-2026-xlsx")
+BY_COUNTRY = "net-zero.nzt-2026.target-by-country"
+COUNTS = "net-zero.nzt-2026.countries-by-status"
 
-# Zenodo record 17143240, files[0].checksum.
-ZENODO_MD5 = "68515520c574f51bf5d69af4d493ca57"
-PUBLISHED = "2025-09-17"
-VINTAGE = "Net Zero Stocktake 2025 (Zenodo doi:10.5281/zenodo.17143240, 17 September 2025)"
-REPORT_URL = "https://ca1-nzt.edcdn.com/PDFs-and-Excels/Net_Zero_Stocktake_2025.pdf?v=1758570577"
+# Zenodo record 23888985, files[0].checksum.
+ZENODO_MD5 = "4757373e2fc2a5c64feb08bd44e034f5"
+PUBLISHED = "2026-11-02"
+VINTAGE = "Net Zero Stocktake 2026 (Zenodo doi:10.5281/zenodo.23888985, 2 November 2026)"
+REPORT_URL = "https://ca1-nzt.edcdn.com/PDFs-and-Excels/Net_Zero_Stocktake_2026.pdf?v=1793874786"
 Q_COUNT = (
-    "As of 2025, 137 of the 198 national governments and self-governing territories (including the EU and Taiwan) "
-    "have set net zero targets."
+    "As of October 2026, 137 of the 198 countries and self-governing territories (including the EU and Taiwan) have "
+    "set net zero (or similar) targets"
 )
+FIRM_SHARE = 73
+"""Percent of net zero targets in law or in a policy document, as the report's page prints it (a check only)."""
+SHEET = "RawData_NEW"
 
 COLUMNS = (
     "Country",
@@ -73,9 +75,6 @@ COLUMNS = (
     "End_target_year",
     "Status_of_end_target",
     "Date_of_last_status_update",
-    "data_is_nzt",
-    "data_NonNZ_EndTarget",
-    "No target at all",
 )
 # The Tracker's methodology page, "The following target names are considered in scope" (read 2026-10-08).
 TARGET_NAMES_IN_SCOPE = frozenset(
@@ -93,9 +92,18 @@ TARGET_NAMES_IN_SCOPE = frozenset(
 )
 NO_TARGET = "No target"
 # Other end targets seen in the deposit's country rows. Any other label stops the build.
-OTHER_TARGETS = frozenset({"Emissions reduction target", "Reduction v. BAU", "Absolute emissions target", "Other"})
+OTHER_TARGETS = frozenset(
+    {
+        "Emissions reduction target",
+        "Emissions intensity target",
+        "Reduction v. BAU",
+        "Absolute emissions target",
+        "Other",
+    }
+)
+IMPOSSIBLE_UPDATE = {"IRL": 2050}
+"""A Date_of_last_status_update after the deposit itself (Ireland's repeats its target year): left out of the note."""
 ALIASES = {"EUU": "EU27"}
-YEAR = re.compile(r"\d{4}")
 
 
 @dataclass(frozen=True)
@@ -134,52 +142,63 @@ class Target:
     status_updated: str
 
 
-def read_rows(raw: bytes) -> list[dict[str, str]]:
+def read_rows(raw: bytes) -> list[dict[str, object]]:
     md5 = hashlib.md5(raw, usedforsecurity=False).hexdigest()
     if md5 != ZENODO_MD5:
         raise NetZeroTrackerFormatError(f"md5 {md5} is not the {ZENODO_MD5} Zenodo lists for this file")
-    reader = csv.DictReader(io.StringIO(raw.decode("cp1252"), newline=""))
-    missing = [c for c in COLUMNS if c not in (reader.fieldnames or [])]
+    wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
+    if wb.sheetnames != [SHEET]:
+        raise NetZeroTrackerFormatError(f"sheets are {wb.sheetnames}, not {[SHEET]}")
+    rows = wb[SHEET].iter_rows(values_only=True)
+    header = next(rows)
+    missing = [c for c in COLUMNS if header.count(c) != 1]
     if missing:
-        raise NetZeroTrackerFormatError(f"columns missing: {missing}")
-    return [r for r in reader if r["Entity_type"] == "Country"]
+        raise NetZeroTrackerFormatError(f"columns missing or repeated: {missing}")
+    at = {c: header.index(c) for c in COLUMNS}
+    return [{c: r[i] for c, i in at.items()} for r in rows if r[at["Entity_type"]] == "Country"]
 
 
 def entity(code: str) -> str:
     return geo.resolve(ALIASES.get(code, code), "iso3")
 
 
-def target(row: dict[str, str]) -> Target:
-    end, status, year = row["End_target"], row["Status_of_end_target"], row["End_target_year"]
-    where = f"{row['Name']} ({row['Country']})"
-    nzt, other, none = (row[c] == "1" for c in ("data_is_nzt", "data_NonNZ_EndTarget", "No target at all"))
-    if (end in TARGET_NAMES_IN_SCOPE) != nzt:
-        raise NetZeroTrackerFormatError(f"{where}: End_target {end!r} disagrees with data_is_nzt {row['data_is_nzt']}")
-    if (end == NO_TARGET) != none:
-        raise NetZeroTrackerFormatError(f"{where}: End_target {end!r} disagrees with 'No target at all'")
-    if not (nzt or none):
-        if end not in OTHER_TARGETS:
-            raise NetZeroTrackerFormatError(f"{where}: End_target {end!r} is not a label this transform reads")
-        if not other:
-            raise NetZeroTrackerFormatError(f"{where}: End_target {end!r} without data_NonNZ_EndTarget 1")
-    if nzt:
+def _year(v: object, what: str) -> int | None:
+    if v is None:
+        return None
+    if not isinstance(v, int) or isinstance(v, bool) or not 1990 <= v <= 2100:
+        raise NetZeroTrackerFormatError(f"{what} {v!r} is not a year")
+    return v
+
+
+def target(row: dict[str, object]) -> Target:
+    end, code = row["End_target"], str(row["Country"])
+    status = "" if row["Status_of_end_target"] is None else str(row["Status_of_end_target"])
+    where = f"{row['Name']} ({code})"
+    year = _year(row["End_target_year"], f"{where}: End_target_year")
+    if end in TARGET_NAMES_IN_SCOPE:
         if status not in BY_TRACKER_LABEL:
             raise NetZeroTrackerFormatError(f"{where}: net zero status {status!r} is not one of the Tracker's five")
-        if not YEAR.fullmatch(year):
-            raise NetZeroTrackerFormatError(f"{where}: net zero target year {year!r} is not a year")
+        if year is None:
+            raise NetZeroTrackerFormatError(f"{where}: net zero target without a year")
         s = BY_TRACKER_LABEL[status]
+    elif end == NO_TARGET:
+        s = NONE
+    elif end in OTHER_TARGETS:
+        s = OTHER
     else:
-        s = OTHER if other else NONE
-    updated = row["Date_of_last_status_update"]
-    if updated and not YEAR.fullmatch(updated):
-        raise NetZeroTrackerFormatError(f"{where}: Date_of_last_status_update {updated!r} is not a year")
+        raise NetZeroTrackerFormatError(f"{where}: End_target {end!r} is not a label this transform reads")
+    updated = _year(row["Date_of_last_status_update"], f"{where}: Date_of_last_status_update")
+    if updated is not None and updated > int(PUBLISHED[:4]):
+        if IMPOSSIBLE_UPDATE.get(code) != updated:
+            raise NetZeroTrackerFormatError(f"{where}: Date_of_last_status_update {updated} is after the deposit")
+        updated = None
     return Target(
-        entity=entity(row["Country"]),
+        entity=entity(code),
         status=s,
-        end_target=end,
-        year=int(year) if YEAR.fullmatch(year) else None,
+        end_target=str(end),
+        year=year,
         tracker_status=status,
-        status_updated=updated,
+        status_updated="" if updated is None else str(updated),
     )
 
 
@@ -189,6 +208,10 @@ def targets(raw: bytes) -> list[Target]:
     dupes = sorted({e for e in seen if seen.count(e) > 1})
     if dupes:
         raise NetZeroTrackerFormatError(f"countries with more than one row: {dupes}")
+    nz = [t for t in out if t.status in NET_ZERO_STATUSES]
+    firm = sum(1 for t in nz if t.status.id in ("in-law", "in-policy-document"))
+    if round(100 * firm / len(nz)) != FIRM_SHARE:
+        raise NetZeroTrackerFormatError(f"{firm} of {len(nz)} targets in law or policy, not the report's {FIRM_SHARE}%")
     return out
 
 
@@ -230,20 +253,20 @@ def count_observations(ts: list[Target]) -> list[Observation]:
 
 def _steps(f: InputFile, ts: list[Target]) -> list[str]:
     return [
-        f"Read Data_finalised_for_Zenodo_16_09(Sheet1).csv from Zenodo record 17143240 (fetched "
-        f"{f.snapshot.date_accessed}, sha256 {f.snapshot.sha256[:12]}…), as cp1252 text, and checked that its md5 is "
-        f"the {ZENODO_MD5} Zenodo lists.",
+        f"Read the sheet {SHEET!r} of '2026 Stocktake data.xlsx' from Zenodo record 23888985 (fetched "
+        f"{f.snapshot.date_accessed}, sha256 {f.snapshot.sha256[:12]}…), and checked that its md5 is the {ZENODO_MD5} "
+        "Zenodo lists.",
         f"Kept the {len(ts)} rows with Entity_type 'Country' (the European Union, EUU, is published as EU27) and only "
         "their target columns; the GDP, population and emissions context columns were not read.",
-        "Took the Tracker's own classification: data_is_nzt marks a net zero or similar end target (net zero, zero "
-        "emissions, zero carbon, climate neutral, climate positive, carbon neutral(ity), GHG neutral(ity), carbon "
-        "negative, net negative), data_NonNZ_EndTarget another kind of end target, and 'No target at all' none; the "
-        "build checks that each flag agrees with the End_target label.",
+        "Counted as net zero the target names the Tracker's methodology lists as in scope (net zero, zero emissions, "
+        "zero carbon, climate neutral, climate positive, carbon neutral(ity), GHG neutral(ity), carbon negative, net "
+        "negative). That gives the report's 137 governments, of whose targets 73% are in law or in a policy document, "
+        "as the report's page says.",
     ]
 
 
 def _run_by_country(files: dict[str, InputFile]) -> Result:
-    f = files[CSV.key]
+    f = files[XLSX.key]
     ts = targets(f.path.read_bytes())
     return Result(
         observations=country_observations(ts),
@@ -260,7 +283,7 @@ def _run_by_country(files: dict[str, InputFile]) -> Result:
 
 
 def _run_counts(files: dict[str, InputFile]) -> Result:
-    f = files[CSV.key]
+    f = files[XLSX.key]
     ts = targets(f.path.read_bytes())
     return Result(
         observations=count_observations(ts),
@@ -277,8 +300,8 @@ def _run_counts(files: dict[str, InputFile]) -> Result:
 
 
 SCOPE_BASIS = (
-    "Targets as coded by the Net Zero Tracker from public documents for its Net Zero Stocktake 2025 (deposited 17 "
-    "September 2025). 'Net zero' includes the Tracker's similar target names (carbon neutrality, climate neutrality, "
+    "Targets as coded by the Net Zero Tracker from public documents for its Net Zero Stocktake 2026 (deposited 2 "
+    "November 2026). 'Net zero' includes the Tracker's similar target names (carbon neutrality, climate neutrality, "
     "net negative and others). The status is the Tracker's: in law, in a policy document, a declaration or pledge, "
     "proposed or in discussion, or achieved by the government's own account."
 )
@@ -311,7 +334,7 @@ def transforms(paths: Paths) -> list[Transform]:
                 dimensions=(status_dim,),
                 headline_dims=(("status", "in-law"),),
             ),
-            inputs=(CSV,),
+            inputs=(XLSX,),
             run=_run_by_country,
             module_file=Path(__file__),
             validation=Validation(min_rows=190, value_range=(2000.0, 2100.0)),
@@ -322,7 +345,7 @@ def transforms(paths: Paths) -> list[Transform]:
                 title="How many national governments have a net zero target, and how firm it is",
                 description="The number of national governments in the Net Zero Tracker with a net zero (or carbon "
                 "or climate neutrality) target, by how firm the target is, and the number with another kind of end "
-                "target or none, as recorded for the Net Zero Stocktake 2025.",
+                "target or none, as recorded for the Net Zero Stocktake 2026.",
                 kind="derived",
                 unit=Unit(code="countries", label="national governments", short="governments"),
                 display=Display(decimals=0),
@@ -337,7 +360,7 @@ def transforms(paths: Paths) -> list[Transform]:
                 dimensions=(Dimension(id="status", label=status_dim.label, values=[ANY, *status_dim.values]),),
                 headline_dims=(("status", ANY.id),),
             ),
-            inputs=(CSV,),
+            inputs=(XLSX,),
             run=_run_counts,
             module_file=Path(__file__),
             validation=Validation(min_rows=len(STATUSES) + 1, value_range=(0.0, 250.0)),

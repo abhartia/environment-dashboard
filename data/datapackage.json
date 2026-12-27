@@ -6488,21 +6488,21 @@
       "title": "How many countries have sent a 2025 climate pledge (NDC), and what the pledges contain"
     },
     {
-      "bytes": 2017,
-      "description": "The number of national governments in the Net Zero Tracker with a net zero (or carbon or climate neutrality) target, by how firm the target is, and the number with another kind of end target or none, as recorded for the Net Zero Stocktake 2025.",
+      "bytes": 2015,
+      "description": "The number of national governments in the Net Zero Tracker with a net zero (or carbon or climate neutrality) target, by how firm the target is, and the number with another kind of end target or none, as recorded for the Net Zero Stocktake 2026.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
         "commentChar": "#"
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:e58fceffd5cac99c03446528653ce7fb5be3c3e4a173cbcbec968059a77128bd",
+      "hash": "sha256:ae2343702d5a554130e655459691ac6310f272bda5d8e66087e86abb3240268a",
       "licenses": [
         {"name": "CC-BY-NC-4.0", "path": "https://creativecommons.org/licenses/by-nc/4.0/", "title": "CC BY-NC 4.0 (Net Zero Tracker data terms; the Zenodo record says CC BY 4.0)"}
       ],
       "mediatype": "text/csv",
-      "name": "net-zero.nzt-2025.countries-by-status",
-      "path": "v1/indicators/net-zero.nzt-2025.countries-by-status.csv",
+      "name": "net-zero.nzt-2026.countries-by-status",
+      "path": "v1/indicators/net-zero.nzt-2026.countries-by-status.csv",
       "schema": {
         "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
         "fields": [
@@ -6522,12 +6522,12 @@
         "missingValues": [""]
       },
       "sources": [
-        {"path": "https://zenodo.org/records/17143240", "title": "Net Zero Tracker (Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero): Net Zero Stocktake 2025 dataset"}
+        {"path": "https://zenodo.org/records/23888985", "title": "Net Zero Tracker (Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero): Net Zero Stocktake 2026 dataset"}
       ],
       "title": "How many national governments have a net zero target, and how firm it is"
     },
     {
-      "bytes": 45526,
+      "bytes": 45306,
       "description": "For each national government in the Net Zero Tracker, the year by which it aims to reach net zero emissions (or carbon or climate neutrality), and how firm the target is: written into law, set out in a policy document, declared or pledged, proposed or under discussion, or already achieved by the government's own account. Governments whose end target is not net zero, or that have no target, are shown without a year.",
       "dialect": {
         "$schema": "https://datapackage.org/profiles/2.0/tabledialect.json",
@@ -6535,13 +6535,13 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "sha256:a15e933eb925d8e1b9e1a888bd0ac2629d8eacef64d02912389a50ff1c7733e1",
+      "hash": "sha256:79a17b0df2227a500007e783d6327d4ff1b730c95b1ced2e4d9b91f2e9b59f17",
       "licenses": [
         {"name": "CC-BY-NC-4.0", "path": "https://creativecommons.org/licenses/by-nc/4.0/", "title": "CC BY-NC 4.0 (Net Zero Tracker data terms; the Zenodo record says CC BY 4.0)"}
       ],
       "mediatype": "text/csv",
-      "name": "net-zero.nzt-2025.target-by-country",
-      "path": "v1/indicators/net-zero.nzt-2025.target-by-country.csv",
+      "name": "net-zero.nzt-2026.target-by-country",
+      "path": "v1/indicators/net-zero.nzt-2026.target-by-country.csv",
       "schema": {
         "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
         "fields": [
@@ -6561,7 +6561,7 @@
         "missingValues": [""]
       },
       "sources": [
-        {"path": "https://zenodo.org/records/17143240", "title": "Net Zero Tracker (Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero): Net Zero Stocktake 2025 dataset"}
+        {"path": "https://zenodo.org/records/23888985", "title": "Net Zero Tracker (Energy and Climate Intelligence Unit, Data-Driven EnviroLab, NewClimate Institute, Oxford Net Zero): Net Zero Stocktake 2026 dataset"}
       ],
       "title": "Net zero targets of national governments: target year and status"
     },

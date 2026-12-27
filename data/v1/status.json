@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T11:33:02Z",
+  "generated_at": "2026-12-27T11:38:24Z",
   "run_url": null,
   "schema_version": 1,
   "sources": {
@@ -85,7 +85,7 @@
       "vintage": "5.10.0"
     },
     "climate-watch-ndc": {
-      "checked_at": "2026-12-27T11:33:02Z",
+      "checked_at": "2026-12-27T11:38:24Z",
       "last_success": "2026-12-20T13:42:34Z",
       "manual_last_verified": null,
       "reason": "ndc.climate-watch.2025-ndc: ClimateWatchFormatError: 2025_compare_6 codes Parties without a 2025_status: ['JOR', 'LSO', 'VCT']; ndc.climate-watch.2025-ndc-countries: ClimateWatchFormatError: 2025_compare_6 codes Parties without a 2025_status: ['JOR', 'LSO', 'VCT']",
@@ -202,7 +202,7 @@
       "vintage": "2026-12-21"
     },
     "ember-yearly": {
-      "checked_at": "2026-12-27T11:33:02Z",
+      "checked_at": "2026-12-27T11:38:24Z",
       "last_success": "2026-11-21T19:13:24Z",
       "manual_last_verified": null,
       "reason": "electricity.ember.clean-share-by-country: EmberFormatError: Cook Islands (the) 2021: the source shares add up to 100.498, not 100; electricity.ember.lifecycle-intensity-by-country: EmberFormatError: Cook Islands (the) 2021: the source shares add up to 100.498, not 100; electricity.ember.mix-by-country: EmberFormatError: Cook Islands (the) 2021: the source shares add up to 100.498, not 100",
@@ -220,7 +220,7 @@
       "vintage": null
     },
     "eurostat": {
-      "checked_at": "2026-12-27T11:33:02Z",
+      "checked_at": "2026-12-27T11:38:24Z",
       "last_success": "2026-12-20T13:19:27Z",
       "manual_last_verified": null,
       "reason": "electricity.eurostat.share-of-final-energy: EurostatFormatError: Eurostat's glossary no longer lists exactly the nine candidate countries requested; re-read the copyright notice's exception before publishing data for a country that has changed status; rd-budget.eurostat.energy: EurostatFormatError: Eurostat's glossary no longer lists exactly the nine candidate countries requested; re-read the copyright notice's exception before publishing data for a country that has changed status",
@@ -247,7 +247,7 @@
       "vintage": "FRA 2025 platform, downloaded 2026-12-27"
     },
     "faostat": {
-      "checked_at": "2026-12-27T11:33:02Z",
+      "checked_at": "2026-12-27T11:38:24Z",
       "last_success": "2026-12-13T13:18:00Z",
       "manual_last_verified": null,
       "reason": "food-loss.faostat.sdg-12-3-1a: FaostatBulkError: datasets_E.json gives SDGB a DateUpdate of 2027-02-28, after the catalogue was read on 2026-12-27: it cannot be this file's vintage",
@@ -696,6 +696,15 @@
       "terms": "unchanged",
       "vintage": "Net Zero Stocktake 2025 (Zenodo doi:10.5281/zenodo.17143240, 17 September 2025)"
     },
+    "net-zero-tracker-2026": {
+      "checked_at": "2026-12-27T11:37:46Z",
+      "last_success": "2026-12-27T11:37:46Z",
+      "manual_last_verified": null,
+      "reason": null,
+      "state": "ok",
+      "terms": "unchanged",
+      "vintage": "Net Zero Stocktake 2026 (Zenodo doi:10.5281/zenodo.23888985, 2 November 2026)"
+    },
     "noaa-aggi": {
       "checked_at": "2026-12-27T11:29:17Z",
       "last_success": "2026-12-20T13:29:56Z",
@@ -931,7 +940,7 @@
       "vintage": null
     },
     "unep-agr-2025": {
-      "checked_at": "2026-12-27T11:33:02Z",
+      "checked_at": "2026-12-27T11:38:24Z",
       "last_success": "2026-11-21T19:28:32Z",
       "manual_last_verified": null,
       "reason": "adaptation-finance.unep-agr-2025.international-public-flows: no snapshot yet for ['unep-agr-2025/online-annexes-pdf']; run envdash fetch (or envdash snapshot add)",

@@ -181,6 +181,13 @@ the book is typed into the site.
   Stocktake report's coverage shares (all rights reserved) are not reproducible from the file, so no share of world
   emissions is shown. The report's "198 incl. EU and Taiwan" does not match the file, which has no Taiwan row and
   counts Bermuda, the Cayman Islands and Niue.
+- **Net Zero Tracker 2026 replaces 2025** (2026-12-27; `net-zero-tracker-2026`, Zenodo record 23888985 of 2 November
+  2026). The terms page (last updated 9 December 2026) still says CC BY-NC 4.0 and the deposit CC BY 4.0, so the class
+  stays noncommercial under the decision above. The workbook no longer carries the Tracker's own flags
+  (`data_is_nzt`), so a target counts as net zero when its name is one the Tracker's methodology lists as in scope.
+  That gives the report's 137 of 198, and 100 of those (73%) are in law or in a policy document, as the report's page
+  says; both are checked in the build. The file gives Ireland's last status update as 2050, its target year; the note
+  leaves it out. The 2025 indicators are retired, not joined: each stocktake is a snapshot of one date.
 - **Eurostat** (`eurostat`, open under Decision 2011/833/EU): electricity's share of final energy as Eurostat
   publishes it (nrg_ind_fecf, E7000, FC_E), and government R&D budgets for energy (gba_nabsfin07, NABS05). Eurostat's
   notice bars commercial reuse of data for countries outside the EU, EFTA and the candidate countries, so only those
