@@ -47,26 +47,26 @@
   "notes": ["\"Unprecedented exposure to heatwaves\", second paragraph: \"Comparatively, CFheatwaves of the 2020 birth cohort is almost doubled in a 3.5 °C pathway, reaching 92%.\" Abstract: \"If global warming reaches 3.5 °C by 2100, this fraction rises to 92% for heatwaves, 29% for crop failures and 14% for river floods.\"", "\"Unprecedented exposure to heatwaves\", second paragraph: \"In a 1.5 °C pathway, CFheatwaves stabilizes for recent birth cohorts, reaching an average of 52% for the 2020 birth cohort (62 million people).\" Abstract: \"Under a 1.5 °C pathway, 52% of people born in 2020 will experience unprecedented lifetime exposure to heatwaves.\"", "\"Unprecedented exposure to heatwaves\", second paragraph: \"Of the 81 million people born in 1960, on average, around 16% (13 million people) face ULE to heatwaves regardless of the scenario.\" The article gives this one value for the 1960 cohort on every pathway."],
   "notice": null,
   "origins": [
-    {"acquisition": "automatic", "artifact_id": "article-xml", "bytes": 112126, "citation_full": "Grant, L., Vanderkelen, I., Gudmundsson, L. et al. Global emergence of unprecedented lifetime exposure to climate extremes. Nature 641, 374–379 (2025). https://doi.org/10.1038/s41586-025-08907-1", "date_accessed": "2026-10-12", "date_published": "2025-05-07", "doi": "10.1038/s41586-025-08907-1", "etag": null, "last_modified": null, "licence": {"name": "CC BY 4.0", "spdx": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}, "producer": "Luke Grant, Inne Vanderkelen, Lukas Gudmundsson, Erich Fischer, Sonia I. Seneviratne and Wim Thiery (Vrije Universiteit Brussel, Environment and Climate Change Canada, KU Leuven, Royal Meteorological Institute of Belgium and ETH Zurich); published in Nature (Springer Nature)", "r2_url": "https://files.environmentdashboard.org/raw/4224ab518159b19d8ca09c2cdc673d6e34ccb24d674c8df6bcca0a53c341ad3c.zst", "sha256": "4224ab518159b19d8ca09c2cdc673d6e34ccb24d674c8df6bcca0a53c341ad3c", "source_id": "grant-2025", "title": "Unprecedented lifetime exposure to climate extremes by birth year (Grant et al. 2025)", "url_download": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12058528/fullTextXML", "url_main": "https://doi.org/10.1038/s41586-025-08907-1", "version_producer": "Nature 641, 374–379 (2025)", "wayback_url": null}
+    {"acquisition": "automatic", "artifact_id": "article-xml", "bytes": 100118, "citation_full": "Grant, L., Vanderkelen, I., Gudmundsson, L. et al. Global emergence of unprecedented lifetime exposure to climate extremes. Nature 641, 374–379 (2025). https://doi.org/10.1038/s41586-025-08907-1", "date_accessed": "2026-12-27", "date_published": "2025-05-07", "doi": "10.1038/s41586-025-08907-1", "etag": null, "last_modified": null, "licence": {"name": "CC BY 4.0", "spdx": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}, "producer": "Luke Grant, Inne Vanderkelen, Lukas Gudmundsson, Erich Fischer, Sonia I. Seneviratne and Wim Thiery (Vrije Universiteit Brussel, Environment and Climate Change Canada, KU Leuven, Royal Meteorological Institute of Belgium and ETH Zurich); published in Nature (Springer Nature)", "r2_url": null, "sha256": "161ad1bf215abe547061aa62adf8275fbc5539395c402ccb2f377f0fbf405aa9", "source_id": "grant-2025", "title": "Unprecedented lifetime exposure to climate extremes by birth year (Grant et al. 2025)", "url_download": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12058528/fullTextXML", "url_main": "https://doi.org/10.1038/s41586-025-08907-1", "version_producer": "Nature 641, 374–379 (2025)", "wayback_url": null}
   ],
   "processing": [
     {
-      "description": "Read the article's JATS XML from Europe PMC (sha256 4224ab518159…), checked its DOI and its CC BY 4.0 licence statement, and found in its text the 3 Results sentences and 2 abstract sentences that state the values, and 10 sentences of the Methods and Discussion that the scope relies on.",
-      "inputs": ["4224ab518159b19d8ca09c2cdc673d6e34ccb24d674c8df6bcca0a53c341ad3c"],
+      "description": "Read the article's JATS XML from Europe PMC (sha256 161ad1bf215a…), checked its DOI and its CC BY 4.0 licence statement, and found in its text the 3 Results sentences and 2 abstract sentences that state the values, and 10 sentences of the Methods and Discussion that the scope relies on.",
+      "inputs": ["161ad1bf215abe547061aa62adf8275fbc5539395c402ccb2f377f0fbf405aa9"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/grant_2025.py",
       "transform_sha256": "c45a84e85fa0f1d39ff44474ea38b809f2d3bc29bf7a76500952b6ab43e28d5f"
     },
     {
       "description": "Published 5 world shares exactly as the Results text prints them, each read from the words that state it inside its checked sentence: 16% for people born in 1960, which the article gives 'regardless of the scenario' and which is therefore shown under each of the three pathways, and 52% (1.5 °C) and 92% (3.5 °C) for people born in 2020. The abstract states 52% and 92% again; each was checked to print the same number.",
-      "inputs": ["4224ab518159b19d8ca09c2cdc673d6e34ccb24d674c8df6bcca0a53c341ad3c"],
+      "inputs": ["161ad1bf215abe547061aa62adf8275fbc5539395c402ccb2f377f0fbf405aa9"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/grant_2025.py",
       "transform_sha256": "c45a84e85fa0f1d39ff44474ea38b809f2d3bc29bf7a76500952b6ab43e28d5f"
     },
     {
       "description": "Published people born in 2020 on the 2.5 °C pathway as missing, because the text states no world share for it. Nothing was read from a figure or computed, and the numbers of people in the same sentences (13, 62 and 111 million) are not published.",
-      "inputs": ["4224ab518159b19d8ca09c2cdc673d6e34ccb24d674c8df6bcca0a53c341ad3c"],
+      "inputs": ["161ad1bf215abe547061aa62adf8275fbc5539395c402ccb2f377f0fbf405aa9"],
       "lock_sha256": "540d352a2533554fbfd8f392b6bae78d1f9332effe729c06b520b2a630450330",
       "script": "pipeline/src/envdash/transforms/impacts/grant_2025.py",
       "transform_sha256": "c45a84e85fa0f1d39ff44474ea38b809f2d3bc29bf7a76500952b6ab43e28d5f"

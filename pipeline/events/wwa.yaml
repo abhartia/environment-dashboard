@@ -49,10 +49,10 @@ posts:
       forest fire alerts for south-western France (22 July to 1 August), central Spain (22 to 30 July) and eastern
       Spain (25 to 30 July) are those burning then.
   - post: 11774  # European drought (2026-07-23)
-    gdacs: [DR-1018332]
-    why: >-
-      The study is of the drought across Europe from Portugal to southern Finland in spring and summer 2026; GDACS's
-      drought alert "Europe-2026" covers the same countries from 21 December 2025.
+    study: {hazard: drought, countries: [PRT, ESP, FRA, FIN], place: "Europe, from Portugal to southern Finland"}
+    # GDACS's drought alert "Europe-2026" (DR-1018332), matched here until 2026-12-20, was lowered from orange to green
+    # by 2026-12-27, so it left the orange and red lists. The study names these four countries; its two regions cover
+    # most of western and eastern Europe.
   - post: 11737  # Gulf of Guinea floods (2026-07-16)
     study: {hazard: flood, countries: [CIV, GHA, TGO, NGA], place: "The Gulf of Guinea coast: Côte d'Ivoire, Ghana, Togo and Nigeria"}
   - post: 11679  # US heatwave, 4 July (2026-07-03)
