@@ -7,7 +7,7 @@ ok, unchanged or manual fetch into failed, with the reason.
 A build lifts a failure only where it knows the source's fetch result. A manual source makes no request
 (fetch.manual_fetch), so a build in which all of its indicators built (or were skipped as unchanged) records it as
 manual again. An automatic source keeps its failed entry until its next fetch: a build cannot tell whether that fetch
-would still fail.
+would still fail. A source retired from the registry leaves the file at the next run.
 """
 
 from __future__ import annotations
@@ -140,6 +140,8 @@ def update_status(
                 manual_last_verified=None,
                 terms=prev_e.terms if prev_e else None,
             )
+    # A retired source (its registry entry is gone) has no page to link to. A broken entry still counts as registered.
+    entries = {sid: e for sid, e in entries.items() if sid in registry.sources or sid in registry.source_errors}
     status = Status(generated_at=now, run_url=run_url(), sources=dict(sorted(entries.items())))
     canonical.write_if_changed(paths.status_file, canonical.dump_bytes(status))
     return status

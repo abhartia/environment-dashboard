@@ -13,7 +13,7 @@ from envdash.status import update_status
 from envdash.transform import discover
 from envdash.transforms.action import ivanova_2020 as iv
 
-from support import fixture, load_fixture_snapshot
+from support import copy_sources, fixture, load_fixture_snapshot
 
 
 def test_status_written_every_run_and_failures_recorded(tmp_paths):
@@ -50,6 +50,19 @@ def test_status_written_every_run_and_failures_recorded(tmp_paths):
     assert e.state == "failed" and "co2.noaa-gml.annual-global" in e.reason
     assert e.last_success == "2026-10-04T12:00:00Z" and e.vintage == "2026-09"
     assert st.sources["hadcrut5"].reason == "HTTP 503 from x"  # not checked this run: kept as it was
+
+
+def test_a_retired_source_leaves_the_file_and_a_broken_entry_stays(tmp_paths, tmp_path):
+    paths = copy_sources(tmp_paths, tmp_path, "noaa-gml-trends", "hadcrut5", "gistemp-v4")
+    at = "2026-12-27T12:00:00Z"
+    ids = ("noaa-gml-trends", "hadcrut5", "gistemp-v4")
+    st = update_status(paths, load_registry(paths), fetched={i: SourceFetch(i, "ok", at) for i in ids})
+    assert set(st.sources) == set(ids)
+    (paths.sources / "hadcrut5.yaml").unlink()
+    broken = paths.sources / "gistemp-v4.yaml"
+    broken.write_text(broken.read_text(encoding="utf-8").replace("licence_class:", "licence_klass:"), encoding="utf-8")
+    st = update_status(paths, load_registry(paths))
+    assert set(st.sources) == {"noaa-gml-trends", "gistemp-v4"}
 
 
 def test_a_passing_build_lifts_a_manual_sources_build_failure_only(tmp_paths):
