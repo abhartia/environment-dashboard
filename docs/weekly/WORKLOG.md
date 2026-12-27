@@ -3,6 +3,82 @@
 One entry per Sunday run of the data steward routine (newest first): what was refreshed, what failed and why, what
 was fixed, what depth was added, dead ends, and what the next run should do first.
 
+## 2026-12-27
+
+On the owner's Mac, with every Keychain key except `idmc-client-id`. The Earthdata token expires 2027-02-06 (41 days
+left). Fresh worktree from origin/main (1b323ad). CI and deploy were green before the run.
+
+**Refresh.** `envdash refresh`, 22 minutes; validate 0 problems. Every changed value was compared with HEAD: all are new
+days or small producer revisions (Climate Pulse to 25 December; Ember monthly of 21 December, October's clean share
+44.76 -> 44.92 %; EFFIS 705,041 ha; AVISO of 26 December unchanged). No errata. HOT ALOHA, `furch-2022`, `grant-2025`
+and `rosenow-2025` recovered.
+
+**Failed, fixed at the root.**
+- Events feed: GDACS lowered its Europe drought alert (DR-1018332) from orange to green, so it left the lists we read
+  and the World Weather Attribution study matched to it (post 11774) stopped the feed. The study is now a `study` item.
+  72 events. Any alert matched to a study can be lowered later: re-read `events/wwa.yaml` when this happens.
+- `status.json` never dropped a retired source, and `/status` then stopped the site build. Fixed, with a test.
+
+**Failed, not fixable this run.**
+- European Commission sites are down until 4 January 2027 and answer 200 with an outage notice. `eurostat`: the notice
+  was snapshotted as the candidate-countries page and the transform refused it, so both Eurostat indicators keep last
+  week's export. `edgar-2026-ghg`: reported as "terms changed", but the terms page redirects to the notice; the licence
+  has not changed.
+- `lancet-countdown-2026` (**new**): the 1.1.1 heatwave-days workbook now answers 404 and the explorer page no longer
+  links it (the vulnerable-populations one is still there). The page keeps the same key finding, and all 13,260 values
+  we publish match the page's own chart data (`/api/engine-data/1.1.1`) to its one decimal. Kept as published; the
+  source shows as failed until the file is back. A failed artifact stops the whole source's pointers, so any new
+  workbook of this source must be recorded with `snapshot add` until then.
+- nature.com answered 503 all morning, twice: `andre-2024`, `kulp-strauss-2019`, `noland-2022`, `scarborough-2023`.
+  `noaa-aggi`: connection reset. All pinned files, nothing lost.
+- As before: `climate-watch-ndc` (JOR, LSO, VCT), `ember-yearly` by country (Cook Islands), `faostat` food loss date
+  (still 2027-02-28), `noaa-gml-trends*`, `stechemesser-2024`, `unsd-energy`, `unep-agr-2025`.
+
+**New vintage adopted: Net Zero Stocktake 2026** (`net-zero-tracker-2026`, noncommercial; issue #23). On Zenodo since 2
+November and missed by the runs since, which did not re-check the due releases: search Zenodo by title, since each
+stocktake has its own concept record and `versions/latest` does not find it. 137 of 198 governments, as in 2025; 36 in
+law and 64 in policy. Replaces the 2025 ids on `/zero?v=net-zero` and `net-zero-emitters`. The Tracker's flags are gone
+from the file, so the methodology's list of target names decides (it gives the report's 137).
+
+**Depth shipped: fossil-fuel smoke deaths to 2023, and country by country (G7, workbook 3.2.1).**
+`/people?v=smoke`, `smoke-power` and `smoke-models` now draw `air-pollution.lancet-2026.*` (2,780,402 deaths in 2023).
+New: `/people?v=smoke-countries` (deaths per 100,000 people, 75 countries and territories) and `/people?v=smoke-in-<ISO>`,
+each also a card on its `hw-<ISO>` view. Taken before 1.2.1, which was next in line, because it answers a question the
+view left open and its level is checked by the key finding.
+- Producer errors left out and declared: Hong Kong's rows repeat China's deaths; Afghanistan 2001 lacks two sectors.
+- **1.2.1 wildfire smoke, held.** The 2026 workbook gives rates per million, not deaths, and the level is about five
+  times higher (2024: 98 per million, about 773,000 deaths in the explorer's chart data, against 154,000 in the 2025
+  report). The method note (github.com/Lancet-Countdown/Lancet-Countdown-2026, WG1, Indicator 1.2.1.2, Methods) gives
+  WHO all-cause mortality, VIIRS as well as MODIS, and recalibrated emissions. The key finding (the rate fell 7.3 %
+  between 2006-15 and 2016-25) is reproduced by the LC_Yearly sheet's Global row (-7.27 %). It has 221 country rows.
+
+**Visual check: not possible.** The preview server needs a person's approval. I read the built node files instead: words,
+numbers, chart spans and links of the new and changed views, every country view reachable by a click, headings no longer
+than those already on the site. The next run, or the owner, should look at `/people?v=smoke`, `smoke-countries`,
+`smoke-in-IND` and `hw-IND` (now five cards) at desktop and 375×812.
+
+**Gates.** ruff, ruff format, `pytest -q` (four parallel parts, all passed), `pytest -m snapshot` (the eight expected
+failures only: four Climate Watch, three UNEP annex, the golden rebuild), `envdash validate` (0 problems), gen:api clean,
+typecheck, lint, `npm test` (248), build with check-build (5,638 files, 221 indicators).
+
+**Archive.** `envdash archive --no-wayback`: every snapshot is in R2. `private push`: 12 exports. No Wayback captures this
+week: last week's took 3.5 hours without finishing, and pacing them is still to do.
+
+**Releases due.** Climate TRACE (#21): V5.14.0 of 22 December (Zenodo 25504601) is out, but it is a re-adoption, not a
+version bump (backlog G14). IUCN 2026-2 (#27): not on GBIF yet (404). Living Planet (#6): owner. Lancet 2025 (#22): three
+workbooks left (1.2.1, 1.2.2, 1.2.3).
+
+**Owner actions.**
+1. NOAA GML's trend-file credit (as last week, G11): the text is unchanged since, and the home page's carbon dioxide row
+   stays at October 2026 until the quote is updated.
+2. Optionally ask the Lancet Countdown (via lancetcountdown.org) why the 1.1.1 heatwave-days workbook was taken down,
+   and tell them that 3.2.1's Hong Kong rows repeat China's deaths.
+3. As before: UNSD energy terms (#33), stechemesser-2024's quote (#28), lelieveld-2023's terms, the Living Planet Report
+   2026 CSVs, `AGR2025_Online_Annexes.pdf`, the IDMC key. Renew the Earthdata token before 6 February.
+
+**Next run first.** After 4 January, re-fetch Eurostat and EDGAR. Check whether the heatwave workbook is back. Then
+Climate TRACE V5.14.0 (G14), or 1.2.1 wildfire smoke if that is too large for one run.
+
 ## 2026-12-20
 
 On the owner's Mac, with every Keychain key except `idmc-client-id`. The Earthdata token expires 2027-02-06 (47
