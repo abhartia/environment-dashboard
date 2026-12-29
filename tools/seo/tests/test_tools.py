@@ -11,7 +11,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import fetch_signals  # noqa: E402
 import growth  # noqa: E402
 import sources  # noqa: E402
-from sources import _bing_date, _ga4_rows, ai_assistant, page_type, sitemap_urls, summarize_ai, summarize_rum  # noqa: E402
+from sources import (  # noqa: E402
+    _bing_date,
+    _ga4_rows,
+    ai_assistant,
+    page_type,
+    public_path,
+    public_rows,
+    sitemap_urls,
+    summarize_ai,
+    summarize_rum,
+)
 
 
 def test_sitemap_urls_reads_loc_and_lastmod():
@@ -64,6 +74,20 @@ def test_ga4_rows_read_dates_and_numbers():
     assert _ga4_rows(body, ["date"], ["sessions", "userEngagementDuration"]) == [
         {"date": "2026-11-28", "sessions": 4, "userEngagementDuration": 12.5}
     ]
+
+
+def test_snapshots_keep_only_parameters_that_say_what_was_asked():
+    assert public_path("/energy?v=ev-NOR&fbclid=abc") == "/energy?v=ev-NOR"
+    assert public_path("/data/x?fbclid=abc") == "/data/x"
+    assert public_path("/data/x?nstoken=abc&country=NO,TR") == "/data/x?country=NO,TR"
+    assert public_path("/data/x") == "/data/x"
+    assert public_path("(not set)") == "(not set)"
+
+
+def test_pages_that_differ_only_by_a_dropped_parameter_are_added_up():
+    path = "landingPagePlusQueryString"
+    rows = [{path: "/data/x", "sessions": 5}, {path: "/", "sessions": 2}, {path: "/data/x?fbclid=a", "sessions": 1}]
+    assert public_rows(rows, [path]) == [{path: "/data/x", "sessions": 6}, {path: "/", "sessions": 2}]
 
 
 def test_secrets_project_must_be_named(monkeypatch):

@@ -30,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
-from urllib.parse import quote, urlsplit
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit
 
 import requests
 
@@ -355,12 +355,43 @@ GA4_REPORTS: dict[str, tuple[list[str], list[str], int]] = {
                          "userEngagementDuration"], 100),
     "daily_channel": (["date", "sessionDefaultChannelGroup"], ["sessions", "engagedSessions"], 2000),
     "landing": (["landingPagePlusQueryString"], ["sessions", "engagedSessions", "userEngagementDuration"], 25000),
-    "views": (["pagePathPlusQueryString"], ["screenPageViews", "activeUsers", "userEngagementDuration"], 25000),
+    # No activeUsers: rows that differ only by a dropped parameter are added up, and people cannot be.
+    "views": (["pagePathPlusQueryString"], ["screenPageViews", "userEngagementDuration"], 25000),
     "source": (["sessionSource", "sessionMedium"], ["sessions", "engagedSessions"], 25000),
     "source_landing": (["sessionSource", "landingPagePlusQueryString"], ["sessions", "engagedSessions"], 25000),
     "country": (["country"], ["sessions", "engagedSessions"], 300),
     "events": (["eventName"], ["eventCount"], 200),
 }
+
+
+# The address parameters a snapshot may keep: the site's own, and the words readers and assistants add when they guess
+# at a data page's address ("?country=NOR"), which say what they were looking for. Snapshots are committed to a public
+# repo, and any other parameter can carry an identifier: Facebook's fbclid is one per click, and a session token
+# arrived the same way (found 2026-12-27).
+PUBLIC_PARAMS = frozenset(
+    {"v", "mode", "p", "s", "m", "c", "r", "e"}
+    | {"country", "countries", "area", "entity", "geo", "animal", "metric", "year", "years"}
+    | {"format", "output", "raw", "download", "layout", "chart-type"}
+)
+
+
+def public_path(path: str) -> str:
+    """A path as GA4 reports it, with only PUBLIC_PARAMS left in its query. "(not set)" stays as it is."""
+    base, _, query = path.partition("?")
+    kept = [(k, v) for k, v in parse_qsl(query, keep_blank_values=True) if k in PUBLIC_PARAMS]
+    return f"{base}?{urlencode(kept, safe=',;')}" if kept else base
+
+
+def public_rows(rows: list[dict], dims: list[str]) -> list[dict]:
+    """Rows with public_path applied to their path; rows that become the same page are added up."""
+    out: dict[tuple, dict] = {}
+    for row in rows:
+        rec = {k: public_path(v) if k.endswith("PlusQueryString") else v for k, v in row.items()}
+        seen = out.setdefault(tuple(rec[d] for d in dims), rec)
+        if seen is not rec:
+            for k in rec.keys() - set(dims):
+                seen[k] += rec[k]
+    return list(out.values())
 
 
 def _ga4_rows(body: dict, dims: list[str], metrics: list[str]) -> list[dict]:
@@ -401,7 +432,7 @@ def fetch_ga4(days: int = 28) -> SourceResult:
             )
             if r.status_code >= 400:
                 raise RuntimeError(f"{name}: HTTP {r.status_code} {r.text[:300]}")
-            out[name] = _ga4_rows(r.json(), dims, metrics)
+            out[name] = public_rows(_ga4_rows(r.json(), dims, metrics), dims)
         out["totals"] = {
             k: sum(row[k] for row in out["daily"]) for k in ("sessions", "engagedSessions", "screenPageViews")
         }
