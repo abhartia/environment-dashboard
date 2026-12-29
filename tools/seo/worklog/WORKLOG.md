@@ -45,9 +45,65 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 | 2026-12-20 | **"On the dashboard" links on data pages** (`d4823f9`): each data page lists the shallowest view in each chapter (and the home page's future maps) whose node shows its indicator, by chapter name and breadcrumb. 209 of 220 data pages carry at least one. | Readers who land on a data page (1,018 of 1,746 GA4 page views in 28 days) go on into the story: `chapter-view` page views rise from 45 in 28 days (0.04 per session) and chapter page views from 108. Crawlers follow them: verified OAI-SearchBot and Googlebot fetches of chapters hold or rise. No title or description changed, so it does not compete with the 2026-12-23 description bet. | 2027-01-03 |
 | 2026-12-23 | **Source page descriptions from the source's own description** (`79b6ccc`), replacing "<publisher>: <title>. Licence, citation, files…" cut at 158 characters, often mid-word. All 114 source pages; titles unchanged. | Bing clicks per impression on source pages rise: 26 clicks on 1,595 impressions (1.6%) in the page rows of the 2026-12-23 snapshot. Bing recrawls slowly, so read only weeks after 2026-12-30. | 2027-01-20 |
 | 2026-12-23 | **Every page under the 2 MB Googlebot reads** (`1de5812`): six data pages were 2.0 to 7.2 MB; the largest is now 1.85 MB, and check-build enforces the limit. | The four of the six that were not indexed get indexed: `/data/forcing/igcc-2025/erf-by-agent` (unknown), `/data/lcoe/desnz-2025/new-plants-uk`, `/data/co2/bereiter-2015/800k`, `/data/ghg/climate-trace/by-subsector` (crawled, not indexed). If the last three are recrawled and still declined, size was not the reason. | 2027-01-06 |
-| 2026-12-24 | **Request indexing for the last 4 data pages never seen by Google** (no site change): `/data/future/wb-cckp/warming-countries`, `/data/emissions/gcp-2025/fossil-co2-cumulative-share`, `/data/ghg/climate-trace/five-activities-total`, `/data/action/ivanova-2020/options`. | Indexed within one to three days, as the earlier batches. (All 4 read indexed on 2026-12-25; the review checks they stay.) Not again before 2027-01-07 unless they change. | 2026-12-27 |
+| 2026-12-29 | **Request indexing for 10 pages** (no site change), and the sitemap resubmitted: the six new 2026-vintage pages (`/data/air-pollution/lancet-2026/{fossil-deaths,fossil-death-rate,deaths-by-sector-fuel}`, `/data/net-zero/nzt-2026/{target-by-country,countries-by-status}`, `/sources/net-zero-tracker-2026`), `/data/farms/faostat-wcad/holdings`, `/sources/wb-cckp`, and `/people` (new smoke views). | The six new pages are indexed within one to three days. The two long-declined pages were never over 2 MB, so if the request alone gets them indexed, it may explain the 2 MB bet's pages too. Not again before 2027-01-12 unless they change. | 2027-01-01 |
 
 ---
+
+## 2026-12-29 — The unfinished 2026-12-27 run is shipped: public snapshots no longer keep click ids or session tokens; ten pages requested, the sitemap resubmitted
+
+**Growth.** Twenty-six snapshots. Google (Search Console's clock, about two days behind): 258 impressions in the last 7
+days against 240 (+8%), 1 click against 3; 755 impressions and 7 clicks in 28 days. The step up of 2026-12-19 has
+become a level. Bing: 308 impressions against 837 and 3 clicks against 13, with its last days not yet filled. Every
+visitor (Web Analytics): 694 visits against 595 (+17%). Readers who allow analytics (GA4): 287 sessions against 383
+(-25%), 62 engaged against 89 (-30%), 4 engaged from organic search (10). ChatGPT referred 384 sessions in 28 days (190
+engaged); verified ChatGPT-User fetches rose to 1,018 in 7 days against 527 (+93%). Views opened beyond a chapter's
+first screen: 83 of 1,996 page views in 28 days, 0.05 per session.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics. Compared with
+2026-12-22. There is no 2026-12-28 snapshot.
+- **Index coverage** (before today's requests): chapter 9/9, home 1/1, hub 2/2, feed 1/1, source 112/114, reference
+  3/6, dataset 213/221 (unknown 5, crawled-not-indexed 3). The unknown ones are the 2026 vintages the 2026-12-27 data
+  run added.
+- **Sitemap:** last read 2026-12-25, before our newest `<lastmod>` (2026-12-27): resubmitted.
+- **Bing:** 735 pages in its index on 2026-12-28, 1 crawl error.
+
+**Audit.** 17 pass, 2 warnings, 0 fail. `dropped indexed URLs` grew from 1 to 6: the 2026-12-27 data run retired two
+Lancet Countdown 2025 smoke pages, two Net Zero Tracker 2025 pages and their source page, all indexed, all 404 now.
+
+**Bets reviewed.**
+- **Request indexing, 2026-12-24 (4 pages).** Predicted: indexed within one to three days and staying. Happened: all 4
+  read indexed today. **Closed.**
+
+**Read.**
+- **Both daily Copernicus pages are now out of Google's index.** `/data/sst/c3s-climate-pulse/daily-60s-60n-1991-2020`
+  was recrawled on 2026-12-27, under 2 MB, and reads "Crawled - currently not indexed", as its temperature sibling has
+  since 2026-12-24. These are the two longest tables on the site. Not judged while the 2 MB bet is open (2027-01-06).
+- **A run that stops half way leaves no trace but its worktree.** The 2026-12-27 run fetched its snapshot and wrote a
+  fix, then left both uncommitted; its worktree was found and used by this run.
+
+**Changes.**
+- `db819ca` Committed snapshots keep only the site's own query parameters (from the 2026-12-27 run). Earlier files held
+  Facebook click ids and a few session tokens in GA4 paths. The 24 earlier snapshots are rewritten with session,
+  engagement and view totals unchanged (checked file by file). tools/seo tests (19), typecheck, lint, 248 web tests
+  and the build passed. No change to `web/`.
+
+**Search Console actions (Claude in Chrome, "Browser 1", which had access).** Sitemap resubmitted ("submitted
+successfully"). Request indexing accepted for the 10 pages in the Open bets table, no quota refusal. The six new pages
+read "Discovered" with no referring page. Tab closed.
+
+**Considered and not done.**
+- **Redirecting the retired pages:** still on the ask-first list (2026-12-06).
+- **Any title, description or link change:** data and source pages are under open bets until 2027-01-03 and later.
+
+**Asks for the owner.**
+- The public repo's **git history** still holds the click ids and session tokens that the current files no longer do.
+  Removing them means rewriting history and force-pushing `main`; the routine will not do that without being asked.
+- Redirect retired vintages to their successors (the 2026-12-06 proposal): now 6 indexed addresses answer 404.
+- Unchanged: Bing Webmaster Tools' Search Performance by page for 2026-11-30 to 2026-12-03; allow the `web-static`
+  launch configuration to start without a prompt.
+
+**Next.** On 2027-01-01 review today's requests; on 2027-01-03 the "On the dashboard" links; on 2027-01-06 the 2 MB bet,
+with the two Copernicus daily pages.
 
 ## 2026-12-26 — The 2026-12-23 requests all held, the four formerly oversized pages included; ChatGPT reads more pages for people while fewer click through; no site change
 
