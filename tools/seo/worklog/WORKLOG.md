@@ -49,6 +49,55 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 
 ---
 
+## 2026-12-31 — A quiet day: the last complete weeks show Google flat to up and Bing down; no bet due, no change
+
+**Growth.** Twenty-seven snapshots. growth.py's last-7-days figure for Google impressions (191 against 331, -42%)
+counts days Search Console has not finished filling. On complete weeks, 2026-12-23 to 2026-12-29 against 2026-12-16 to
+2026-12-22: Google (Search Console's clock) 266 impressions against 240 (+11%), 1 click against 3; Bing 536 against 837
+(-36%), 8 clicks against 13, over Christmas. 754 Google impressions and 6 clicks in 28 days; Bing 3,152 and 38. Every
+visitor (Web Analytics): 627 visits against 569 (+10%). Readers who allow analytics (GA4), 2026-12-24 to 2026-12-30
+against the week before: 318 sessions against 317, 66 engaged against 69. ChatGPT referred 324 sessions in 28 days (160
+engaged). Views opened beyond a chapter's first screen: 84 of 1,897 page views in 28 days, 0.06 per session.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics. Compared with
+2026-12-24. There is no 2026-12-30 snapshot.
+- **Index coverage:** chapter 9/9, home 1/1, hub 2/2, feed 1/1, source 114/114, dataset 219/221 (crawled-not-indexed
+  2), reference 3/6 (unknown: `/status`, `/privacy`, `/accessibility`).
+- **Sitemap:** last read 2026-12-29 22:09 UTC, after our newest `<lastmod>`: no resubmission due.
+- **Bing:** 764 pages in its index on 2026-12-30, 2 crawl errors.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 8,967 (-10%), ChatGPT-User 1,155 (+74%), bingbot 540, PerplexityBot
+  420, Googlebot 387, GPTBot 37, Applebot 35.
+
+**Audit.** 18 pass, 1 warning, 0 fail. The warning is the 6 retired addresses, unchanged. The first build in the fresh
+worktree failed until `envdash private pull` fetched the 12 private exports: the main checkout's `data-private/` is
+older than the data.
+
+**Bets reviewed.** None came due.
+
+Early readings, not verdicts: all 10 pages requested on 2026-12-29 now read indexed (review after 2027-01-01).
+
+**Read.**
+- **The only two pages Google declines are the two daily Copernicus tables**, both under 2 MB since 2026-12-23. The
+  2 MB bet (2027-01-06) covers them.
+- **ChatGPT-User fetches keep rising** while the visits everyone makes hold about level.
+
+**Changes.** None to the site.
+
+**Search Console actions.** None, and Chrome was not opened: no page is new, changed or newly linked since the
+2026-12-29 requests, and the sitemap has been read.
+
+**Considered and not done.**
+- **Request indexing for the three unknown reference pages:** they answer no climate question and are not new.
+- **Request indexing for the two Copernicus pages:** it would blur the 2 MB bet.
+- **Any title, description or link change:** data and source pages are under open bets until 2027-01-03 and later.
+
+**Asks for the owner.** Unchanged: whether to rewrite git history to remove the click ids and session tokens in older
+snapshots; redirects for the retired vintages (6 addresses answer 404); Bing Webmaster Tools' Search Performance by
+page for 2026-11-30 to 2026-12-03; allow the `web-static` launch configuration to start without a prompt.
+
+**Next.** On 2027-01-01 review the 2026-12-29 requests; on 2027-01-03 the "On the dashboard" links; on 2027-01-06 the
+2 MB bet, with the two Copernicus daily pages.
+
 ## 2026-12-29 — The unfinished 2026-12-27 run is shipped: public snapshots no longer keep click ids or session tokens; ten pages requested, the sitemap resubmitted
 
 **Growth.** Twenty-six snapshots. Google (Search Console's clock, about two days behind): 258 impressions in the last 7
