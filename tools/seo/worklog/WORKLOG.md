@@ -45,9 +45,62 @@ Changes shipped and awaiting their review date. Move a bet out when it is review
 | 2026-12-20 | **"On the dashboard" links on data pages** (`d4823f9`): each data page lists the shallowest view in each chapter (and the home page's future maps) whose node shows its indicator, by chapter name and breadcrumb. 209 of 220 data pages carry at least one. | Readers who land on a data page (1,018 of 1,746 GA4 page views in 28 days) go on into the story: `chapter-view` page views rise from 45 in 28 days (0.04 per session) and chapter page views from 108. Crawlers follow them: verified OAI-SearchBot and Googlebot fetches of chapters hold or rise. No title or description changed, so it does not compete with the 2026-12-23 description bet. | 2027-01-03 |
 | 2026-12-23 | **Source page descriptions from the source's own description** (`79b6ccc`), replacing "<publisher>: <title>. Licence, citation, files…" cut at 158 characters, often mid-word. All 114 source pages; titles unchanged. | Bing clicks per impression on source pages rise: 26 clicks on 1,595 impressions (1.6%) in the page rows of the 2026-12-23 snapshot. Bing recrawls slowly, so read only weeks after 2026-12-30. | 2027-01-20 |
 | 2026-12-23 | **Every page under the 2 MB Googlebot reads** (`1de5812`): six data pages were 2.0 to 7.2 MB; the largest is now 1.85 MB, and check-build enforces the limit. | The four of the six that were not indexed get indexed: `/data/forcing/igcc-2025/erf-by-agent` (unknown), `/data/lcoe/desnz-2025/new-plants-uk`, `/data/co2/bereiter-2015/800k`, `/data/ghg/climate-trace/by-subsector` (crawled, not indexed). If the last three are recrawled and still declined, size was not the reason. | 2027-01-06 |
-| 2026-12-29 | **Request indexing for 10 pages** (no site change), and the sitemap resubmitted: the six new 2026-vintage pages (`/data/air-pollution/lancet-2026/{fossil-deaths,fossil-death-rate,deaths-by-sector-fuel}`, `/data/net-zero/nzt-2026/{target-by-country,countries-by-status}`, `/sources/net-zero-tracker-2026`), `/data/farms/faostat-wcad/holdings`, `/sources/wb-cckp`, and `/people` (new smoke views). | The six new pages are indexed within one to three days. The two long-declined pages were never over 2 MB, so if the request alone gets them indexed, it may explain the 2 MB bet's pages too. Not again before 2027-01-12 unless they change. | 2027-01-01 |
 
 ---
+
+## 2027-01-01 — The 2026-12-29 requests all held, two long-declined pages among them; no site change
+
+**Growth.** Twenty-eight snapshots. growth.py's last 7 days against the 7 before, which include unfilled days: Google
+impressions 164 against 360 (-54%), 1 click against 2; Bing 438 against 600 (-27%), 6 clicks against 10; visits from
+everyone 541 against 603 (-10%). On 2026-12-24 to 2026-12-30 against the week before: Google (Search Console's clock,
+2026-12-30 may still be filling) 241 impressions against 282 (-15%), 1 click against 3; Bing 532 against 764 (-30%), 8
+clicks against 9; visits from everyone (Web Analytics, some days sampled) 707 against 490 (+44%). Readers who allow
+analytics (GA4): 318 sessions against 317, 66 engaged against 69. AI assistant channel 34 sessions against 50 (17
+engaged against 22); organic search 16 against 12 (4 engaged against 5). ChatGPT referred 301 sessions in 28 days (151
+engaged). Views opened beyond a chapter's first screen: 84 of 1,862 page views in 28 days, 0.06 per session.
+
+**Signals.** All six sources ok: search_console, index_coverage, ga4, bing, cloudflare, web_analytics. Compared with
+2026-12-25.
+- **Index coverage:** chapter 9/9, home 1/1, hub 2/2, feed 1/1, source 114/114, dataset 219/221 (crawled-not-indexed
+  2), reference 3/6 (unknown: `/status`, `/privacy`, `/accessibility`).
+- **Sitemap:** last read 2026-12-29 22:09 UTC, after our newest `<lastmod>`: no resubmission due.
+- **Bing:** 772 pages in its index on 2026-12-31, 1 crawl error.
+- **Crawlers, IP-verified, 7 days:** OAI-SearchBot 8,795 (-11% on the 7 before), ChatGPT-User 1,226 (+80%), bingbot
+  474, PerplexityBot 442, Googlebot 402, GPTBot 36, Applebot 29.
+
+**Audit.** 17 pass, 2 warnings, 0 fail: no local `web/out` to compare (nothing was built), and the 6 retired addresses,
+unchanged.
+
+**Bets reviewed.**
+- **Request indexing, 2026-12-29.** Predicted: the six new 2026-vintage pages indexed within one to three days. Happened:
+  all six read indexed, crawled the same evening. `/data/farms/faostat-wcad/holdings` and `/sources/wb-cckp`, declined
+  since 2026-12-12 and 2026-11-26 and never over 2 MB, and `/people` read indexed too. (The row said ten pages and
+  named nine.) **Closed.** So a request can get a declined page indexed without any size change, and the 2 MB bet's
+  three requested-and-shrunk pages do not show that size was the reason.
+
+**Read.**
+- **Two of the formerly oversized pages now draw Google impressions:** `/data/forcing/igcc-2025/erf-by-agent` 13 and
+  `/data/lcoe/desnz-2025/new-plants-uk` 11 in the 28-day rows, from none on 2026-12-25.
+- **Google's daily impressions are lower since 2026-12-27** (35, 19, 21, 25 against 40 to 58 from 2026-12-20 to
+  2026-12-26). The later days may still fill, and no cause is shown. By page, the largest 28-day loss against
+  2026-12-25 is `/sources/defra-uk-carbon-footprint` (50 to 27, position 55).
+- **The only two pages Google declines are still the two daily Copernicus tables.**
+
+**Changes.** None to the site.
+
+**Search Console actions.** None, and Chrome was not opened: no page is new, changed or newly linked since the
+2026-12-29 requests, and the sitemap has been read.
+
+**Considered and not done.**
+- **Request indexing for the two Copernicus pages:** it would blur the 2 MB bet.
+- **Any title, description or link change:** data and source pages are under open bets until 2027-01-03 and later.
+
+**Asks for the owner.** Unchanged: whether to rewrite git history to remove the click ids and session tokens in older
+snapshots; redirects for the retired vintages (6 addresses answer 404); Bing Webmaster Tools' Search Performance by
+page for 2026-11-30 to 2026-12-03; allow the `web-static` launch configuration to start without a prompt.
+
+**Next.** On 2027-01-03 review the "On the dashboard" links; on 2027-01-06 the 2 MB bet, with the two Copernicus daily
+pages; check whether Google's daily impressions since 2026-12-27 filled in or stayed low.
 
 ## 2026-12-31 — A quiet day: the last complete weeks show Google flat to up and Bing down; no bet due, no change
 
